@@ -9,6 +9,7 @@ demo_url: "https://zeikar.dev/pianoize/"
 image: "/assets/images/projects/pianoize.png"
 gadget_no: 26
 date: 2026-10-08
+last_modified_at: 2026-12-02
 ---
 
 pianoize turns a song into a piano arrangement for two hands and plays it as falling notes, Synthesia style, with the right hand in green and the left in blue. Give it a YouTube link or an audio file and it transcribes the song on your own machine: the band with a track per instrument, the sung melody, and a generated piano cover. Claude writes the arrangement bar by bar as a plain-text score; pianoize builds it into MIDI, checks it, and renders audio and a 1920×1080, 60 fps video. It's a Claude Code plugin and a Python CLI, and the recording never leaves your computer. The [viewer](https://zeikar.dev/pianoize/) plays a finished arrangement in the browser, and the videos are made for [pianoize's YouTube channel](https://www.youtube.com/@pianoizemusic). This one is Ereve (Raindrop Flower) from the MapleStory soundtrack:
@@ -21,7 +22,7 @@ pianoize turns a song into a piano arrangement for two hands and plays it as fal
 
 It began with a trial of the audio-to-piano models that run on a Mac, each scored against the original's harmony with [chordotomy](/projects/chordotomy/). tsumugi-piano-cover passed 11 of 20 checkpoints on the first test song, against Etude's 10, and to my ear its render kept the harmony; Etude sounded less clear and carried ShareAlike weights, and the rest were ruled out by their hardware needs or licenses. chordotomy misread some chords itself, and the scoring counted those as the model's mistakes, which set a rule the project keeps: no reading is the answer key.
 
-So the next step had an agent polish the cover against one harmony refined from all the readings. It worked, but at the listening a score an agent wrote bar by bar beat it: cleaner, written for two hands, and keeping the song's hits. Writing the score became the main path. Arranging from the cover now runs on request; by default `arrange-transcription` arranges an instrumental and `arrange-vocal` a sung song, both from tsumugi's transcription alone. Each beat an arrangement from the cover at the listening, and neither carries the cover's non-commercial terms.
+So the next step had an agent polish the cover against one harmony refined from all the readings. It worked, but at the listening a score an agent wrote bar by bar beat it: cleaner, written for two hands, and keeping the song's hits. Writing the score became the main path. Arranging from the cover now runs on request; by default `arrange-transcription` arranges an instrumental and `arrange-vocal` a sung song, both from tsumugi's transcription alone. Each beat an arrangement from the cover on the songs it was first tried on. That hasn't held for every song since, and one video on the channel is arranged from the cover, so that path stays. The defaults carry none of the cover's non-commercial terms.
 
 ## A score Claude writes and code builds
 
@@ -41,11 +42,22 @@ bar 2 | 0:Dm7 8:Bb | pedal=0,x6,8
 bars 3-4 = 1-2
 ```
 
-`build-arrangement` lays the score on the song's tempo grid and lifts the pedal at each chord and wherever an attack would ring a semitone or a minor ninth against a held note. The CLI never calls an LLM, so the same inputs always give the same MIDI bytes and there's no API key: the writing happens in your Claude Code session, in an `arranger` subagent. A full song's dump runs to thousands of lines, which would crowd out the main session, and the arranger gets the shell and the files and nothing else, so the song's content stays on the machine. Claude can't hear the result, so my listening is the last gate.
+`build-arrangement` lays the score on the song's tempo grid and lifts the pedal at each chord, unless a bar asks to hold it, and wherever an attack would ring a semitone or a minor ninth against a note the pedal holds. The CLI never calls an LLM, so the same inputs always give the same MIDI bytes and there's no API key: the writing happens in your Claude Code session, in an `arranger` subagent. A full song's dump runs to thousands of lines, which would crowd out the main session, and the arranger gets the shell and the files and nothing else, so the song's content stays on the machine. Claude can't hear the result, so my listening is the last gate.
+
+## Checking the transcription against the recording
+
+Claude can't hear the song either, so an error in the transcription goes into the score unless something points it out. `prepare` separates the recording's stems and measures them into a table, and four commands check against it or within the transcription:
+
+- **`check-line`** compares a line with its stem and lists the notes the recording doesn't support, and the stretches it sounds with no note.
+- **`read-stem`** prints what a stem sounds in a few bars, for a phrase the transcription lost.
+- **`compare-repeats`** lists the sung notes one repeat of a phrase has and another lacks, such as a syllable sung again on its pitch and merged into one held note.
+- **`check-piano`** lists the band piano's notes that a section it leads leaves out.
+
+Each list is evidence for the arranger to weigh, never a failed check: the table has errors of its own, and so do the repeats. [Checking an AI music transcription when the agent can't hear](/blog/checking-ai-music-transcription/) tells how the first three came about.
 
 ## Limits for an advanced pianist's hands
 
-A falling-notes video reads as a piece someone could play, so `check-arrangement` holds a hand to what an advanced pianist can do: at most 7 keys held, a span of at most a twelfth, no crossed hands, and no jump of 19 semitones in under 0.2 s, 26 in under 0.36 s, or more than 36 at any speed. A span of 17 to 19 semitones is listed but not flagged, so it can stay where the music needs it. The melody stays on top, and an accompaniment note outside the score's chord is flagged unless it's marked as a passing tone. The arranger fixes every flagged finding until the check prints `clean`.
+A falling-notes video reads as a piece someone could play, so `check-arrangement` holds a hand to what an advanced pianist can do: at most 7 keys held, a span of at most a twelfth, no crossed hands, and no jump of 19 semitones in under 0.2 s, 26 in under 0.36 s, or more than 36 at any speed. A span of 17 to 19 semitones is listed but not flagged, so it can stay where the music needs it. The melody stays on top, and an accompaniment note outside the score's chord is flagged unless it's marked as a passing tone. The arranger fixes every flagged finding until the check prints `clean`. On a sung song the check also lists, without flagging them, the vocal notes left out and the left-hand notes the band doesn't back.
 
 On instrumentals with a full band, every band part on piano sounded better than any reduction to two hands, though every track of the transcription at once was muddy. So a full mode, for listening, keeps the parts, leaves out what muddies them, and drops the limits on the hands. An instrumental is full by default, and a sung song puts a full right hand over a left hand that must pass the limits on its own.
 
@@ -57,14 +69,14 @@ The fit is a brute-force search over every tempo within 15% of tsumugi's dominan
 
 ## One page draws the preview and the video
 
-The viewer is plain HTML, CSS and ES modules, and it draws any frame from a time `t`. `preview-video` serves it to a browser; `render-video` loads the same page in the installed Chrome through playwright-core and pipes a PNG per frame into FFmpeg, so the preview and the MP4 can't disagree. Where a note meets its key a flare flashes and sparks stream up, and each spark's randomness is a hash of its note's pitch, onset and its own number, so a seek, the preview and the capture draw the same frame, and two renders with the same Chrome and FFmpeg give identical MP4 bytes.
+The viewer is plain HTML, CSS and ES modules, and it draws any frame from a time `t`. `preview-video` serves it to a browser; `render-video` loads the same page in the installed Chrome through playwright-core and pipes a PNG per frame into FFmpeg, so the preview and the MP4 can't disagree. Where a note meets its key a flare flashes and sparks stream up, and each spark's randomness is a hash of its note's pitch, onset and its own number, so a seek, the preview and the capture draw the same frame, and two renders with the same Chrome and FFmpeg give identical MP4 bytes. A video can have a picture behind the notes, and its loudness is matched to -16 LUFS with one gain, held under a -1 dBTP true peak, so the piano's own balance stays as rendered.
 
 ## Licenses decide what goes in
 
-Setup installs the models once into `~/.cache`, pinned to commits, checks tsumugi's checkpoints against recorded SHA-256 sums, and shows the cover weights' terms before downloading them. No GPL or AGPL code goes into the repository or its dependencies, which ruled out the transcriber YourMT3+ and the falling-notes renderer Neothesia, so the viewer's effects are drawn in-house.
+Setup installs the models once into `~/.cache`, pinned to commits, checks tsumugi's checkpoints against recorded SHA-256 sums, and shows the cover weights' terms before downloading them. No GPL or AGPL code goes into the repository or its dependencies, except GPL code under a linking exception, such as the GCC runtime libraries a SciPy wheel bundles. The rule left out the transcriber YourMT3+ and the falling-notes renderer Neothesia, and the viewer's effects are drawn in-house.
 
 tsumugi's code and weights are MIT, but tsumugi-piano-cover's weights are CC BY-NC 4.0, so an arrangement made from its cover is treated as non-commercial: its video stays non-monetized and credits the model. The default paths never read the cover. Either way a video carries only the piano pianoize renders, never the original audio or vocals separated from it.
 
 ## Where it stands
 
-Every step runs, from a link to a finished video. pianoize is at 0.1.0, developed on an Apple-silicon Mac, where the transcription takes about twice the song's length, and was built over two weeks with [hyperclaude](/projects/hyperclaude/).
+Every step runs, from a link to a finished video. pianoize is at 0.1.0, developed on an Apple-silicon Mac, where the transcription takes about twice the song's length and the stem table about the song's length again. The first version took two weeks with [hyperclaude](/projects/hyperclaude/), and it has kept changing since, mostly with what each new song shows.
