@@ -1,5 +1,5 @@
 ---
-title: "Liked, but Not on the Artist Page"
+title: "Why a Liked Song Shows as Unliked on a YouTube Music Artist Page"
 subtitle: "The same recording sits on a single, an album and a best-of as separate videos, and a like belongs to just one of them. I added canonicalize to like-surgeon to move each like to the version the artist page lists, and it turned up 7 duplicate likes I didn't know I had."
 date: 2026-11-15
 unit: like-surgeon

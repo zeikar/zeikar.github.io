@@ -1,5 +1,5 @@
 ---
-title: "More Rules Made It Worse. A Ledger Fixed It."
+title: "LLM Character Consistency: Server-Side Ledgers Beat Prompt Rules"
 subtitle: "Riroa Live has one LLM write a five-character social feed, one day at a time. Characters forgot promises, let grudges fade, and kept repeating the same invitation. Server-held state fixed that, prompt rules didn't, and most of the score I gained on one scenario turned out to be fitted to it."
 date: 2026-11-03
 unit: riroa

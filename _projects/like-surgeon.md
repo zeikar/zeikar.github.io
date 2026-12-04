@@ -38,7 +38,7 @@ A song often exists as several identical audio tracks: the single, the album, a 
 
 The move is `sync`'s repoint, with the same whole-list check, here expecting one entry swapped for the other. If the listed track is already liked, the song was liked twice under two releases, and only the extra like goes. In my library that was 71 likes across 314 artist pages, 7 of them duplicates `compare-likes` had no way to see.
 
-Artist pages turned out to be the fragile part: ytmusicapi's `get_artist` broke on a fifth of my artists, and YT Music sometimes drops the Top songs shelf from the response, so the tool parses the page itself and treats a missing song list as unreadable instead of empty ([Liked, but Not on the Artist Page](/blog/liked-but-not-on-the-artist-page/)).
+Artist pages turned out to be the fragile part: ytmusicapi's `get_artist` broke on a fifth of my artists, and YT Music sometimes drops the Top songs shelf from the response, so the tool parses the page itself and treats a missing song list as unreadable instead of empty ([Why a Liked Song Shows as Unliked on a YouTube Music Artist Page](/blog/liked-but-not-on-the-artist-page/)).
 
 ## What stays manual
 

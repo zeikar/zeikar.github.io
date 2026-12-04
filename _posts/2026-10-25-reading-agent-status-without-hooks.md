@@ -1,5 +1,5 @@
 ---
-title: "Reading Agent Status Without Hooks"
+title: "Reading Claude Code and Codex Status Without Hooks (OSC 7501)"
 subtitle: "Claude Code and Codex now tell the terminal when they're working, waiting on you, or finished, through OSC 7501, an escape sequence not yet three weeks old. Listening to it takes no hooks, but the two agents speak it differently, and the hard part turns out to be knowing when a turn is done."
 date: 2026-10-25
 unit: vaquita

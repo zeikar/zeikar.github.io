@@ -18,7 +18,7 @@ vaquita is a lightweight agentic development environment for macOS: Claude Code 
 
 Everything the sidebar knows comes from what the agents already print. The daemon scans each session's output, without emulating a terminal, for three things: OSC 7501 status reports (working, done, or blocked on a permission, a question or a login), which Claude Code sends only once the terminal answers its probe; Codex's OSC 9 notifications, which vaquita turns on with per-session `-c` options; and window titles, which name the session. The scanner caps what it buffers, so runaway output can't grow its memory, and it is fuzz-tested.
 
-The hard part is knowing when a turn is over. Claude Code sends done twice, the second with a summary; Codex never sends done, and a finished turn is an OSC 9 followed by idle. So vaquita notifies only once a turn's end has stood for a moment. An agent killed with SIGKILL reports nothing at all, so the daemon watches the PTY's foreground process group to catch it. [Reading Agent Status Without Hooks](/blog/reading-agent-status-without-hooks/) has the full story.
+The hard part is knowing when a turn is over. Claude Code sends done twice, the second with a summary; Codex never sends done, and a finished turn is an OSC 9 followed by idle. So vaquita notifies only once a turn's end has stood for a moment. An agent killed with SIGKILL reports nothing at all, so the daemon watches the PTY's foreground process group to catch it. [Reading Claude Code and Codex Status Without Hooks](/blog/reading-agent-status-without-hooks/) has the full story.
 
 ## A daemon holds the terminals
 

@@ -58,4 +58,4 @@ The runtime goes wherever WebGL2 does: a web page, an Electron window, an OBS br
 
 ## What it isn't, yet
 
-Iki is 0.x. It rigs and plays characters, but it isn't a VTuber app: there's no webcam face tracking, so your code or a host like Charivo drives the character. Characters are front views that turn about 30° either way, not full 3D turns. It can't load Live2D models, there's no native or Unity runtime, and until 1.0 the `.iki` format can still change. For production-grade rigging today, use Cubism.
+Iki is 0.x. It rigs and plays characters, but it isn't a VTuber app: there's no webcam face tracking, so your code or a host like Charivo drives the character. Characters are front views that turn about 30° either way, not full 3D turns. It can't load Live2D models, there's no native or Unity runtime, and until 1.0 the `.iki` format can still change. For production-grade rigging today, use Cubism; [Live2D alternatives, compared](/iki/live2d-alternative/) sets Iki beside Cubism, Inochi2D and Spine.

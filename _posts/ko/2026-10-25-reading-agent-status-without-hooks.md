@@ -1,5 +1,5 @@
 ---
-title: "hook 없이 에이전트 상태 읽기"
+title: "hook 없이 Claude Code, Codex 상태 읽기 (OSC 7501)"
 subtitle: "Claude Code와 Codex는 이제 작업 중인지, 내 답을 기다리는지, 끝났는지를 OSC 7501이라는, 나온 지 3주도 안 된 이스케이프 시퀀스로 터미널에 알린다. 이걸 받아 읽는 데 hook은 필요 없다. 다만 두 에이전트가 이 프로토콜을 쓰는 방식이 다르고, 정작 어려운 건 턴이 언제 끝났는지 알아내는 일이었다."
 date: 2026-10-25
 unit: vaquita
