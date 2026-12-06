@@ -36,7 +36,7 @@ Every package is MIT except `@charivo/render-live2d`, which bundles the Cubism S
 
 ## Where it runs
 
-The quickest look is the [playground](https://zeikar.dev/charivo/playground/), which needs no API key and calls no LLM. Iki's Twin and Mint react to buttons with expressions, motions, and glances, and speak pre-recorded, lip-synced lines voiced with Gemini TTS; press Startle mid-line and the face reacts while the voice keeps going. A readout lists the expression claims in play and which one wins.
+The quickest look is the [playground](https://zeikar.dev/charivo/playground/), which needs no API key and calls no LLM. It opens on Iki's Stella, with Twin and Mint a click away. They react to buttons with expressions, motions, and glances, and speak pre-recorded, lip-synced lines voiced with Gemini TTS (Stella's with Qwen3-TTS); press Startle mid-line and the face reacts while the voice keeps going. A readout lists the expression claims in play and which one wins.
 
 ![Charivo's playground with Iki's Twin smiling. Under her, the claims readout shows one explicit claim, smile, held for the next speech or 6.5 seconds. Beside her are buttons for reactions, pre-recorded voice lines, the AI pick, expressions and motions.](/assets/images/projects/charivo-playground.webp)
 
