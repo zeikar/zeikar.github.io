@@ -71,6 +71,10 @@ The fit is a brute-force search over every tempo within 15% of tsumugi's dominan
 
 The viewer is plain HTML, CSS and ES modules, and it draws any frame from a time `t`. `preview-video` serves it to a browser; `render-video` loads the same page in the installed Chrome through playwright-core and pipes a PNG per frame into FFmpeg, so the preview and the MP4 can't disagree. Where a note meets its key a flare flashes and sparks stream up, and each spark's randomness is a hash of its note's pitch, onset and its own number, so a seek, the preview and the capture draw the same frame, and two renders with the same Chrome and FFmpeg give identical MP4 bytes. A video can have a picture behind the notes, and its loudness is matched to -16 LUFS with one gain, held under a -1 dBTP true peak, so the piano's own balance stays as rendered.
 
+A playable arrangement can carry its sheet music too. [Verovio](https://github.com/rism-digital/verovio) engraves the score, four bars a page with its key signatures, into a paper band above the falling notes: the page turns with the music, a shaded cursor follows the notes being played, and a notehead takes its hand's colour while its key is down. The same sheet goes to the viewer as JSON, so the browser page draws it as well.
+
+![A pianoize frame: a made-up phrase in G major engraved as two staves in a paper band at the top, a shaded cursor on the notes being played, coloured as they sound, over green and blue notes falling onto a lit 88-key keyboard](/assets/images/projects/pianoize-sheet.webp)
+
 ## Licenses decide what goes in
 
 Setup installs the models once into `~/.cache`, pinned to commits, checks tsumugi's checkpoints against recorded SHA-256 sums, and shows the cover weights' terms before downloading them. No GPL or AGPL code goes into the repository or its dependencies, except GPL code under a linking exception, such as the GCC runtime libraries a SciPy wheel bundles. The rule left out the transcriber YourMT3+ and the falling-notes renderer Neothesia, and the viewer's effects are drawn in-house.
@@ -79,4 +83,4 @@ tsumugi's code and weights are MIT, but tsumugi-piano-cover's weights are CC BY-
 
 ## Where it stands
 
-Every step runs, from a link to a finished video. pianoize is at 0.9.0, developed on an Apple-silicon Mac, where the transcription takes about twice the song's length and the stem table about the song's length again. The first version took two weeks with [hyperclaude](/projects/hyperclaude/), and it has kept changing since, mostly with what each new song shows.
+Every step runs, from a link to a finished video. pianoize is at 0.9.1, developed on an Apple-silicon Mac, where the transcription takes about twice the song's length and the stem table about the song's length again. The first version took two weeks with [hyperclaude](/projects/hyperclaude/), and it has kept changing since, mostly with what each new song shows.
