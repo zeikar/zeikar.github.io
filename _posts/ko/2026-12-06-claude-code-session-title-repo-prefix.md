@@ -8,7 +8,7 @@ translations:
 description: "모든 세션 이름을 \"[레포] 자동 제목\"으로 바꾸는 Claude Code hook. UserPromptSubmit과 SessionStart의 sessionTitle, transcript의 ai-title 줄, fork에는 걸지 않은 이유."
 ---
 
-여러 레포에서 Claude Code 세션을 동시에 열어 두는데, `/resume` 목록이나 터미널 탭에 보이는 이름만으로는 어느 레포 세션인지 알 수 없다. 이름은 Claude Code가 첫 프롬프트를 보고 지어 주는 "컨텍스트 빨리 차는 원인" 같은 짧은 제목이고, 레포 이름은 들어가지 않는다. 그래서 `[dotfiles] 컨텍스트 빨리 차는 원인`처럼 모든 세션 이름 앞에 레포 이름을 붙이기로 했다.
+여러 레포에서 Claude Code 세션을 동시에 열어 두는데, `/resume` 목록이나 터미널 탭에 보이는 이름만으로는 어느 레포 세션인지 알 수 없다. 이름은 Claude Code가 첫 프롬프트를 보고 지어 주는 "macOS 확장자별 기본 앱 설정" 같은 짧은 제목이고, 레포 이름은 들어가지 않는다. 그래서 `[dotfiles] macOS 확장자별 기본 앱 설정`처럼 모든 세션 이름 앞에 레포 이름을 붙이기로 했다.
 
 ## 설정은 없고 hook은 두 개
 
@@ -21,7 +21,7 @@ Claude Code(2.1.337 기준)에는 이름 앞에 뭔가를 붙이는 설정이 �
 세션마다 `~/.claude/projects/` 밑에 JSONL 파일이 하나씩 생기고, hook 입력의 `transcript_path`가 그 경로를 알려 준다. 파일에서 제목을 grep해 보니 제목만 담은 줄이 따로 있었다.
 
 ```json
-{"type":"ai-title","aiTitle":"컨텍스트 빨리 차는 원인","sessionId":"7db809bf-..."}
+{"type":"ai-title","aiTitle":"macOS 확장자별 기본 앱 설정","sessionId":"a5336c73-..."}
 ```
 
 이 줄은 첫 프롬프트를 보낸 뒤 Claude Code가 백그라운드에서 쓰고, 같은 내용으로 여러 번 남기도 한다. 내 컴퓨터에서 이 줄이 있는 세션 104개를 봤는데 제목이 중간에 바뀐 세션은 하나도 없었다. 그러니 한 번 읽어 고정해도 된다.

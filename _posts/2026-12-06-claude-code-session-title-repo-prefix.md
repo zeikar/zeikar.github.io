@@ -9,7 +9,7 @@ translations:
 description: "A Claude Code hook that names every session \"[repo] <generated title>\": sessionTitle from UserPromptSubmit and SessionStart, the ai-title line in the transcript, and why forks are left out."
 ---
 
-I keep Claude Code sessions open in several repos at once, and the names in `/resume` and the terminal tabs don't say which repo a session is in. The name is a short title Claude Code writes from the first prompt, like "Context filling up fast", and the repo isn't part of it. I wanted every name to start with the repo: `[dotfiles] Context filling up fast`.
+I keep Claude Code sessions open in several repos at once, and the names in `/resume` and the terminal tabs don't say which repo a session is in. The name is a short title Claude Code writes from the first prompt, like "Default apps per file extension", and the repo isn't part of it. I wanted every name to start with the repo: `[dotfiles] Default apps per file extension`.
 
 ## No setting, two hooks
 
@@ -22,7 +22,7 @@ The catch was getting hold of the generated title, the part I wanted to keep. Ho
 Each session is a JSONL file under `~/.claude/projects/`, and the hook input gives its path as `transcript_path`. Grepping one for the title turned up a line just for it:
 
 ```json
-{"type":"ai-title","aiTitle":"Context filling up fast","sessionId":"7db809bf-..."}
+{"type":"ai-title","aiTitle":"Default apps per file extension","sessionId":"a5336c73-..."}
 ```
 
 Claude Code writes it in the background after the first prompt, sometimes more than once with the same text. Of the 104 sessions on my machine that have one, none ever changed its title, so reading it once loses nothing.
