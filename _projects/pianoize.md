@@ -15,7 +15,7 @@ last_modified_at: 2026-12-02
 pianoize turns a song into a piano arrangement for two hands and plays it as falling notes, Synthesia style, with the right hand in green and the left in blue. Give it a YouTube link or an audio file and it transcribes the song on your own machine: the band with a track per instrument, the sung melody, and a generated piano cover. Claude writes the arrangement bar by bar as a plain-text score; pianoize builds it into MIDI, checks it, and renders audio and a 1920×1080, 60 fps video. It's a Claude Code plugin and a Python CLI, and the recording never leaves your computer. The [viewer](https://zeikar.dev/pianoize/) plays a finished arrangement in the browser, and the videos are made for [pianoize's YouTube channel](https://www.youtube.com/@pianoizemusic). This one is Ereve (Raindrop Flower) from the MapleStory soundtrack:
 
 <figure class="project-image">
-  <iframe src="https://www.youtube-nocookie.com/embed/eLgVMrafvJQ" title="Ereve (Raindrop Flower), MapleStory OST: piano arrangement by pianoize" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+  <iframe src="https://www.youtube-nocookie.com/embed/1TtJTxuAGCM" title="Beacon of Light (光の道標), Kano (鹿乃), Azur Lane ED: piano arrangement by pianoize" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
 </figure>
 
 ## Why Claude writes the score
@@ -79,4 +79,4 @@ tsumugi's code and weights are MIT, but tsumugi-piano-cover's weights are CC BY-
 
 ## Where it stands
 
-Every step runs, from a link to a finished video. pianoize is at 0.1.0, developed on an Apple-silicon Mac, where the transcription takes about twice the song's length and the stem table about the song's length again. The first version took two weeks with [hyperclaude](/projects/hyperclaude/), and it has kept changing since, mostly with what each new song shows.
+Every step runs, from a link to a finished video. pianoize is at 0.9.0, developed on an Apple-silicon Mac, where the transcription takes about twice the song's length and the stem table about the song's length again. The first version took two weeks with [hyperclaude](/projects/hyperclaude/), and it has kept changing since, mostly with what each new song shows.
