@@ -1,8 +1,8 @@
 ---
 layout: project
 title: "DOGimg"
-description: "Dynamic Open Graph image generator that creates share-ready preview cards from any URL."
-tagline: "Dynamic Open Graph Image Generator"
+description: "Free dynamic Open Graph image generator that turns any URL into a link preview card."
+tagline: "Free Dynamic Open Graph Image Generator API"
 tech_stack: ["Next.js", "next/og", "Node.js", "undici", "TypeScript", "Tailwind CSS"]
 github_url: "https://github.com/zeikar/dogimg"
 demo_url: "https://dogimg.vercel.app"
@@ -11,7 +11,7 @@ gadget_no: 4
 date: 2023-01-22
 ---
 
-DOGimg turns any URL into an Open Graph image with a single API call. Point it at a page and it returns a 1200×630 PNG drawn from that page's own metadata: its title, its icon, its color. There's no key and no design step, and a page that declares almost nothing still gets a card of its own.
+DOGimg turns any URL into an Open Graph (OG) image with a single API call. Point it at a page and it returns a 1200×630 PNG drawn from that page's own metadata: its title, its icon, its color. There's no key and no design step, and a page that declares almost nothing still gets a card of its own.
 
 ```html
 <meta property="og:image" content="https://dogimg.vercel.app/api/og?url=https://your-site.com/post" />

@@ -10,7 +10,7 @@ gadget_no: 30
 date: 2025-02-06
 ---
 
-dotfiles is the setup every machine of mine starts from: zsh and git config symlinked into `$HOME` by GNU Stow, plus a Brewfile and a macOS defaults script. Most of the repo, and most of its commits, are the Claude Code side: the global `CLAUDE.md`, `settings.json`, my own skills and agents, and the status line. I change it whenever a session teaches me something, so it moves about as often as my projects do.
+dotfiles is the setup every machine of mine starts from: zsh and git config symlinked into `$HOME` by GNU Stow, plus a Brewfile and a macOS defaults script that also sets default apps per file extension. Most of the repo, and most of its commits, are the Claude Code side: the global `CLAUDE.md`, `settings.json`, my own skills and agents, the status line, and a [hook](/blog/claude-code-session-title-repo-prefix/) that puts the repo name in front of each session's title. I change it whenever a session teaches me something, so it moves about as often as my projects do.
 
 ## One rulebook for Claude and Codex
 
@@ -18,7 +18,7 @@ The general working rules (think before coding, keep it simple, verify before ca
 
 ## A status line with both rate limits
 
-`statusline.sh` turns the JSON Claude Code pipes to it into three lines: model, effort, context gauge, branch and cost on top, then a small table of 5-hour and 7-day limits, one row for Claude and one for Codex.
+`statusline.sh` turns the JSON Claude Code pipes to it into three lines: model, effort, context gauge with used and total tokens, branch and cost on top, then a small table of 5-hour and 7-day limits, one row for Claude and one for Codex.
 
 Claude Code sends its own limits in that JSON; Codex's don't come from anywhere Claude Code knows about. The script starts `codex app-server` in a read-only sandbox, speaks just enough JSON-RPC to call `account/rateLimits/read`, and caches the answer. The fetch takes about a second over the network, so it runs in the background at most every two minutes behind a `mkdir` lock, and the line always renders from the cache. When fetches keep failing, the row says how old its numbers are instead of passing them off as current.
 

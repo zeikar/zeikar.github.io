@@ -1,7 +1,7 @@
 ---
 layout: project
 title: "Ludoweft"
-description: "Claude Code and Codex plugin where an agent translates a game's text and a deterministic CLI extracts, validates and rebuilds the game files."
+description: "Game localization plugin for Claude Code and Codex, where an agent translates the text and a deterministic CLI extracts, validates and rebuilds the game files."
 tagline: "AI Fan Translation Toolkit for Visual Novels"
 tech_stack: ["Node.js", "Claude Code plugin", "Codex plugin", "JSONL", "FreeMote"]
 github_url: "https://github.com/zeikar/ludoweft"
@@ -10,7 +10,7 @@ gadget_no: 20
 date: 2026-08-23
 ---
 
-Ludoweft is a toolkit for making fan translation patches with a coding agent, aimed at text-heavy PC games like visual novels. An adapter turns game resources into a JSONL workspace, the agent translates and reviews it, and the CLI validates the result and rebuilds the files. It ships no game assets, keys or translated text. The same skill and CLI install as a plugin for Claude Code or Codex, with no npm dependencies.
+Ludoweft is a game localization toolkit for making fan translation patches with a coding agent, aimed at moddable, text-heavy PC games like visual novels. An adapter turns game resources into a JSONL workspace, the agent translates and reviews it, and the CLI validates the result and rebuilds the files. It ships no game assets, keys or translated text. The same skill and CLI install as a plugin for Claude Code or Codex, with no npm dependencies.
 
 ## The agent translates, the CLI keeps the gates
 
@@ -34,7 +34,7 @@ Every gate checks structure. The bundled skill covers the rest, much of it learn
 
 ## Where it stands
 
-Pre-alpha; adapter APIs may still change. The experimental `freemote-info-psb` adapter is verified only against STEINS;GATE RE:BOOT, with other MAGES titles listed as untested. It isn't on npm; the plugins install from GitHub:
+Pre-alpha; adapter APIs may still change. The experimental `freemote-info-psb` adapter is verified only against STEINS;GATE RE:BOOT, with other MAGES titles such as STEINS;GATE 0, CHAOS;CHILD and ANONYMOUS;CODE listed as untested. It isn't on npm; the plugins install from GitHub:
 
 ```
 claude plugin marketplace add zeikar/ludoweft

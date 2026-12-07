@@ -29,7 +29,7 @@ Treating the Pokédex as a lookup table works until the first edge case, so the 
 - **A live clock and date** on a handheld-style LCD. The clock ticks every second and the colons blink, and the Clock key (or `#clock` in a link) shows only the clock, full screen.
 - **A numeral system switch.** Decimal, Binary and Hexadecimal sit next to Pokémon as if nothing were unusual.
 - **A generation picker.** Gen 1 is the default; pick Gen 9 and the base grows to 1026, so 2026 becomes Bulbasaur, Gholdengo.
-- **A converter** that takes any whole number up to 40 digits and shows the place-value expansion (`2026 = 13 × 152¹ + 50 × 152⁰`). The number, generation and hardcore mode stay in the address, so a link like `?n=2026&gen=9` opens the same view.
+- **A converter** that takes any whole number up to 40 digits, adds and subtracts (Bulbasaur + Bulbasaur = Ivysaur), and shows the place-value expansion (`2026 = 13 × 152¹ + 50 × 152⁰`). The number, generation and hardcore mode stay in the address, so a link like `?n=2026&gen=9` opens the same view.
 - **Hardcore mode**, which turns every sprite into a silhouette. Work out the time from the silhouettes alone.
 
 ## How it's built

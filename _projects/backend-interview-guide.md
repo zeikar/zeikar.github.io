@@ -1,8 +1,8 @@
 ---
 layout: project
 title: "Backend Interview Guide"
-description: "Korean backend interview guide organized across database, cloud, system design, and programming, drafted and reviewed with Codex, Claude Code, and an agent harness."
-tagline: "Korean Tech Interview Study Notes"
+description: "Korean backend interview guide (백엔드 개발자 면접 가이드) covering questions on databases, cloud, system design, and programming, drafted and reviewed with Codex, Claude Code, and an agent harness."
+tagline: "Interview Questions in Korean"
 tech_stack: ["Codex", "Claude Code", "Agent Harness", "Markdown", "Python", "GitHub"]
 github_url: "https://github.com/zeikar/backend-interview-guide"
 demo_url: "https://zeikar.dev/backend-interview-guide/"
@@ -11,7 +11,7 @@ gadget_no: 6
 date: 2024-09-01
 ---
 
-A Korean-language knowledge base for backend interviews — built because solid mid-to-senior interview material in Korean is genuinely hard to find. It's Markdown-first and organized for prep, not flashcards: each topic is about explaining trade-offs out loud, not memorizing a definition.
+A Korean-language knowledge base for backend interview questions (백엔드 면접 질문) — built because solid mid-to-senior interview material in Korean is genuinely hard to find. It's Markdown-first and organized for prep, not flashcards: each topic is about explaining trade-offs out loud, not memorizing a definition.
 
 ## What's covered
 

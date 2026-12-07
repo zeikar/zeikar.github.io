@@ -83,4 +83,4 @@ tsumugi's code and weights are MIT, but tsumugi-piano-cover's weights are CC BY-
 
 ## Where it stands
 
-Every step runs, from a link to a finished video. pianoize is at 0.9.1, developed on an Apple-silicon Mac, where the transcription takes about twice the song's length and the stem table about the song's length again. The first version took two weeks with [hyperclaude](/projects/hyperclaude/), and it has kept changing since, mostly with what each new song shows.
+Every step runs, from a link to a finished video. pianoize is at 0.9.2, developed on an Apple-silicon Mac, where the transcription takes about twice the song's length and the stem table about the song's length again. The first version took two weeks with [hyperclaude](/projects/hyperclaude/), and it has kept changing since, mostly with what each new song shows.

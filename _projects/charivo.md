@@ -11,14 +11,14 @@ gadget_no: 12
 date: 2025-09-16
 ---
 
-**Charivo** is an open-source TypeScript framework for AI characters that talk, react, and look at you: a Live2D or [Iki](/projects/iki/) model on a canvas, a language model behind it, and a voice going in and out. Each of those is its own `@charivo/*` package on npm behind an interface, so moving a character from OpenAI to Gemini, or from typed chat to live voice, means swapping a client, not rewriting the app. It's the character's embodiment, not an agent framework: planning, long-term memory, and deciding when to speak stay in your app or agent runtime.
+**Charivo** is an open-source TypeScript framework for AI characters that talk, react, and look at you: a Live2D or [Iki](/projects/iki/) model on a canvas, a language model behind it, and a voice going in and out. Each of those is its own `@charivo/*` package on npm behind an interface, so moving a character from OpenAI to Gemini, or from typed chat to live voice, means swapping a client, not rewriting the app. It's the character's embodiment, not an agent framework: planning, long-term memory, and deciding when to speak stay in your app or agent runtime. The autonomous [AI VTuber](https://github.com/zeikar/charivo/tree/main/examples/vtuber) (AITuber) example shows that last layer built in an app.
 
 ## Two ways to hold a conversation
 
 - **Cascade.** Text goes to an LLM, the reply goes to TTS, and the TTS manager analyzes the audio to drive lip sync. A new message cancels the turn still in flight, and `interrupt()` stops a reply mid-sentence.
 - **Realtime.** A realtime manager replaces the LLM + TTS pair with one speech-to-speech session: OpenAI Realtime over WebRTC or Gemini Live over WebSocket. Your server route only starts the session and hands out a short-lived credential. After that, the browser streams microphone audio straight to the provider and plays the voice back itself.
 
-OpenAI and Gemini both cover every modality: chat, TTS, STT, and realtime. Chat has a third provider, a local OpenClaw agent. Speech-to-text also comes in streaming form, so a transcript fills in while you're still talking.
+OpenAI and Gemini both cover every modality: chat, TTS, STT, and realtime. Chat has a third provider, a local OpenClaw agent, and TTS a keyless local mlx-audio model on Apple Silicon. Speech-to-text also comes in streaming form, so a transcript fills in while you're still talking.
 
 ## Keys belong on the server
 
@@ -40,7 +40,7 @@ The quickest look is the [playground](https://zeikar.dev/charivo/playground/), w
 
 ![Charivo's playground with Iki's Twin smiling. Under her, the claims readout shows one explicit claim, smile, held for the next speech or 6.5 seconds. Beside her are buttons for reactions, pre-recorded voice lines, the AI pick, expressions and motions.](/assets/images/projects/charivo-playground.webp)
 
-The other two demos talk back. The [web app](https://charivo.vercel.app/) lets you switch every provider from a settings menu and talk to Live2D or Iki characters, including Iki's [Twin](https://charivo.vercel.app/?character=twin) and full-body [Mint](https://charivo.vercel.app/?character=mint). The [Companion](https://charivo-companion.vercel.app/) is voice-first and remembers you across sessions in the same browser. The docs live at [zeikar.dev/charivo](https://zeikar.dev/charivo/), and a typed-chat character starts from:
+The other two demos talk back. The [web app](https://charivo.vercel.app/) lets you switch every provider from a settings menu and talk to Live2D or Iki characters, including Iki's [Twin](https://charivo.vercel.app/?character=twin) and full-body [Mint](https://charivo.vercel.app/?character=mint). The [Companion](https://charivo-companion.vercel.app/) is a voice-first AI companion that remembers you across sessions in the same browser. The docs live at [zeikar.dev/charivo](https://zeikar.dev/charivo/), and a typed-chat character starts from:
 
 ```
 pnpm add @charivo/core @charivo/llm @charivo/tts @charivo/render @charivo/render-live2d

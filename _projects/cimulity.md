@@ -2,7 +2,7 @@
 layout: project
 title: "Cimulity"
 description: "A SimCity-style city builder for the browser, where workers are matched to jobs over the road network and their commutes become traffic."
-tagline: "SimCity-Style Browser City Builder"
+tagline: "SimCity-Style City Simulation Game in the Browser"
 tech_stack: ["PixiJS", "TypeScript", "Next.js", "React", "Vitest"]
 github_url: "https://github.com/zeikar/cimulity"
 demo_url: "https://zeikar.dev/cimulity/"
@@ -11,7 +11,7 @@ gadget_no: 13
 date: 2026-01-07
 ---
 
-**Cimulity** is an open-source, MIT-licensed SimCity-style city builder that runs in the browser, written in TypeScript on PixiJS and Next.js. You lay roads, zone land as residential, commercial or industrial, and place power plants, water towers, police and fire stations, hospitals, schools and parks on a 64×64 isometric map. The simulation decides what gets built. The ground is a generated heightmap you can raise, lower and flatten, and anything at or below sea level is water. It's an open-ended sandbox with no win or lose condition. It's playable, still growing, and built with my Claude Code plugin [hyperclaude](/projects/hyperclaude/).
+**Cimulity** is an open-source, MIT-licensed city simulation game in the SimCity vein that runs in the browser, written in TypeScript on PixiJS and Next.js. You lay roads, zone land as residential, commercial or industrial, and place power plants, water towers, police and fire stations, hospitals, schools and parks on a 64×64 isometric map. The simulation decides what gets built. The ground is a generated heightmap you can raise, lower and flatten, and anything at or below sea level is water. It's an open-ended sandbox with no win or lose condition. It's playable, still growing, and built with my Claude Code plugin [hyperclaude](/projects/hyperclaude/).
 
 ## Everything runs over the roads
 

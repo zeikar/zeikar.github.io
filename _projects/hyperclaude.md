@@ -2,7 +2,7 @@
 layout: project
 title: "hyperclaude"
 description: "Claude Code plugin where Claude plans and writes the code and Codex reviews it read-only, looping until Codex has nothing blocking left."
-tagline: "Claude Code Plugin for Codex Plan & Code Review"
+tagline: "Multi-Agent Claude Code Plugin with Codex Review"
 tech_stack: ["Claude Code plugin", "Codex CLI", "Node.js", "git"]
 github_url: "https://github.com/zeikar/hyperclaude"
 demo_url: "https://zeikar.dev/hyperclaude/"
@@ -11,7 +11,7 @@ gadget_no: 16
 date: 2026-05-10
 ---
 
-hyperclaude runs a coding task through a fixed division of labor: Claude is the builder, Codex is the critic. Claude researches, plans, writes the code and updates the docs. Codex reviews the plan, the diff and the docs. Small changes skip the steps they don't need, but a behavior change always gets a code review. I run my own projects through it.
+hyperclaude runs a coding task through a gated pipeline with a fixed division of labor: Claude is the builder, Codex is the critic. Claude researches, plans, writes the code and updates the docs. Codex reviews the plan, the diff and the docs. Small changes skip the steps they don't need, but a behavior change always gets a code review. I run my own projects through it.
 
 ## Codex reviews, never edits
 
@@ -19,7 +19,7 @@ Every Codex call goes through one Node bridge script, the only part of the plugi
 
 ## Loops that stop on their own
 
-The plan, implement and docs loops run review → revise without me. Claude's agent in each loop is spawned once and keeps its context between rounds, and Codex resumes its own review thread. After each review the loop sorts findings by what they say, not by the severity label Codex attached. Correctness bugs, security holes, broken tests and missing behavior block, and so do wrong file paths or task order in a plan. Style and nits get reported but never start another round. The loop ends when a review has nothing blocking, or at a cap on review rounds.
+The plan, implement and docs loops run review → revise without me. Codex reviews unless I ask for Claude, or Codex's usage runs ahead of its rate-limit window; then a Claude reviewer agent that never sees the builder's reasoning takes the seat. Claude's agent in each loop is spawned once and keeps its context between rounds, and Codex resumes its own review thread. After each review the loop sorts findings by what they say, not by the severity label Codex attached. Correctness bugs, security holes, broken tests and missing behavior block, and so do wrong file paths or task order in a plan. Style and nits get reported but never start another round. The loop ends when a review has nothing blocking, or at a cap on review rounds.
 
 What made plans converge came out of measuring round counts. The longest-running plans were 40–47% preamble, including sections that existed only to answer the previous review, and those drew new findings of their own. The one that converged cleanly was 12%. The planner now keeps a plan to a task list and re-reads whatever a finding cites before editing. Codex also kept flagging things I had asked for as scope creep, because it never saw the conversation, so reviews now carry a short brief of what was requested.
 

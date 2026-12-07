@@ -11,7 +11,7 @@ gadget_no: 31
 date: 2026-11-04
 ---
 
-Elsewhere is a screensaver you leave running in a browser tab. The ship flies itself from the first frame: white stars rush past in warp, and about every 40 seconds it drops out of warp for an encounter. A seeded planet, asteroid or comet grows from a dot, or a nebula slowly brightens; either way it passes alongside and falls behind. The controls and cursor hide after a few seconds, and a Screen Wake Lock keeps the display on where the browser supports it. Each load is a new trip whose seed lands in the URL, so a copied link replays the same planets in the same order.
+Elsewhere is a screensaver you leave running in a browser tab, inspired by the Windows Starfield screensaver. The ship flies itself from the first frame: white stars rush past in warp, and about every 40 seconds it drops out of warp for an encounter. A seeded planet, asteroid or comet grows from a dot, or a nebula slowly brightens; either way it passes alongside and falls behind. The controls and cursor hide after a few seconds, and a Screen Wake Lock keeps the display on where the browser supports it. Each load is a new trip whose seed lands in the URL, so a copied link replays the same planets in the same order.
 
 It is also the project I pointed [Octoperator](/projects/octoperator/) at. I gave it my plan document; it split the plan into issues with acceptance criteria, and what I noticed while watching became more issues. Getting from an empty repo to the finished MVP, plus the fixes from trying it, took 35 merged pull requests over about 48 hours, each one carrying its own posted review.
 

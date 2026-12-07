@@ -1,7 +1,7 @@
 ---
 layout: project
 title: "KakaoTalk Viewer"
-description: "Browser-only viewer for KakaoTalk export files with search, date navigation, and multi-platform parser support."
+description: "Browser-only KakaoTalk chat viewer (카카오톡 뷰어) for exported chats, with search, date navigation, and multi-platform parser support."
 tagline: "In-Browser Reader for Chat Exports"
 tech_stack: ["Preact", "TypeScript", "Vite", "Tailwind CSS", "Vitest"]
 github_url: "https://github.com/zeikar/kakaotalk-viewer"
@@ -11,7 +11,7 @@ gadget_no: 3
 date: 2021-12-17
 ---
 
-KakaoTalk Viewer opens exported KakaoTalk chat files in the browser and renders them like the real messenger — date dividers, multiline messages, join/leave notices, links — so a long backed-up conversation is actually readable. Everything happens client-side; the chat file never leaves your browser.
+KakaoTalk Viewer opens exported KakaoTalk chat files (카카오톡 대화 내보내기) in the browser and renders them like the real messenger — date dividers, multiline messages, join/leave notices, links — so a long backed-up conversation is actually readable. Everything happens client-side; the chat file never leaves your browser.
 
 ## What it handles
 

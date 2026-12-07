@@ -11,7 +11,7 @@ gadget_no: 23
 date: 2026-09-29
 ---
 
-chordotomy takes a recording and dissects its harmony. It finds the chords on the beat and reads the bass under each one, so slash chords come out as slash chords. Then it estimates the key and where it changes, and gives every chord a Roman numeral and a role: diatonic, secondary dominant, borrowed or chromatic. A [browser viewer](https://zeikar.dev/chordotomy/) plays the recording with its chords and lets you correct them, and an agent skill writes the chords out and explains the moves it flagged. It analyzes and doesn't transcribe: no staff notation, no melody, on purpose. Most of what people will feed it is commercial recordings, so the audio never leaves your machine. And yes, the name is also a spinal surgery.
+chordotomy takes a recording and dissects its harmony. It finds the chords on the beat and reads the bass under each one, so slash chords come out as slash chords. Then key detection finds the key and where it changes, and every chord gets a Roman numeral and a role: diatonic, secondary dominant, borrowed or chromatic. A [browser viewer](https://zeikar.dev/chordotomy/) plays the recording with its chords and lets you correct them, and an agent skill writes the chords out and explains the moves it flagged. It analyzes and doesn't transcribe: no staff notation, no melody, on purpose. Most of what people will feed it is commercial recordings, so the audio never leaves your machine. And yes, the name is also a spinal surgery.
 
 ## Two engines, one analysis
 
@@ -41,8 +41,8 @@ The viewer re-runs the analysis after every edit, through a JavaScript port. Pyt
 
 ## No LLM in the analyzer
 
-The analyzer never calls an LLM, which keeps it deterministic and testable, and needs no API key. The `extract-chords` skill, installable as a Claude Code plugin or into other agents, runs the analysis locally on a recording or a YouTube link, writes the chords out as a timed chart, and on request explains the key changes, secondary dominants, borrowed chords and bass lines. The agent only ever sees the chord timeline, never the audio.
+The analyzer never calls an LLM, which keeps it deterministic and testable, and needs no API key. The `extract-chords` skill, installable as a Claude Code plugin or into other agents, runs the analysis locally on a recording or a YouTube link, writes the chords out as a timed chart, and on request explains the key changes, secondary dominants, borrowed chords and bass lines. By default the agent sees only the chord timeline, never the audio. 0.4.0 adds an opt-in precision mode, a `read-chords` skill: an agent reads the chords from the notes of a transcription MIDI you bring, melody included, and `chordotomy apply` checks what it wrote.
 
 ## Where it stands
 
-Version 0.3.1 is on PyPI. Nothing GPL or AGPL goes in, and the README states what each model was trained on, so anyone who would rather skip models trained on commercial recordings can stay on the DSP. Known gaps are written down: some slash chords still come out in root position, the DSP doesn't call sus2 or 7sus4, and a chart may name a different chord over the same bass. It was built with [hyperclaude](/projects/hyperclaude/), with Codex reviewing the code.
+Version 0.4.0 is on PyPI. Nothing GPL or AGPL goes in, and the README states what each model was trained on, so anyone who would rather skip models trained on commercial recordings can stay on the DSP. Known gaps are written down: some slash chords still come out in root position, the DSP doesn't call sus2 or 7sus4, and a chart may name a different chord over the same bass. It was built with [hyperclaude](/projects/hyperclaude/), with Codex reviewing the code.

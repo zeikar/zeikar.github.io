@@ -1,7 +1,7 @@
 ---
 layout: project
 title: "Whozzie"
-description: "Random name picker that keeps one list of names for a spinning wheel, real-physics 3D dice and a ladder game, in English and Korean."
+description: "Random name picker that keeps one list of names for a spin wheel, a real-physics 3D dice roller and a ladder game, in English and Korean."
 tagline: "Random Name Picker with Wheel, Dice & Ladder"
 tech_stack: ["Next.js", "three.js", "React Three Fiber", "Rapier", "next-intl", "TypeScript", "Web Crypto API", "Tailwind CSS", "Vitest"]
 github_url: "https://github.com/zeikar/whozzie"
@@ -11,7 +11,7 @@ gadget_no: 9
 date: 2025-04-22
 ---
 
-Whozzie ("Who's it gonna be?") is for the moment a group can't decide. Write the names down once, then spin a wheel, roll 3D dice, or play the ladder game (Amidakuji) with the same list, and whoever gets picked is circled in red pen. There's no sign-up, and the names never leave the browser.
+Whozzie ("Who's it gonna be?") is for the moment a group can't decide. Write the names down once, then spin a wheel, roll 3D dice, or play the ladder game (Amidakuji, 사다리타기) with the same list, and whoever gets picked is circled in red pen. There's no sign-up, and the names never leave the browser.
 
 ## The animation never decides
 

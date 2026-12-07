@@ -1,8 +1,8 @@
 ---
 layout: project
 title: "Wander"
-description: "Text-first travel game in the browser: cross a seeded map of a region you don't know, read the signs on the road, and keep nothing between journeys but what you've learned."
-tagline: "Text-Based Travel Game for the Browser"
+description: "Text-first fantasy travel RPG in the browser: cross a procedurally generated region you don't know, read the signs on the road, and keep nothing between journeys but what you've learned."
+tagline: "Text-Based Travel RPG for the Browser"
 tech_stack: ["TypeScript", "React", "Vite", "Vitest", "Canvas 2D", "SVG", "localStorage", "GitHub Actions"]
 github_url: "https://github.com/zeikar/project-wander"
 demo_url: "https://zeikar.dev/project-wander/"
@@ -11,7 +11,7 @@ gadget_no: 24
 date: 2026-07-28
 ---
 
-Wander is a short travel game told mostly in text, played in the browser in Korean or English. Each journey crosses a region you don't know: a village, five days of road, and three far places known only from a rumour. Every day you pick a road, seeing from a day away only a sign, like several sets of tracks in a single line. On arrival there's an animal, a place, a person or a quiet day, and how you deal with it trades health against food. Reach a far place and you see its sight only if your notebook holds the fact it needs; otherwise the game tells you what kind of thing you were missing. There are no levels, gear or gold. What carries over is what you know: the notebook, the regions a sight has opened, the far places you've reached and the people you've met.
+Wander is a short travel game told mostly in text, played in the browser in Korean or English. Each journey crosses a region you don't know: a village, five days of road, and three far places known only from a rumour. Every day you pick a road, seeing from a day away only a sign, like several sets of tracks in a single line. On arrival there's an animal, a place, a person or a quiet day, and how you deal with it trades health against food. Reach a far place and you see its sight only if your notebook holds the fact it needs; otherwise the game tells you what kind of thing you were missing. It's an RPG without levels, gear or gold. What carries over is what you know: the notebook, the regions a sight has opened, the far places you've reached and the people you've met.
 
 ## The whole journey is rolled before the first step
 

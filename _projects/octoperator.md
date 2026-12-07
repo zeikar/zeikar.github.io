@@ -12,7 +12,7 @@ date: 2026-06-23
 
 Octoperator lets Claude Code work through GitHub on its own. `/octoperator:auto 42` takes issue #42 from a branch to a merge: code and tests, a pull request that closes the issue, a structured review posted to it, fixes for what the review found, and a regular merge commit. `/octoperator:autopilot` repeats that over the backlog and, once nothing is left, proposes what to build next. Every step is an issue, a branch, a PR or a review, so the trail from request to merge sits in GitHub rather than in a chat transcript. It drives the `gh` CLI with your own login: no server, no stored token, no GitHub App. A Projects v2 board is optional and detected at setup.
 
-Octoperator is also built with itself. Most of its 55 merged PRs carry a review it wrote itself, posted as a comment with the verdict on top, because GitHub doesn't let authors approve their own pull requests. And it built [Elsewhere](/projects/elsewhere/), a space screensaver for the browser, from an empty repo to what's live today in 35 merged PRs over about two days.
+Octoperator is also built with itself. Most of its 64 merged PRs carry a review it wrote itself, posted as a comment with the verdict on top, because GitHub doesn't let authors approve their own pull requests. And it built [Elsewhere](/projects/elsewhere/), a space screensaver for the browser, from an empty repo to what's live today in 35 merged PRs over about two days.
 
 ## A merge has to get through a gate
 
@@ -34,7 +34,7 @@ Every autopilot run has a cycle cap, and continuing means starting it again. `se
 
 Each run appends a JSON entry to an issue labeled `octoperator-ledger`: cycles used, what merged, what was held, what was proposed. After three runs without a gain, autopilot switches to observe mode and only proposes until someone passes `--resume`. A gain is a merge, or, in a project started by `genesis` (below), more scenario evals passing than ever before.
 
-`/octoperator:genesis` begins a project from one sentence: it researches what already exists, writes a proposal and stops for a human, then on `--approve` creates the private repo, the scenario evals and an MVP epic. When every eval passes and nothing is left to build, autopilot plans the next milestone as a PR that goes through the same gate. Scheduling stays local, through Claude Code's in-session cron, `/loop` or `claude -p`; a cloud runner was ruled out because Claude Code cloud sessions block GitHub's GraphQL API.
+`/octoperator:genesis` begins a project from one sentence: it researches what already exists, writes a proposal and stops for a human, then on `--approve` creates the private repo, the scenario evals and an MVP epic. When every eval passes and nothing is left to build, autopilot plans the next milestone as a PR that goes through the same gate. Scheduling is local, through Claude Code's in-session cron, `/loop` or `claude -p`; a scheduled cloud run is still untested. Claude Code cloud sessions block GitHub's GraphQL API, so the lifecycle runs over REST and works in one too, without a Projects board.
 
 ## One plain command per step
 
