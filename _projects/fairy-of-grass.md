@@ -10,7 +10,7 @@ gadget_no: 2
 date: 2020-12-15
 ---
 
-Fairy of Grass (잔디요정) keeps a GitHub contribution graph (GitHub 잔디) green by committing for you. It's a template repo: a GitHub Actions workflow runs once a day (~12:00 GMT) and pushes an empty commit, which counts as a contribution without pretending to be real work.
+Fairy of Grass (잔디요정) keeps your GitHub contribution graph green by committing for you. It's a template repo: a GitHub Actions workflow runs once a day (~12:00 GMT) and pushes an empty commit, which counts as a contribution without pretending to be real work.
 
 ## Setup is three steps
 

@@ -11,7 +11,7 @@ gadget_no: 6
 date: 2024-09-01
 ---
 
-A Korean-language knowledge base for backend interview questions (백엔드 면접 질문) — built because solid mid-to-senior interview material in Korean is genuinely hard to find. It's Markdown-first and organized for prep, not flashcards: each topic is about explaining trade-offs out loud, not memorizing a definition.
+A Korean-language knowledge base for backend interview questions — built because solid mid-to-senior interview material in Korean is genuinely hard to find. It's Markdown-first and organized for prep, not flashcards: each topic is about explaining trade-offs out loud, not memorizing a definition.
 
 ## What's covered
 
