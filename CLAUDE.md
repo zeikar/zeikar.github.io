@@ -36,6 +36,10 @@ A project's explicit `image:` is therefore also its `og:image`, so keep it PNG (
 
 When debugging Google/social cards, check the layout AND [_plugins/og_image.rb](_plugins/og_image.rb) before `_config.yml`.
 
+### llms.txt is generated
+
+[llms.txt](llms.txt) (served at `/llms.txt`) lists the site's description, then every project (tagline, description, source, demo) in `project_order.yml` order, then the English posts with their descriptions, so a new project or post joins it with no edit there. A project whose own site serves an llms.txt sets `llms_url:` (Iki does) and the entry points at it.
+
 ### Analytics events
 
 GA4 loads only in production builds ([_layouts/default.html](_layouts/default.html)). Its config sends `page_location` without the hash (the resume's `#name=` stays out of GA) and tags a browser that once opened `/?internal` as `traffic_type: internal`, which GA's Internal Traffic filter drops. Custom events, all in [assets/js/main.js](assets/js/main.js) except the bench's: `project_link` (`project`, `link_type` demo/github, `placement` project_page/card/post_unit) from any link with `data-track`, the key event, since demos on zeikar.dev never count as outbound clicks; `project_open` (`project`, `placement` bench/card/post_unit/post_meta/post_row/other); `language_switch` (`to_lang`); `resume_print` (`lang`); `bench_throw` (`project`, once per page, [assets/js/bench.js](assets/js/bench.js)). A new demo or source link gets the same `data-track` / `data-project` / `data-placement` attributes. An event fired by a click that navigates in the same tab (`project_open`, `language_switch`) would never reach GA, since the page unloads before gtag's batch goes out, so `trackOnLeave` parks one entry in sessionStorage with the destination path, and only that destination sends it. Its `page_location` is therefore the destination page; `page_referrer` and `placement` say where the click was. A new same-tab event goes through it too.

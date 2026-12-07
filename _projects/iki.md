@@ -16,6 +16,7 @@ tech_stack:
   ]
 github_url: "https://github.com/zeikar/iki"
 demo_url: "https://zeikar.dev/iki/"
+llms_url: "https://zeikar.dev/iki/llms.txt"
 image: "/assets/images/projects/iki.png"
 gadget_no: 17
 date: 2026-06-04

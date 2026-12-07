@@ -1,0 +1,21 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# {{ site.title }}
+
+> {{ site.description | strip_newlines | strip }} Projects by Zeikar, each with its own page, source on GitHub and, where it has one, a live demo.
+
+- [About Zeikar]({{ site.url }}/about/)
+- [Blog]({{ site.url }}/blog/): English posts, each with a Korean translation under /blog/ko/
+- [GitHub](https://github.com/{{ site.github_username }})
+
+## Projects
+
+Listed by preference, as the home page lists them.
+{% for project in site.projects %}
+- [{{ project.title }}]({{ site.url }}{{ project.url }}): {{ project.tagline | strip_newlines }}. {{ project.description | strip_newlines }}{% if project.github_url %} Source: {{ project.github_url }}{% endif %}{% if project.demo_url %} Demo: {{ project.demo_url }}{% endif %}{% if project.llms_url %} Its own llms.txt: {{ project.llms_url }}{% endif %}{% endfor %}
+
+## Blog posts
+{% for post in site.posts %}{% if post.lang == "en" %}
+- [{{ post.title }}]({{ site.url }}{{ post.url }}): {{ post.description | strip_newlines }}{% endif %}{% endfor %}
