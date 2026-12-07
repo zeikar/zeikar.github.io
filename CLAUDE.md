@@ -12,7 +12,7 @@ Personal portfolio + project archive at zeikar.dev. Jekyll static site deployed 
 - `bundle exec jekyll serve` — dev server at http://127.0.0.1:4000, auto-rebuild
 - `bundle exec jekyll build` — production build to `_site/`
 
-A change asked for here ships: commit to `main`, push, and confirm the Pages deploy. Ask first only for a proposal or mockup the user is still weighing, or for anything outside this repo.
+A change asked for here ships: commit to `main`, push, and confirm the Pages deploy. Ask first only for a proposal or mockup the user is still weighing. This repo is also the hub for the project repos the site lists: a site-facing fix there that work here calls for (a README link, a project's own Pages title or meta tags) ships the same way, in that repo, following its own conventions.
 
 ## Non-obvious architecture
 
