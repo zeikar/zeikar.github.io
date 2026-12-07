@@ -1,7 +1,7 @@
 ---
 layout: project
 title: "Iki"
-description: "A 2D character engine I built for the web: an AI agent draws a character's parts or cuts them from one picture, and the auto-rigger wires blink, lip-sync and head turns into an open .iki model, over MCP."
+description: "Open 2D character engine for the web whose auto-rigger wires blink, lip-sync and head turns into a .iki model, from parts an AI agent draws, one picture it cuts, or layers you already have."
 tagline: "AI-Rigged 2D Character Engine for the Web"
 tech_stack:
   [
