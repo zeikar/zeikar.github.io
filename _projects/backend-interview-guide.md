@@ -1,7 +1,7 @@
 ---
 layout: project
 title: "Backend Interview Guide"
-description: "Korean backend interview guide (백엔드 개발자 면접 가이드) covering questions on databases, cloud, system design, and programming, drafted and reviewed with Codex, Claude Code, and an agent harness."
+description: "Korean backend interview guide (백엔드 개발자 면접 가이드) covering questions on databases, data platforms, cloud infrastructure, system design, and programming, drafted and reviewed with Codex, Claude Code, and an agent harness."
 tagline: "Interview Questions in Korean"
 tech_stack: ["Codex", "Claude Code", "Agent Harness", "Markdown", "Python", "GitHub"]
 github_url: "https://github.com/zeikar/backend-interview-guide"
@@ -15,10 +15,11 @@ A Korean-language knowledge base for backend interview questions — built becau
 
 ## What's covered
 
-Four categories, 69 topic documents in total:
+Five categories, 69 topic documents in total:
 
-- **Database** (17) — modeling, transactions, caching, NoSQL, optimization
-- **Cloud** (20) — Kubernetes, serverless, networking, security, ops automation
+- **Database** (15) — modeling, transactions, locking, caching, NoSQL, optimization
+- **Data Platform** (4) — OLTP vs OLAP, CDC and the outbox pattern, Hadoop, stream processing
+- **Cloud & Infrastructure** (18) — Kubernetes, serverless, deployment and operations, messaging and service-to-service communication
 - **System Design** (21) — scalability, load balancing, multi-tenancy, security design
 - **Programming** (11) — languages, data structures, algorithms, concurrency, testing
 
