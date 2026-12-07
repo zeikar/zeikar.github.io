@@ -2,7 +2,7 @@
 layout: project
 title: "vaquita"
 description: "A lightweight macOS app for running Claude Code and Codex side by side: every agent's state in one sidebar, the repo's files and an editor beside the terminal, and no hooks to install."
-tagline: "Agentic Dev Environment for Claude Code & Codex"
+tagline: "Lightweight Agent IDE for Claude Code & Codex"
 tech_stack: ["Go", "Tauri", "Svelte", "xterm.js", "Claude Code", "Codex CLI", "Monaco", "Rust", "TypeScript", "WebSocket"]
 github_url: "https://github.com/zeikar/vaquita"
 demo_url: "https://github.com/zeikar/vaquita/releases/latest"
@@ -12,7 +12,7 @@ gadget_no: 27
 date: 2026-10-21
 ---
 
-vaquita is a lightweight agentic development environment for macOS: Claude Code and Codex CLI run side by side in the repos they work on, with the repo's files and an editor beside the terminal. The sidebar lists each repo with its sessions, and every session shows what its agent is doing: a spinner while it works, ⚠ with the permission or question it's waiting on, ✓ or ✗ when the turn ends. A Go daemon holds the terminals, so agents keep running when the app quits or updates itself. It runs the `claude` and `codex` you already have and writes nothing into their settings. The [latest release](https://github.com/zeikar/vaquita/releases/latest) is a zip of about 10 MB for Apple Silicon Macs.
+vaquita is a lightweight agentic development environment (ADE) for macOS: Claude Code and Codex CLI run side by side in the repos they work on, with the repo's files and an editor beside the terminal. Think of it as a smaller, macOS-only take on [Orca](https://orca.dev/), the agent IDE. The sidebar lists each repo with its sessions, and every session shows what its agent is doing: a spinner while it works, ⚠ with the permission or question it's waiting on, ✓ or ✗ when the turn ends. A Go daemon holds the terminals, so agents keep running when the app quits or updates itself. It runs the `claude` and `codex` you already have and writes nothing into their settings. The [latest release](https://github.com/zeikar/vaquita/releases/latest) is a zip of about 10 MB for Apple Silicon Macs.
 
 ## Status from escape sequences, not hooks
 
@@ -48,4 +48,4 @@ The app updates itself: it checks the release feed, and once you click Update it
 
 Measured with a release build before the files panel was added, 13 shell sessions with one on screen came to about 205 MB for the app, WebKit and the daemon together, with idle CPU at 0%. Monaco is the heaviest part, so it loads behind a dynamic import on the first text tab, and a run that only uses terminals never fetches it; with it loaded the total is about 320 MB.
 
-vaquita is at 0.1.16, Apple Silicon only. The app is signed with a self-signed certificate and not notarized, so the README has the one command that clears the quarantine flag on the first install; releases after that arrive in the app.
+vaquita is at 0.1.37, Apple Silicon only. The app is signed with a self-signed certificate and not notarized, so the first install goes through the README's one-line script, which checks the download's checksum, or a manual download plus one command that clears the quarantine flag; releases after that arrive in the app.
