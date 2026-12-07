@@ -1,8 +1,8 @@
 ---
 layout: project
 title: "Iki"
-description: "Open, MIT-licensed 2D puppet engine for the web, a Live2D alternative with AI rigging: its plugin has an image model draw a character's parts, or cuts one finished picture into them, and rigs them over MCP."
-tagline: "Open-Source Live2D Alternative with AI Rigging"
+description: "A 2D character engine I built for the web: an AI agent draws a character's parts or cuts them from one picture, and the auto-rigger wires blink, lip-sync and head turns into an open .iki model, over MCP."
+tagline: "AI-Rigged 2D Character Engine for the Web"
 tech_stack:
   [
     "TypeScript",
