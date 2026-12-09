@@ -120,14 +120,16 @@
   margin: 0;
 }
 
-.spec dd a {
+.spec dd a,
+.join-list a {
   font-weight: 700;
   text-decoration: underline;
   text-decoration-color: var(--brand);
   text-underline-offset: 3px;
 }
 
-.spec dd a:hover {
+.spec dd a:hover,
+.join-list a:hover {
   color: var(--brand);
 }
 
@@ -135,4 +137,32 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.75rem;
+}
+
+/* Lab members reuse the spec sheet, with the member number on a tape in the
+   label column. The open desk is the same tape, blank and faded. */
+.about-members .spec dt {
+  padding-top: 0.15rem;
+}
+
+.tape-open {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  color: var(--ink-soft);
+}
+
+.join-list {
+  max-width: 46rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+
+.join-list li {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.join-list li:last-child {
+  border-bottom: 0;
 }

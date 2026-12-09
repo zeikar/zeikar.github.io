@@ -112,7 +112,7 @@
 
     {% comment %}
       About-page Person structured data. sameAs links help Google connect
-      this profile to external identities (GitHub/Twitter/LinkedIn) for
+      this profile to external identities (GitHub/X/LinkedIn) for
       knowledge-panel signals.
     {% endcomment %}
     {% if page.url == '/about/' %}
@@ -262,7 +262,7 @@
           <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub</a>
           {% endif %}
           {% if site.twitter_username %}
-          <a href="https://twitter.com/{{ site.twitter_username }}" target="_blank" rel="noopener">Twitter</a>
+          <a href="https://x.com/{{ site.twitter_username }}" target="_blank" rel="noopener">X</a>
           {% endif %}
           {% if site.email and page.hide_footer_email != true %}
           <a href="mailto:{{ site.email }}">Email</a>
