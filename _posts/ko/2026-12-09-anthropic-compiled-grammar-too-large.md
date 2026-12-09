@@ -2,12 +2,13 @@
 title: "Anthropic API 구조화 출력의 400 에러 \"The compiled grammar is too large\""
 subtitle: "Zod 출력 스키마에 키 두 개를 더했더니 Claude 요청이 전부 400으로 돌아왔다. 같은 항목 스키마가 세 번 펼쳐져 들어가고 있었고, AI SDK의 useReferences로 $ref 하나로 묶자 다시 통과했다."
 date: 2026-12-09
+unit: riroa
 translations:
   en: /blog/anthropic-compiled-grammar-too-large/
 description: "Claude 구조화 출력이 400 \"The compiled grammar is too large\"를 내는 이유와, Vercel AI SDK zodSchema의 useReferences로 스키마를 줄이는 법."
 ---
 
-요즘 만드는 채팅 앱에서는 모델 호출 한 번이 한 턴을 통째로 구조화 출력으로 써 낸다. 글, 댓글, 답글, 그리고 기록용 목록 몇 개가 Zod 스키마 하나에 들어 있고, Vercel AI SDK로 보낸다. 여기에 키 두 개를 더했더니 모든 턴이 400으로 실패했다.
+[Riroa](/projects/riroa/)의 Live는 AI 캐릭터들이 매일 이어 가는 소셜 피드인데, 여기서는 모델 호출 한 번이 한 턴을 통째로 구조화 출력으로 써 낸다. 글, 댓글, 답글, 그리고 기록용 목록 몇 개가 Zod 스키마 하나에 들어 있고, Vercel AI SDK로 보낸다. 여기에 키 두 개를 더했더니 모든 턴이 400으로 실패했다.
 
 ```
 The compiled grammar is too large

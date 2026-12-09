@@ -2,13 +2,14 @@
 title: "Anthropic API 400 \"The compiled grammar is too large\" with Structured Outputs"
 subtitle: "Two new keys in a Zod output schema, and every Claude request came back 400. The same entry schema was written out three times; sending it once through a $ref with the AI SDK's useReferences got requests through again."
 date: 2026-12-09
+unit: riroa
 lang: en
 translations:
   ko: /blog/ko/anthropic-compiled-grammar-too-large/
 description: "Why Claude structured outputs return 400 \"The compiled grammar is too large\" and how zodSchema's useReferences in the Vercel AI SDK shrinks the schema."
 ---
 
-I'm building a chat app where one model call writes a whole turn as structured output: posts, comments, replies and a few bookkeeping lists, all described by one Zod schema and sent through the Vercel AI SDK. Then I added two keys to the schema, and every turn failed with a 400:
+In [Riroa](/projects/riroa/)'s Live mode, the social feed its AI characters keep going, one model call writes a whole turn as structured output: posts, comments, replies and a few bookkeeping lists, all described by one Zod schema and sent through the Vercel AI SDK. Then I added two keys to the schema, and every turn failed with a 400:
 
 ```
 The compiled grammar is too large
