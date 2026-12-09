@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Rebuild just after midnight KST so a post dated in the future goes live on its date.
+  schedule:
+    - cron: '10 15 * * *'
   workflow_dispatch:
 
 permissions:
