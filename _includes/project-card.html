@@ -23,7 +23,7 @@
         {% include unit-tape.html unit=project %}
       </h3>
       {% if project.gadget_no %}
-      <span class="unit-no">Unit {{ project.gadget_no | prepend: '0' | slice: -2, 2 }}</span>
+      <span class="unit-no">Unit <span class="unit-no-n">{{ project.gadget_no | prepend: '0' | slice: -2, 2 }}</span></span>
       {% endif %}
     </div>
     <p class="project-desc">{{ project.description }}</p>

@@ -1,6 +1,6 @@
 /* Home hero bench: every unit's tape drops onto it in build order and can be
-   thrown around (assets/js/bench.js). Only the floor is drawn, and nothing
-   clips, so a thrown tape can fly over the copy above. */
+   thrown around (assets/js/bench.js). Only the floor (a ruler, below) is
+   drawn, and nothing clips, so a thrown tape can fly over the copy above. */
 /* The height is close to what bench.js measures for the pile (180px is its
    desktop floor), so setting the real one barely moves the page. */
 .bench {
@@ -10,6 +10,24 @@
   border-bottom: 2px solid var(--ink);
   user-select: none;
   -webkit-user-select: none;
+}
+
+/* The shelf is a ruler: ticks hang under the floor line every 12px, longer
+   every 60px. They start at the line, so the physics floor (the bench's bottom
+   edge, bench.js) doesn't move. */
+.bench::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 9px;
+  background-image:
+    repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 60px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink) 55%, transparent) 0 1px, transparent 1px 12px);
+  background-size: 100% 9px, 100% 5px;
+  background-repeat: no-repeat;
+  pointer-events: none;
 }
 
 .bench-tape {
@@ -35,12 +53,12 @@
 .bench-tape.is-held {
   z-index: 3;
   cursor: grabbing;
-  filter: drop-shadow(0 6px 6px rgb(31 42 55 / 0.28));
+  filter: drop-shadow(0 6px 6px var(--shadow));
 }
 
 .bench-readout {
   min-height: 1.6em;
-  margin: 0.75rem 0 0;
+  margin: 1rem 0 0;
   color: var(--ink-soft);
   font-size: 0.95rem;
   font-weight: 600;

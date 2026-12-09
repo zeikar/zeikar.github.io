@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="536" viewBox="0 0 960 536" role="img" aria-label="Scatter of points moved against rating gap for 9,600 duels; every point lies on floor(160 / (1 + 10^(gap/1000)))."><style>
-svg{font-family:"Bricolage Grotesque","Pretendard Variable","Pretendard",-apple-system,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+svg{font-family:"IBM Plex Sans","Pretendard Variable","Pretendard",-apple-system,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 .bg{fill:#fff}.grid{stroke:#e6e9ed;stroke-width:1}.axis{stroke:#c4cad1;stroke-width:1}
 .t{fill:#1f2a37}.s{fill:#56616c}.m{fill:#6b7580}
 .obs{stroke:#2f6fdc}.obsf{fill:#2f6fdc}.f{stroke:#1f2a37}.e{stroke:#9aa5b1}

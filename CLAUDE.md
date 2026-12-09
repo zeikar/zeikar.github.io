@@ -55,7 +55,7 @@ translations:
 
 Both [_layouts/default.html](_layouts/default.html) (hreflang) and [_layouts/post.html](_layouts/post.html) (the other-language link on the meta line) read this field. The resume page pair (`/resume/` + `/resume-ko/`) also uses it. [blog.html](blog.html) reads `translations.ko` too: it lists each English post once with its Korean title underneath, and gives a Korean post its own row only when it has no `translations.en`. The row is [_includes/post-row.html](_includes/post-row.html), which home's Lab notes reuse.
 
-Bricolage has no Hangul, so Korean text falls through `--font` to Pretendard, loaded from jsDelivr without blocking the first paint in [_layouts/default.html](_layouts/default.html).
+The site is set in IBM Plex, self-hosted in [_sass/_fonts.scss](_sass/_fonts.scss): Plex Sans for text, Plex Sans Condensed for every tape (`--font-tape`), Plex Mono for code, meta lines and unit numbers (`--font-mono`). Plex has no Hangul, so Korean text falls through each of them to Pretendard, loaded from jsDelivr without blocking the first paint in [_layouts/default.html](_layouts/default.html).
 
 A post about a project sets `unit: <project file name>` on both languages, or a list (`unit: [riroa, dotfiles]`) when it is about several; [_includes/unit-tape.html](_includes/unit-tape.html) turns it into one tape label per project on the index and the post page. It also links the two ways: the post ends with each project's card ("Filed under"), and each project page lists its English posts under Lab notes (Jekyll's `where` matches a value inside a list). A name that matches no project renders nothing.
 

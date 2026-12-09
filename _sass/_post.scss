@@ -20,13 +20,19 @@
   margin-bottom: 0.75rem;
 }
 
+.post-meta .eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 400;
+}
+
 .post-meta .tape {
   font-size: 0.85rem;
 }
 
 .post-title {
   font-size: clamp(2.2rem, 5vw, 3.4rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.02em;
   margin: 0 0 0.75rem;
@@ -69,7 +75,7 @@
 
 .post-content h2 {
   font-size: 1.6rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.25;
   margin-top: 2.75rem;
   margin-bottom: 0.5rem;
@@ -79,7 +85,7 @@
 
 .post-content h3 {
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.3;
   margin-top: 2rem;
   margin-bottom: 0.5rem;
@@ -115,6 +121,12 @@
 .post-content strong {
   font-weight: 700;
   color: var(--ink);
+}
+
+/* Plex Mono ships 400 and 500 only, so code inside a heading or bold text
+   stays at 500 instead of a synthesised bold. */
+:is(.post-content, .project-content) :is(h2, h3, h4, strong, b) code {
+  font-weight: 500;
 }
 
 /* Code styling is shared with project pages, which embed the same blocks. */

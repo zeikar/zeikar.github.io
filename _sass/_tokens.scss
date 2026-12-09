@@ -1,44 +1,63 @@
 :root {
   color-scheme: light;
-  --bg: #f1f3f5;
-  --surface: #ffffff;
-  --surface-strong: #f6f7f9;
-  --ink: #1f2a37;
-  --ink-soft: #56616c;
-  --line: #d9dde2;
+  /* Lab-notebook paper: the page is the sheet, a card a slip laid on it. */
+  --bg: #f3efe4;
+  --surface: #f8f5ec;
+  --surface-strong: #ede8dc;
+  --ink: #23201b;
+  --ink-soft: #5d574c;
+  --line: #d5cdbd;
+  /* Graph-paper ruling and the notebook's red margin line, used only behind
+     the home hero (_home.scss), never behind long text. */
+  --grid: #b9c7d2;
+  --margin-rule: #e3a3a0;
+  /* The inked edge of a catalogue card. */
+  --edge: #23201b;
+  /* Under a tape lifted off the bench. */
+  --shadow: rgb(35 32 27 / 0.28);
   /* The one accent, and it means live: tape and buttons for units with a
      demo, plus links and the active nav item. */
   --brand: #6d3fd6;
   /* Text on a solid ink or brand fill: tapes and buttons. */
   --on-solid: #ffffff;
-  --code-bg: #e6e9ed;
+  --code-bg: #e6e0d1;
   /* Code blocks stay dark in both themes (the Rouge colours in _post). */
   --pre-bg: #0f1419;
   /* Two corner radii: controls (buttons, chips, inline code) and surfaces
-     (cards, images, code blocks, the menu panel). */
+     (images, code blocks, the menu panel). Catalogue cards are cut nearly
+     square instead, like slips filed on the page (_projects.scss). */
   --radius-control: 0.4rem;
   --radius-surface: 0.65rem;
-  --font: "Bricolage Grotesque", "Pretendard Variable", system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* IBM Plex (_fonts.scss); Plex has no Hangul, so Korean falls through to
+     Pretendard in every role. In mono, the system monospace fonts come first
+     so arrows and box-drawing outside Plex's subsets keep their columns. */
+  --font: "IBM Plex Sans", "Pretendard Variable", system-ui, sans-serif;
+  --font-tape: "IBM Plex Sans Condensed", "Pretendard Variable", "Arial Narrow", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Pretendard Variable", monospace;
 }
 
-/* The lab after hours, following the system setting. Ink and paper swap, so
-   the black label tape turns into white tape with black letters, and the
-   violet lightens to the logo's "<". Screen only: a printed resume stays
+/* The lab after hours, following the system setting: the same notebook at
+   night, blue-black paper with warm white ink. Ink and paper swap, so the
+   black label tape turns into white tape with black letters, and the violet
+   lightens to the logo's "<". Screen only: a printed resume stays
    black on white. */
 @media screen and (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg: #10161e;
-    --surface: #18212c;
-    --surface-strong: #1d2733;
-    --ink: #e6e9ee;
-    --ink-soft: #9aa5b1;
-    --line: #303c4a;
+    --bg: #11141b;
+    --surface: #171b24;
+    --surface-strong: #1c212b;
+    --ink: #e9e5db;
+    --ink-soft: #a39e92;
+    --line: #303745;
+    --grid: #2b3344;
+    --margin-rule: #6b3a44;
+    --edge: #5a6070;
+    --shadow: rgb(0 0 0 / 0.5);
     --brand: #a884ff;
-    --on-solid: #10161e;
-    --code-bg: #232e3b;
-    --pre-bg: #0a0f14;
+    --on-solid: #11141b;
+    --code-bg: #252a35;
+    --pre-bg: #0a0d12;
   }
 }
 

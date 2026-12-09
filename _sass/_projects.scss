@@ -14,21 +14,22 @@
 }
 
 /* Flex column so every card's spec line lands on the same baseline within a
-   grid row, whatever the description's length. Flat on purpose: the tape on
-   the title is the card's one accent. */
+   grid row, whatever the description's length. A slip filed on the notebook
+   page: paper only a shade off the page, an inked edge, corners cut nearly
+   square. Flat on purpose: the tape on the title is the card's one accent. */
 .project-card {
   display: flex;
   flex-direction: column;
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-surface);
+  border: 1.5px solid var(--edge);
+  border-radius: 2px;
   overflow: hidden;
   cursor: pointer;
   transition: border-color 160ms ease;
 }
 
 .project-card:hover {
-  border-color: var(--ink-soft);
+  border-color: var(--brand);
 }
 
 /* "Back to projects" lands on the card, with a little room above it. */
@@ -47,14 +48,14 @@
   overflow: hidden;
 }
 
-/* Mounted on the grey matte with a hairline, like a specimen photo, so a
-   mostly white screenshot still reads as a picture inside a white card. */
+/* Mounted on the page-coloured matte with a hairline, like a specimen photo,
+   so a mostly white screenshot still reads as a picture inside the card. */
 .project-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   border: 1px solid var(--line);
-  border-radius: var(--radius-control);
+  border-radius: 1px;
 }
 
 .project-fallback {
@@ -66,7 +67,7 @@
 
 .project-fallback span {
   font-size: 1.8rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--ink-soft);
 }
 
@@ -92,11 +93,27 @@
   font-size: 1.05rem;
 }
 
+/* The catalogue number in mono: a small "UNIT" and the build number large,
+   the way a part number is stamped on equipment. */
 .unit-no {
   flex: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
   margin-left: auto;
-  font-size: 0.85rem;
   color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.unit-no-n {
+  color: var(--ink);
+  font-size: 1.6rem;
+  letter-spacing: 0;
 }
 
 .project-desc {
@@ -117,7 +134,8 @@
 
 .unit-spec {
   margin: 0;
-  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -165,6 +183,10 @@
 
   .project-name {
     font-size: 0.92rem;
+  }
+
+  .unit-no-n {
+    font-size: 1.2rem;
   }
 
   .project-desc {
@@ -374,7 +396,7 @@
 .project-content h3,
 .project-content h4 {
   margin: 2.25rem 0 0.6rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.22;
 }
 

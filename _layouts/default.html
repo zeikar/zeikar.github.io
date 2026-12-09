@@ -160,22 +160,31 @@
       rel="manifest"
       href="{{ '/assets/images/site.webmanifest' | relative_url }}"
     />
-    <meta name="theme-color" content="#f1f3f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#10161e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f3efe4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#11141b" media="(prefers-color-scheme: dark)" />
 
     {% comment %}
-      Bricolage is self-hosted (_sass/_fonts.scss). Preloading the latin file
-      starts it alongside the stylesheet instead of after it.
+      IBM Plex is self-hosted (_sass/_fonts.scss). Preloading the latin files
+      every page paints first (Plex Sans for the text, the condensed cut for
+      the header's logo tape) starts them alongside the stylesheet instead of
+      after it. Mono is left to load on use.
     {% endcomment %}
     <link
       rel="preload"
-      href="{{ '/assets/fonts/bricolage-grotesque-latin.woff2' | relative_url }}"
+      href="{{ '/assets/fonts/ibm-plex-sans-latin.woff2' | relative_url }}"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="{{ '/assets/fonts/ibm-plex-sans-condensed-700-latin.woff2' | relative_url }}"
       as="font"
       type="font/woff2"
       crossorigin
     />
     {% comment %}
-      Bricolage has no Hangul, so Korean falls through to Pretendard (--font).
+      Plex has no Hangul, so Korean falls through to Pretendard (--font).
       Its subsets download only for the characters a page uses. The 50KB
       stylesheet loads without blocking the first paint (media swap); until
       then Korean shows in the system font.

@@ -22,7 +22,7 @@
   padding-bottom: 0.75rem;
   border-bottom: 2px solid var(--ink);
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .post-rows {
@@ -41,14 +41,16 @@
 }
 
 .post-row-date {
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 400;
   line-height: 1.9;
   color: var(--ink-soft);
 }
 
 .post-row-title {
   font-size: 1.5rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.01em;
 }

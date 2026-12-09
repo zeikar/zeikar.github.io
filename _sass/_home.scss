@@ -17,14 +17,53 @@
   padding: 3.5rem 0 4.5rem;
 }
 
+/* Home's hero is a page of the lab notebook: graph-paper ruling with a
+   heavier line every fifth square, and the red margin rule left of the text.
+   Only here; it fades out above the catalogue so no long text sits on it. */
+.hero-lab {
+  position: relative;
+  isolation: isolate;
+}
+
+/* On a layer of its own so the fade masks only the paper, not the copy or
+   the tapes on the bench. */
+.hero-lab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--grid) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--grid) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--grid) 28%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--grid) 28%, transparent) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: center top;
+  -webkit-mask-image: linear-gradient(transparent, #000 2.5rem, #000 calc(100% - 5rem), transparent);
+  mask-image: linear-gradient(transparent, #000 2.5rem, #000 calc(100% - 5rem), transparent);
+  pointer-events: none;
+}
+
+.hero-lab::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 max(0.6rem, calc((100% - 1120px) / 2 - 2.25rem));
+  z-index: -1;
+  width: 2px;
+  background: var(--margin-rule);
+  -webkit-mask-image: linear-gradient(transparent, #000 2.5rem, #000 calc(100% - 5rem), transparent);
+  mask-image: linear-gradient(transparent, #000 2.5rem, #000 calc(100% - 5rem), transparent);
+  pointer-events: none;
+}
+
 .page-hero .eyebrow + .hero-title {
   margin-top: 0.5rem;
 }
 
 .hero-title {
-  max-width: 18ch;
+  max-width: 12em;
   margin: 0;
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(2.6rem, 6vw, 5.25rem);
   line-height: 0.98;
   letter-spacing: -0.025em;
@@ -74,7 +113,7 @@
 .section-head h2 {
   margin: 0.55rem 0 0;
   font-size: clamp(1.9rem, 3vw, 2.6rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
