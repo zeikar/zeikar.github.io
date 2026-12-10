@@ -1,3 +1,5 @@
+@use 'theme';
+
 @media (max-width: 1024px) {
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -22,6 +24,37 @@
 
   .nav-toggle {
     display: inline-flex;
+  }
+
+  /* In the folded menu the toggle is a row like the links, and says which
+     theme it switches to. */
+  .primary-nav .theme-toggle {
+    display: flex;
+    justify-content: flex-start;
+    gap: 0.6rem;
+    width: auto;
+    height: auto;
+    padding: 0.65rem 0.75rem;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    margin-top: 0.35rem;
+    font: inherit;
+    font-weight: 600;
+  }
+
+  .primary-nav .theme-text-dark {
+    display: inline;
+  }
+
+  @include theme.dark {
+    .primary-nav .theme-text-dark {
+      display: none;
+    }
+
+    .primary-nav .theme-text-light {
+      display: inline;
+    }
   }
 
   .primary-nav {

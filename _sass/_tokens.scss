@@ -1,3 +1,5 @@
+@use 'theme';
+
 :root {
   color-scheme: light;
   /* Lab-notebook paper: the page is the sheet, a card a slip laid on it. */
@@ -42,32 +44,30 @@
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Pretendard Variable", monospace;
 }
 
-/* The lab after hours, following the system setting: the same notebook at
-   night, blue-black paper with warm white ink. Ink and paper swap, so the
-   black label tape turns into white tape with black letters, and the violet
-   lightens to the logo's "<". Screen only: a printed resume stays
-   black on white. */
-@media screen and (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #11141b;
-    --surface: #171b24;
-    --surface-strong: #1c212b;
-    --ink: #e9e5db;
-    --ink-soft: #a39e92;
-    --line: #303745;
-    --grid: #2b3344;
-    --margin-rule: #6b3a44;
-    --edge: #5a6070;
-    --shadow: rgb(0 0 0 / 0.5);
-    --paper-tape: #c9bc9f;
-    --paper-tape-ink: #17140f;
-    --sticker-paper: #e4dccb;
-    --brand: #a884ff;
-    --on-solid: #11141b;
-    --code-bg: #252a35;
-    --pre-bg: #0a0d12;
-  }
+/* The lab after hours, following the system setting or the header toggle
+   (_theme.scss): the same notebook at night, blue-black paper with warm white
+   ink. Ink and paper swap, so the black label tape turns into white tape with
+   black letters, and the violet lightens to the logo's "<". Screen only: a
+   printed resume stays black on white. */
+@include theme.dark($keep-specificity: false) {
+  color-scheme: dark;
+  --bg: #11141b;
+  --surface: #171b24;
+  --surface-strong: #1c212b;
+  --ink: #e9e5db;
+  --ink-soft: #a39e92;
+  --line: #303745;
+  --grid: #2b3344;
+  --margin-rule: #6b3a44;
+  --edge: #5a6070;
+  --shadow: rgb(0 0 0 / 0.5);
+  --paper-tape: #c9bc9f;
+  --paper-tape-ink: #17140f;
+  --sticker-paper: #e4dccb;
+  --brand: #a884ff;
+  --on-solid: #11141b;
+  --code-bg: #252a35;
+  --pre-bg: #0a0d12;
 }
 
 * {

@@ -4,6 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <script>
+      // The header toggle's choice, applied before the stylesheet paints so a
+      // reload never flashes the other theme. No choice: the site follows the
+      // system (_sass/_theme.scss).
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    </script>
+
     {% if jekyll.environment == 'production' and site.google_analytics and site.google_analytics != "" %}
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
     <script>
@@ -160,8 +170,9 @@
       rel="manifest"
       href="{{ '/assets/images/site.webmanifest' | relative_url }}"
     />
-    <meta name="theme-color" content="#f3efe4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#11141b" media="(prefers-color-scheme: dark)" />
+    {%- comment -%} main.js points both at the toggle's choice when there is one. {%- endcomment %}
+    <meta name="theme-color" content="#f3efe4" media="(prefers-color-scheme: light)" data-light="#f3efe4" data-dark="#11141b" />
+    <meta name="theme-color" content="#11141b" media="(prefers-color-scheme: dark)" data-light="#f3efe4" data-dark="#11141b" />
 
     {% comment %}
       IBM Plex is self-hosted (_sass/_fonts.scss). Preloading the latin files
@@ -201,6 +212,7 @@
       rel="stylesheet"
       href="{{ '/assets/css/style.css' | relative_url }}"
     />
+    <noscript><style>.theme-toggle { display: none; }</style></noscript>
   </head>
   <body class="site-shell" id="top">
     <header class="site-header" id="site-header">
@@ -248,6 +260,17 @@
             GitHub
           </a>
           {% endif %}
+          <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+            </svg>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" />
+            </svg>
+            <span class="theme-text theme-text-dark">Dark theme</span>
+            <span class="theme-text theme-text-light">Light theme</span>
+          </button>
         </nav>
       </div>
     </header>

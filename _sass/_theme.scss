@@ -1,0 +1,38 @@
+// The dark theme applies when the system asks for it and the visitor hasn't
+// picked light with the header toggle, or when they picked dark
+// (`data-theme` on <html>, set before first paint by the inline script in
+// _layouts/default.html). Screen only, so a printed resume stays black on
+// white whatever the toggle says.
+//
+// Written once, emitted twice. `$keep-specificity: false` is for the token
+// block, which has to beat the light `:root`. Every other use leaves the
+// theme check inside :where(), so a dark rule weighs what it did as a plain
+// media query and a later placement rule (a doodle's position, say) still
+// wins over it.
+@mixin dark($keep-specificity: true) {
+  @if $keep-specificity {
+    @media screen and (prefers-color-scheme: dark) {
+      :where(:root:not([data-theme="light"])) {
+        @content;
+      }
+    }
+
+    @media screen {
+      :where(:root[data-theme="dark"]) {
+        @content;
+      }
+    }
+  } @else {
+    @media screen and (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        @content;
+      }
+    }
+
+    @media screen {
+      :root[data-theme="dark"] {
+        @content;
+      }
+    }
+  }
+}

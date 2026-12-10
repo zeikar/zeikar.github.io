@@ -1,20 +1,32 @@
 {% if site.giscus.repo_id and site.giscus.repo_id != "" %}
 <section class="post-comments" aria-label="{% if page.lang == 'ko' %}댓글{% else %}Comments{% endif %}">
-  <script src="https://giscus.app/client.js"
-          data-repo="{{ site.giscus.repo }}"
-          data-repo-id="{{ site.giscus.repo_id }}"
-          data-category="{{ site.giscus.category }}"
-          data-category-id="{{ site.giscus.category_id }}"
-          data-mapping="pathname"
-          data-strict="0"
-          data-reactions-enabled="1"
-          data-emit-metadata="0"
-          data-input-position="bottom"
-          data-theme="preferred_color_scheme"
-          data-lang="{% if page.lang == 'ko' %}ko{% else %}en{% endif %}"
-          data-loading="lazy"
-          crossorigin="anonymous"
-          async>
+  {%- comment -%}
+    Built in script so it starts in the theme the page shows: the header
+    toggle's choice, else the system's (main.js re-themes it on toggle).
+  {%- endcomment %}
+  <script>
+    (function () {
+      var giscus = document.createElement('script');
+      var attrs = {
+        'data-repo': {{ site.giscus.repo | jsonify }},
+        'data-repo-id': {{ site.giscus.repo_id | jsonify }},
+        'data-category': {{ site.giscus.category | jsonify }},
+        'data-category-id': {{ site.giscus.category_id | jsonify }},
+        'data-mapping': 'pathname',
+        'data-strict': '0',
+        'data-reactions-enabled': '1',
+        'data-emit-metadata': '0',
+        'data-input-position': 'bottom',
+        'data-theme': document.documentElement.dataset.theme || 'preferred_color_scheme',
+        'data-lang': '{% if page.lang == 'ko' %}ko{% else %}en{% endif %}',
+        'data-loading': 'lazy'
+      };
+      giscus.src = 'https://giscus.app/client.js';
+      giscus.crossOrigin = 'anonymous';
+      giscus.async = true;
+      Object.keys(attrs).forEach(function (name) { giscus.setAttribute(name, attrs[name]); });
+      document.currentScript.parentNode.appendChild(giscus);
+    })();
   </script>
 </section>
 {% endif %}

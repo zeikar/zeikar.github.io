@@ -1,3 +1,5 @@
+@use 'theme';
+
 /* A plain row, not a floating glass bar: the page scrolls under nothing. */
 .site-header {
   position: relative;
@@ -98,6 +100,61 @@
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+}
+
+/* Light or dark, overriding the system until the visitor picks the system's
+   own theme again (main.js). It shows the theme it switches to: a moon by
+   day, a sun at night. The nav's last item, quiet like the links beside it. */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.theme-toggle:hover {
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.theme-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Named in words only inside the phone menu (_responsive.scss). */
+.theme-icon-sun,
+.theme-text {
+  display: none;
+}
+
+@include theme.dark {
+  .theme-icon-moon {
+    display: none;
+  }
+
+  .theme-icon-sun {
+    display: block;
+  }
+}
+
+@media print {
+  .theme-toggle {
+    display: none;
+  }
 }
 
 .site-main {

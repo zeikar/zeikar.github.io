@@ -136,7 +136,77 @@ window.addEventListener('pagereveal', (event) => {
   }
 });
 
+// Theme: the system's unless the header toggle picked one, stored as
+// localStorage.theme and mirrored on <html data-theme> (the inline script in
+// the layout sets it before first paint). Picking the system's own theme
+// clears the choice, so the site follows the system again.
+const THEME_KEY = 'theme';
+const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+const systemTheme = () => (darkQuery.matches ? 'dark' : 'light');
+const chosenTheme = () => document.documentElement.dataset.theme || null;
+const shownTheme = () => chosenTheme() || systemTheme();
+
+// Giscus's iframe themes itself; with no choice it keeps following the system.
+const giscusTheme = () => chosenTheme() || 'preferred_color_scheme';
+
+const syncTheme = () => {
+  const shown = shownTheme();
+  const choice = chosenTheme();
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    meta.content = choice ? meta.dataset[choice] : meta.dataset[meta.media.includes('dark') ? 'dark' : 'light'];
+  });
+  const button = document.querySelector('.theme-toggle');
+  if (button) {
+    button.setAttribute('aria-label', shown === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  const giscus = document.querySelector('iframe.giscus-frame');
+  if (giscus) {
+    giscus.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusTheme() } } }, 'https://giscus.app');
+  }
+};
+
+const setTheme = (theme) => {
+  const root = document.documentElement;
+  try {
+    if (theme === systemTheme()) {
+      localStorage.removeItem(THEME_KEY);
+    } else {
+      localStorage.setItem(THEME_KEY, theme);
+    }
+  } catch (e) {
+    // Storage blocked: the choice still holds for this page.
+  }
+  if (theme === systemTheme()) {
+    delete root.dataset.theme;
+  } else {
+    root.dataset.theme = theme;
+  }
+  syncTheme();
+};
+
+darkQuery.addEventListener('change', syncTheme);
+
+// Giscus loads its iframe only when the comments scroll into view, so a
+// toggle before that never reaches it. Its first message means it's ready;
+// send the current theme then.
+let giscusSynced = false;
+window.addEventListener('message', (event) => {
+  if (giscusSynced || event.origin !== 'https://giscus.app') return;
+  giscusSynced = true;
+  syncTheme();
+});
+
 document.addEventListener('DOMContentLoaded', () => {
+  const themeButton = document.querySelector('.theme-toggle');
+  if (themeButton) {
+    syncTheme();
+    themeButton.addEventListener('click', () => {
+      const next = shownTheme() === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      track('theme_toggle', { to_theme: next });
+    });
+  }
+
   const navToggle = document.querySelector('.nav-toggle');
   const primaryNav = document.getElementById('primary-nav');
 

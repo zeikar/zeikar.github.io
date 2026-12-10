@@ -1,3 +1,5 @@
+@use 'theme';
+
 /* The lab members' ink drawings (see "Lab members are drawn characters" in
    CLAUDE.md). Each image is ink on pure white, so multiply drops the white and
    the drawing sits straight on the page. Its nearest stacking context needs a
@@ -25,7 +27,7 @@
    printed on a paper slip taped into the notebook instead. The slip is its
    own stacking context with a painted background, so multiply now drops the
    drawing's white onto the slip. */
-@media screen and (prefers-color-scheme: dark) {
+@include theme.dark {
   .doodle {
     position: relative;
     padding: var(--doodle-pad, 0.6rem 0.6rem 0);
