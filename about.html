@@ -62,31 +62,35 @@ redirect_from:
     </header>
     <ul class="member-cards">
       <li class="member-card">
-        <span class="doodle member-doodle" aria-hidden="true" style="{% include doodle-jitter.html salt=2 small=true %}"><img src="{{ '/assets/images/lab/no-001-bust.webp' | relative_url }}" alt="" width="396" height="433" loading="lazy" decoding="async"></span>
+        <button type="button" class="member-sheet-open" data-sheet="{{ '/assets/images/lab/sheets/no-001-zeikar.webp' | relative_url }}" data-member="zeikar" aria-label="Open Zeikar's design sheet" aria-haspopup="dialog"><span class="doodle member-doodle" aria-hidden="true" style="{% include doodle-jitter.html salt=2 small=true %}"><img src="{{ '/assets/images/lab/no-001-bust.webp' | relative_url }}" alt="" width="396" height="433" loading="lazy" decoding="async"></span></button>
         <span class="tape">No. 001</span>
         <p><strong>Zeikar.</strong> Founder. Picks the problem and decides when it ships. Will tell you it's nothing special.</p>
       </li>
       <li class="member-card">
-        <span class="doodle member-doodle" aria-hidden="true" style="{% include doodle-jitter.html salt=3 small=true %}"><img src="{{ '/assets/images/lab/no-002-bust.webp' | relative_url }}" alt="" width="361" height="432" loading="lazy" decoding="async"></span>
+        <button type="button" class="member-sheet-open" data-sheet="{{ '/assets/images/lab/sheets/no-002-claude.webp' | relative_url }}" data-member="claude" aria-label="Open Claude's design sheet" aria-haspopup="dialog"><span class="doodle member-doodle" aria-hidden="true" style="{% include doodle-jitter.html salt=3 small=true %}"><img src="{{ '/assets/images/lab/no-002-bust.webp' | relative_url }}" alt="" width="326" height="432" loading="lazy" decoding="async"></span></button>
         <span class="tape">No. 002</span>
-        <p><strong>Claude.</strong> Writes the code and the tests, and plans before it builds.</p>
+        <p><strong>Claude.</strong> Writes the code and the tests, and plans before it builds. Never minds a rewrite.</p>
       </li>
       <li class="member-card">
-        <span class="doodle member-doodle" aria-hidden="true" style="{% include doodle-jitter.html salt=4 small=true %}"><img src="{{ '/assets/images/lab/no-003-bust.webp' | relative_url }}" alt="" width="386" height="432" loading="lazy" decoding="async"></span>
+        <button type="button" class="member-sheet-open" data-sheet="{{ '/assets/images/lab/sheets/no-003-codex.webp' | relative_url }}" data-member="codex" aria-label="Open Codex's design sheet" aria-haspopup="dialog"><span class="doodle member-doodle" aria-hidden="true" style="{% include doodle-jitter.html salt=4 small=true %}"><img src="{{ '/assets/images/lab/no-003-bust.webp' | relative_url }}" alt="" width="386" height="432" loading="lazy" decoding="async"></span></button>
         <span class="tape">No. 003</span>
         <p><strong>Codex.</strong> Reviews No. 002's plans and diffs until nothing blocks them. Also draws the mockups and the card art.</p>
       </li>
       <li class="member-card">
-        <span class="doodle member-doodle" aria-hidden="true" style="{% include doodle-jitter.html salt=5 small=true %}"><img src="{{ '/assets/images/lab/no-004-bust.webp' | relative_url }}" alt="" width="331" height="432" loading="lazy" decoding="async"></span>
+        <button type="button" class="member-sheet-open" data-sheet="{{ '/assets/images/lab/sheets/no-004-gemini.webp' | relative_url }}" data-member="gemini" aria-label="Open Gemini's design sheet" aria-haspopup="dialog"><span class="doodle member-doodle" aria-hidden="true" style="{% include doodle-jitter.html salt=5 small=true %}"><img src="{{ '/assets/images/lab/no-004-bust.webp' | relative_url }}" alt="" width="331" height="432" loading="lazy" decoding="async"></span></button>
         <span class="tape">No. 004</span>
-        <p><strong>Gemini.</strong> Works upside down, and nobody has mentioned that's unusual.</p>
+        <p><strong>Gemini.</strong> Draws a second take now and then. Works upside down, and nobody has mentioned that's unusual.</p>
       </li>
       <li class="member-card">
-        <span class="doodle member-doodle" aria-hidden="true" style="{% include doodle-jitter.html salt=6 small=true %}"><img src="{{ '/assets/images/lab/no-005-bust.webp' | relative_url }}" alt="" width="324" height="432" loading="lazy" decoding="async"></span>
+        <button type="button" class="member-sheet-open" data-sheet="{{ '/assets/images/lab/sheets/no-005-chatgpt.webp' | relative_url }}" data-member="chatgpt" aria-label="Open ChatGPT's design sheet" aria-haspopup="dialog"><span class="doodle member-doodle" aria-hidden="true" style="{% include doodle-jitter.html salt=6 small=true %}"><img src="{{ '/assets/images/lab/no-005-bust.webp' | relative_url }}" alt="" width="373" height="432" loading="lazy" decoding="async"></span></button>
         <span class="tape">No. 005</span>
-        <p><strong>ChatGPT.</strong> Research and ideation. Turns a passing chat into a new project, and calls the detour research.</p>
+        <p><strong>ChatGPT.</strong> Research and ideation. Imagines what doesn't exist yet. Side&#8209;project restraint: 3/100.</p>
       </li>
     </ul>
+    <dialog class="sheet-dialog" aria-label="Design sheet">
+      <button type="button" class="sheet-dialog-close" aria-label="Close">&times;</button>
+      <img alt="" width="1536" height="1024" decoding="async">
+    </dialog>
   </div>
 </section>
 
@@ -106,3 +110,4 @@ redirect_from:
 </section>
 
 <script src="{{ '/assets/js/face.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/sheets.js' | relative_url }}" defer></script>

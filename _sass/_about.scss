@@ -202,6 +202,114 @@
   object-position: left bottom;
 }
 
+/* A portrait opens that member's design sheet (assets/js/sheets.js). */
+.member-sheet-open {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: zoom-in;
+}
+
+/* The sheet comes out as a page torn from the same notebook, taped down. */
+.sheet-dialog {
+  width: fit-content;
+  max-width: 94vw;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: var(--sticker-paper);
+  box-shadow: 0 1.2rem 3rem var(--shadow);
+  rotate: -0.6deg;
+}
+
+.sheet-dialog::backdrop {
+  /* The code-block ink, dark in both themes, so the sheet always sits on a
+     dimmed page. */
+  background: color-mix(in srgb, var(--pre-bg) 65%, transparent);
+}
+
+.sheet-dialog::before {
+  content: "";
+  position: absolute;
+  top: -0.7rem;
+  left: 50%;
+  width: 7rem;
+  height: 1.5rem;
+  background: var(--paper-tape);
+  opacity: 0.9;
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+.sheet-dialog img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(94vw, 72rem);
+  max-height: calc(100dvh - 2rem);
+}
+
+/* Inside the sheet's corner, so a short screen can't push it out of view. */
+.sheet-dialog-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--on-solid);
+  font: 600 1.5rem/1 var(--font);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .member-sheet-open .member-doodle {
+    transition: scale 0.15s ease;
+  }
+
+  .member-sheet-open:hover .member-doodle {
+    scale: 1.03;
+  }
+
+  .sheet-dialog[open] {
+    animation: sheet-in 0.2s ease-out;
+  }
+}
+
+/* On a phone the sheet spans the screen edge to edge, whole, and a pinch
+   zooms into it like any picture. */
+@media (max-width: 760px) {
+  .sheet-dialog {
+    max-width: 100vw;
+    rotate: none;
+  }
+
+  .sheet-dialog::before {
+    display: none;
+  }
+
+  .sheet-dialog img {
+    max-width: 100vw;
+  }
+}
+
+@media print {
+  .sheet-dialog {
+    display: none !important;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
 /* Five columns get too narrow below a laptop width: three to a row there. */
 @media (min-width: 761px) and (max-width: 1000px) {
   .member-cards {
