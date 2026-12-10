@@ -2,7 +2,7 @@
 title: "Three Ways to Generate Open Graph Images, and the One I Built"
 subtitle: "I didn't want to copy a title and theme color the page already serves, so I built a generator that takes nothing but the URL."
 date: 2026-05-09
-unit: dogimg
+unit: [dogimg, zeikar-dev]
 last_modified_at: 2026-11-18
 lang: en
 translations:

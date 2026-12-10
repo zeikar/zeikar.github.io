@@ -3,6 +3,7 @@ title: "Google Search Console이 github.io 사이트맵을 못 가져오는 이�
 subtitle: "사이트맵 파일에 돌린 진단은 전부 통과했는데, GSC가 사이트맵을 가져간 건 커스텀 도메인으로 옮긴 다음이었다."
 date: 2026-05-07
 last_modified_at: 2026-11-18
+unit: zeikar-dev
 translations:
   en: /blog/why-gsc-cant-fetch-github-io-sitemap/
 description: "GSC가 github.io 사이트맵에 'Couldn't fetch'를 띄웠다. 스키마, Content-Type, robots.txt는 통과했고, 커스텀 도메인으로 옮기자 바로 가져갔다."

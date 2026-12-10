@@ -4,6 +4,7 @@ subtitle: "Every check I ran on the sitemap file passed, and GSC only fetched it
 date: 2026-05-07
 last_modified_at: 2026-11-18
 lang: en
+unit: zeikar-dev
 translations:
   ko: /blog/ko/why-gsc-cant-fetch-github-io-sitemap/
 description: "Search Console said 'Couldn't fetch' for a github.io sitemap that passed every check: schema, Content-Type, Googlebot, robots.txt. A custom domain fixed it."

@@ -10,12 +10,14 @@ permalink: /sitemap-main.xml
   <url>
     <loc>{{ site.url }}{{ site.baseurl }}/about/</loc>
   </url>
+{% comment %} zeikar.dev's own demo is the home page, listed above. {% endcomment %}
+{% capture home_url %}{{ site.url }}{{ site.baseurl }}/{% endcapture %}
 {% for project in site.projects %}
   <url>
     <loc>{{ site.url }}{{ site.baseurl }}{{ project.url }}</loc>
     {% if project.last_modified_at %}<lastmod>{{ project.last_modified_at | date_to_xmlschema }}</lastmod>{% endif %}
   </url>
-  {% if project.demo_url and project.demo_url contains site.url %}
+  {% if project.demo_url and project.demo_url contains site.url and project.demo_url != home_url %}
   <url>
     <loc>{{ project.demo_url }}</loc>
   </url>

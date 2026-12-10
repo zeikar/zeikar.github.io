@@ -2,7 +2,7 @@
 title: "Open Graph 이미지 만드는 세 가지 방법, 그중 내가 만든 하나"
 subtitle: "페이지가 이미 가진 title과 theme color를 다시 적지 않으려고, URL 하나만 받는 생성기를 만들었다."
 date: 2026-05-09
-unit: dogimg
+unit: [dogimg, zeikar-dev]
 last_modified_at: 2026-11-18
 translations:
   en: /blog/three-ways-to-make-og-images/
