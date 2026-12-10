@@ -23,7 +23,7 @@ All five are original characters, all women.
 ## Style
 
 - A pen sketch in a lab notebook: black ink lines and hatching / cross-hatching only, no flat or grey fills.
-- Each member's accent colour is used sparingly, like a highlighter, never on a whole garment. The one exception is seasonal: No. 001's Santa suit in Home's December hero (`no-001-santa.webp`) is hatched in red highlighter, fur trim left white.
+- Each member's accent colour is used sparingly, like a highlighter, never on a whole garment. The one exception is seasonal: No. 001's Santa suit in Home's December hero (`no-001-santa.webp`, and `no-001-santa-panicking.webp` for a poke or hit) is hatched in red highlighter, fur trim left white.
 - Hair as a few clean locks with a clear outline, not dozens of tangled curls.
 - Margin doodles stay doodles: a bold, confident outline and few interior lines, not a finished illustration.
 - Plain white background, no text. Before it ships as webp, normalise the background to pure white (the `.doodle` multiply blend depends on it) and trim the margins.

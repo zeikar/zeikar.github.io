@@ -438,7 +438,10 @@ document.addEventListener('DOMContentLoaded', () => {
     track('easter_egg', { egg: 'xmas' });
   }
 
-  const panicSrc = img.dataset.panic;
+  // In December she panics in the Santa suit too, the hat knocked off.
+  const santa = figure.classList.contains('is-santa');
+  const panicSrc = santa ? img.dataset.santaPanic : img.dataset.panic;
+  const panicSize = santa ? img.dataset.santaPanicSize : img.dataset.panicSize;
   const restingSrc = img.getAttribute('src');
   const restingSize = [img.getAttribute('width'), img.getAttribute('height')];
   let pokes = [];
@@ -449,7 +452,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const panic = (egg, jolt) => {
     panicking = true;
-    [img.width, img.height] = img.dataset.panicSize.split(' ').map(Number);
+    [img.width, img.height] = panicSize.split(' ').map(Number);
     img.src = panicSrc;
     figure.classList.add(jolt);
     track('easter_egg', { egg });
