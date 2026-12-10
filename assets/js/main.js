@@ -472,7 +472,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // For whoever opens the console; the resumes stay professional.
 if (!document.querySelector('.resume-page')) {
   console.log(
-    '%c(>_<)%c Singular Gadget Lab — desk No. 005 is open.\n%cPull requests welcome: https://github.com/zeikar',
+    '%c(>_<)%c Singular Gadget Lab — desk No. 006 is open.\n%cPull requests welcome: https://github.com/zeikar',
     'font: 700 16px ui-monospace, Menlo, monospace; color: #8b5cf6;',
     'font: 700 13px system-ui, sans-serif;',
     'font: 12px system-ui, sans-serif; color: #8a8478;'

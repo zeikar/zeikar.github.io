@@ -161,8 +161,8 @@
    portraits share one height and sit on a common baseline. */
 .member-cards {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2.5rem 2rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2.5rem 1.5rem;
   margin: 0;
   padding: 2.25rem 0 0;
   list-style: none;
@@ -197,16 +197,15 @@
 .member-doodle img {
   width: auto;
   max-width: 100%;
-  height: 13rem;
+  height: 11.5rem;
   object-fit: contain;
   object-position: left bottom;
 }
 
-/* Four columns get narrow just above the phone layout; a shorter portrait
-   keeps the wider drawings from being squeezed to a smaller scale. */
+/* Five columns get too narrow below a laptop width: three to a row there. */
 @media (min-width: 761px) and (max-width: 1000px) {
-  .member-doodle img {
-    height: 10.5rem;
+  .member-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
