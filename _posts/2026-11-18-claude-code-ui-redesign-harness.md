@@ -26,7 +26,7 @@ The skills and agents that run this order, the harness, are public in my [dotfil
 
 ## Codex draws the mockups, many of them
 
-Mockups come from the [`codex-image`](https://github.com/zeikar/dotfiles/blob/main/claude/.claude/skills/codex-image/SKILL.md) skill, a wrapper that calls the Codex CLI's image generation tool through `codex exec`. Each call is its own session, so several run in the background at once. One takes a minute or two, and I drew 45 in all.
+Mockups come from the [`codex-image`](https://github.com/zeikar/dotfiles/blob/6b4def2/claude/.claude/skills/codex-image/SKILL.md) skill, a wrapper that calls the Codex CLI's image generation tool through `codex exec`. Each call is its own session, so several run in the background at once. One takes a minute or two, and I drew 45 in all.
 
 Drawing comes first because an agent asked to redesign straight in code reaches for its usual look: a box around every section, an icon on every heading, the look that made these screens read as AI-made. A layout is also hard to judge from a description. A mockup settles the look before any code is written, and at a few minutes each, whole layouts can be compared side by side and thrown away.
 

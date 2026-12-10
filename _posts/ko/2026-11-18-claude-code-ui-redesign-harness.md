@@ -25,7 +25,7 @@ description: "Riroa UI 개편에 쓴 Claude Code 하네스. Codex로 시안을 �
 
 ## 시안은 Codex가 여러 장 그린다
 
-시안은 [`codex-image`](https://github.com/zeikar/dotfiles/blob/main/claude/.claude/skills/codex-image/SKILL.md) 스킬로 뽑는다. Codex CLI의 이미지 생성 도구를 `codex exec`로 부르는 래퍼고, 부를 때마다 독립된 세션이라 백그라운드로 여러 장을 동시에 돌릴 수 있다. 한 장에 1~2분이 걸리고, 이번 개편에서 뽑은 시안은 모두 45장이다.
+시안은 [`codex-image`](https://github.com/zeikar/dotfiles/blob/6b4def2/claude/.claude/skills/codex-image/SKILL.md) 스킬로 뽑는다. Codex CLI의 이미지 생성 도구를 `codex exec`로 부르는 래퍼고, 부를 때마다 독립된 세션이라 백그라운드로 여러 장을 동시에 돌릴 수 있다. 한 장에 1~2분이 걸리고, 이번 개편에서 뽑은 시안은 모두 45장이다.
 
 그림부터 뽑는 건 코드로 바로 고치게 하면 에이전트가 늘 쓰던 모양을 꺼내기 때문이다. 섹션마다 박스를 두르고 제목마다 아이콘을 다는, 이 화면을 AI가 만든 것처럼 보이게 한 그 모양이다. 레이아웃은 말로만 들어서는 좋은지 알기도 어렵다. 시안이 있으면 코드를 쓰기 전에 모양이 정해지고, 장당 몇 분이라 레이아웃 여러 개를 나란히 놓고 비교한 뒤 버려도 아깝지 않다.
 
