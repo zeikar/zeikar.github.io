@@ -139,12 +139,6 @@
   gap: 0.5rem 1.75rem;
 }
 
-/* The open desk's number tape: the same tape, blank and faded. */
-.tape-open {
-  background: color-mix(in srgb, var(--ink) 12%, transparent);
-  color: var(--ink-soft);
-}
-
 .join-list {
   margin: 0;
   padding: 0;
@@ -164,8 +158,7 @@
 /* Lab members are staff-ID cards side by side under the same heavy rule as
    the spec sheets, so every rule on the page still runs the full width. Each
    card is a portrait, the member number on a tape, then name and role. The
-   portraits share one height and sit on a common baseline; the open desk
-   shows an empty coat. */
+   portraits share one height and sit on a common baseline. */
 .member-cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
