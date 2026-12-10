@@ -14,33 +14,42 @@ seo:
 <section class="page-hero hero-lab">
   <div class="container">
     {% comment %}
-      No. 001 at work, filling the right of the hero on wide screens. Her
-      label tape trails down toward the bench. Decorative, so hidden from
-      assistive tech. Two secrets (main.js): poke her three times and she
-      panics; from 02:00 to 04:59 local time she's asleep on her laptop. The
-      inline script picks the drawing before anything is fetched, so a day
-      visit never loads the night one or the other way round. The tilt is a
-      fixed clockwise one: that turns her top-left corner away from the
-      headline.
+      No. 001 at work, filling the right of the hero on wide screens.
+      Her label tape trails down toward the bench. Decorative, so hidden
+      from assistive tech. Two secrets and a season (main.js): poke her
+      three times and she panics; from 02:00 to 04:59 local time she's
+      asleep on her laptop. From December 1 to 25 she prints in a Santa
+      suit, unless she's asleep. The inline script picks the drawing
+      before anything is fetched, so a visit only ever loads the one it
+      shows. The tilt is a fixed clockwise one: that turns her top-left
+      corner away from the headline.
     {% endcomment %}
     <figure class="hero-figure doodle" aria-hidden="true" style="--jt: 1.5deg; --jx: 0px; --jy: 0px;">
       <img alt="" width="680" height="1015" loading="lazy" decoding="async"
            data-day="{{ '/assets/images/lab/no-001-printing.webp' | relative_url }}"
            data-night="{{ '/assets/images/lab/no-001-asleep.webp' | relative_url }}" data-night-size="680 434"
+           data-santa="{{ '/assets/images/lab/no-001-santa.webp' | relative_url }}" data-santa-size="680 1030"
            data-panic="{{ '/assets/images/lab/no-001-panicking.webp' | relative_url }}" data-panic-size="600 845">
       <script>
         (function () {
           var img = document.currentScript.previousElementSibling;
-          var hour = new Date().getHours();
+          var now = new Date();
+          var hour = now.getHours();
+          var look = 'day';
           if (hour >= 2 && hour < 5) {
-            var size = img.dataset.nightSize.split(' ');
+            look = 'night';
+            img.parentNode.classList.add('is-asleep');
+          } else if (now.getMonth() === 11 && now.getDate() <= 25) {
+            look = 'santa';
+            img.parentNode.classList.add('is-santa');
+          }
+          var size = img.dataset[look + 'Size'];
+          if (size) {
+            size = size.split(' ');
             img.width = size[0];
             img.height = size[1];
-            img.parentNode.classList.add('is-asleep');
-            img.src = img.dataset.night;
-          } else {
-            img.src = img.dataset.day;
           }
+          img.src = img.dataset[look];
         })();
       </script>
       <noscript><img src="{{ '/assets/images/lab/no-001-printing.webp' | relative_url }}" alt="" width="680" height="1015" loading="lazy" decoding="async"></noscript>

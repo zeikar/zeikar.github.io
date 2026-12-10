@@ -420,9 +420,10 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Secrets in Home's hero (index.html): poke No. 001 three times in two
-// seconds and she panics for a moment; between 02:00 and 04:59 she's asleep
-// (the inline script there picked that drawing). Only a visible figure
-// counts, so a phone, which hides her, never reports the night one.
+// seconds and she panics for a moment; between 02:00 and 04:59 she's asleep,
+// and from December 1 to 25 she wears a Santa suit (the inline script there
+// picked the drawing). Only a visible figure counts, so a phone, which hides
+// her, never reports the night or Santa one.
 document.addEventListener('DOMContentLoaded', () => {
   const figure = document.querySelector('.hero-figure');
   const img = figure && figure.querySelector('img[src]');
@@ -432,6 +433,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (figure.classList.contains('is-asleep')) {
     track('easter_egg', { egg: 'night' });
+  } else if (figure.classList.contains('is-santa')) {
+    track('easter_egg', { egg: 'xmas' });
   }
 
   const panicSrc = img.dataset.panic;
