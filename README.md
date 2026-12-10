@@ -2,6 +2,15 @@
 
 Source for [zeikar.dev](https://zeikar.dev), the Singular Gadget Lab: a catalogue of my projects, a blog in English and Korean, and a resume. It's a Jekyll site, built and deployed to GitHub Pages by [a GitHub Actions workflow](.github/workflows/pages.yml) on every push to `main`.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="_art/readme/lab-members-dark.webp">
+    <img src="_art/readme/lab-members-light.webp" width="840" alt="The lab's five members as ink drawings, each over a label tape: 001 Zeikar, 002 Claude, 003 Codex, 004 Gemini, 005 ChatGPT">
+  </picture>
+</p>
+
+The lab's members, No. 001 (me) to No. 005, star in the drawings around the site. Their looks and the drawing style are in [_art/lab-members/](_art/lab-members/README.md).
+
 ## What's where
 
 ```text
@@ -16,6 +25,7 @@ Source for [zeikar.dev](https://zeikar.dev), the Singular Gadget Lab: a catalogu
 ├── _posts/                  # English posts
 │   └── ko/                  # Korean translations
 ├── _layouts/  _includes/  _sass/
+├── _art/                    # Lab members' design sheets and style guide, the README banner (not deployed)
 ├── _plugins/og_image.rb     # Fills in a DOGimg social card for pages without an image
 ├── assets/                  # CSS entry, JS, images
 ├── sitemap.xml              # Sitemap index

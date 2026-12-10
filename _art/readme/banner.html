@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- The README's lab-members banner. To redo it after a bust is redrawn:
+     serve the repo root (python3 -m http.server), open
+     /_art/readme/banner.html#light and #dark at device scale 2, screenshot
+     .row (#dark with a transparent background), and cwebp -q 85 each to
+     lab-members-light.webp / lab-members-dark.webp (-exact for the dark one). -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Cond;src:url(../../assets/fonts/ibm-plex-sans-condensed-700-latin.woff2);font-weight:700}
+@font-face{font-family:Mono;src:url(../../assets/fonts/ibm-plex-mono-500-latin.woff2);font-weight:500}
+html,body{margin:0;background:transparent}
+.row{display:flex;gap:34px;align-items:flex-end;padding:34px 30px 26px;width:max-content}
+.m{display:flex;flex-direction:column;align-items:center;gap:16px}
+.m img{height:210px;display:block}
+.tape{display:inline-flex;align-items:center;gap:.5em;padding:.42em .8em;font:700 17px/1 Cond;letter-spacing:.08em;text-transform:uppercase;clip-path:polygon(.3em 0,100% 0,calc(100% - .3em) 100%,0 100%)}
+.tape .no{font:500 13px/1 Mono;letter-spacing:0;opacity:.75;padding-right:.5em;border-right:1px solid currentColor}
+body.light{background:#fff}
+.light .tape{background:#23201b;color:#fff}
+.light .m:nth-child(1) .tape{background:#6d3fd6}
+.pic{padding:10px 10px 0}
+.dark .pic{position:relative;background:#e4dccb;box-shadow:0 6px 18px rgb(0 0 0/.5)}
+.dark .pic img{mix-blend-mode:multiply}
+.dark .pic::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:22px;background:rgb(201 188 159/.88);transform:translateX(-50%) rotate(-3deg);clip-path:polygon(4px 0,calc(100% - 2px) 0,100% 30%,calc(100% - 3px) 60%,100% 100%,2px 100%,4px 65%,0 35%)}
+.dark .tape{background:#e9e5db;color:#11141b}
+.dark .m:nth-child(1) .tape{background:#a884ff}
+.m:nth-child(1) .pic{rotate:-2deg}.m:nth-child(2) .pic{rotate:1.5deg}.m:nth-child(3) .pic{rotate:-1deg}.m:nth-child(4) .pic{rotate:2deg}.m:nth-child(5) .pic{rotate:-1.5deg}
+.light .pic{rotate:0deg!important}
+</style></head><body><div class="row">
+<div class="m"><div class="pic"><img src="../../assets/images/lab/no-001-bust.webp"></div><span class="tape"><span class="no">001</span>Zeikar</span></div>
+<div class="m"><div class="pic"><img src="../../assets/images/lab/no-002-bust.webp"></div><span class="tape"><span class="no">002</span>Claude</span></div>
+<div class="m"><div class="pic"><img src="../../assets/images/lab/no-003-bust.webp"></div><span class="tape"><span class="no">003</span>Codex</span></div>
+<div class="m"><div class="pic"><img src="../../assets/images/lab/no-004-bust.webp"></div><span class="tape"><span class="no">004</span>Gemini</span></div>
+<div class="m"><div class="pic"><img src="../../assets/images/lab/no-005-bust.webp"></div><span class="tape"><span class="no">005</span>ChatGPT</span></div>
+</div><script>const theme=()=>{document.body.className=location.hash.slice(1)||'light'};theme();addEventListener('hashchange',theme)</script></body></html>
