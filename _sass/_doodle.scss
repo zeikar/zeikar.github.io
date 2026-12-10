@@ -11,6 +11,11 @@
   display: block;
   margin: 0;
   pointer-events: none;
+  /* A small tilt and nudge per page, from _includes/doodle-jitter.html, so
+     the drawings look scribbled in. The individual properties stack with a
+     placement's own translate and the dark slip's transform. */
+  rotate: var(--jt, 0deg);
+  translate: var(--jx, 0px) var(--jy, 0px);
   /* On the wrapper, not the img: a placement that moves it with a transform
      or translate makes it a stacking context of its own, and an img blending
      inside that empty context would keep its white. */

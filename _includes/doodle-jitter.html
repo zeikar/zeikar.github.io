@@ -1,0 +1,23 @@
+{%- comment -%}
+  A drawing's small tilt and nudge, so the doodles look scribbled in rather
+  than placed on a grid. Deterministic: the same page always gets the same
+  values (no JS, no layout shift), seeded from the page's URL and title
+  lengths, its date and unit number, plus `salt` for each drawing on the page.
+  `small=true` keeps the tilt within 2.5deg for tight spots. Prints the
+  custom properties .doodle reads (_sass/_doodle.scss), for a style attribute.
+{%- endcomment -%}
+{%- assign j_seed = page.url | size | plus: 0 -%}
+{%- assign j_title = page.title | default: "" | size | times: 3 -%}
+{%- assign j_unit = page.gadget_no | default: 0 | times: 7 -%}
+{%- assign j_day = page.date | date: "%j" | default: 0 | plus: 0 | times: 13 -%}
+{%- assign j_seed = j_seed | plus: j_title | plus: j_unit | plus: j_day -%}
+{%- assign j_salt = include.salt | default: 0 | plus: 0 -%}
+{%- if include.small -%}
+  {%- assign j_tilts = "-2.5,-1.5,-1,1,1.5,2.5" | split: "," -%}
+{%- else -%}
+  {%- assign j_tilts = "-4,-3,-2,2,3,4" | split: "," -%}
+{%- endif -%}
+{%- assign j_t = j_seed | times: 7 | plus: j_salt | times: 13 | modulo: 6 -%}
+{%- assign j_x = j_seed | times: 11 | plus: j_salt | times: 5 | modulo: 7 | minus: 3 | times: 2 -%}
+{%- assign j_y = j_seed | times: 3 | plus: j_salt | times: 7 | modulo: 5 | minus: 2 | times: 2 -%}
+--jt: {{ j_tilts[j_t] }}deg; --jx: {{ j_x }}px; --jy: {{ j_y }}px;{{- "" -}}

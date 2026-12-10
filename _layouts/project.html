@@ -79,6 +79,15 @@ layout: default
       {% comment %} On a phone the side column is far above by now. {% endcomment %}
       <div class="project-actions project-actions-end">{{ project_actions }}</div>
     </div>
+
+    {% comment %}
+      Outside the layout above: the sticky side column may slide anywhere
+      inside it, so a drawing in there would end up under the contents list.
+      Same columns, so it still lines up with the side column.
+    {% endcomment %}
+    <div class="reading-layout project-doodle-row">
+      {% include project-doodle.html %}
+    </div>
   </div>
 </article>
 

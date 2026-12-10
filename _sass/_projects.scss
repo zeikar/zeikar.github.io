@@ -1,3 +1,5 @@
+@use 'theme';
+
 .projects-section {
   padding-bottom: 4.5rem;
 }
@@ -322,6 +324,63 @@
   display: none;
 }
 
+/* A doodle in the margin (_includes/project-doodle.html), under the side
+   column, in a row of its own after the layout (project.html says why). It
+   eats into the page's bottom padding rather than adding a tall gap. Sizes
+   follow each drawing's shape. */
+.project-doodle-row {
+  position: relative;
+}
+
+.project-doodle-row > .project-doodle {
+  grid-column: 2;
+  justify-self: start;
+  width: 13rem;
+  max-width: 100%;
+  margin: 2.5rem 0 -4rem 0.5rem;
+  --doodle-pad: 0.4rem 0.4rem 0;
+  --doodle-tape-w: 4rem;
+  --doodle-tape-h: 1rem;
+}
+
+.project-doodle-row > .project-doodle-wide {
+  width: 16rem;
+}
+
+.project-doodle-row > .project-doodle-tall {
+  width: 8.5rem;
+}
+
+.project-doodle-row > .project-doodle-small {
+  width: 7rem;
+}
+
+/* The peeking one hangs on the footer's top rule: taken out of the flow and
+   dropped by the page's bottom padding (.section-space) plus the footer's
+   top margin, so only her eyes and fingertips clear the line. She peeks at
+   the left end, away from No. 003 at the footer's right. */
+.project-doodle-row > .project-doodle-peek {
+  grid-column: 1;
+  position: absolute;
+  bottom: -9.5rem;
+  left: 0.75rem;
+  width: 10rem;
+  margin: 0;
+}
+
+/* After dark she's a cut-out slip tucked behind the rule: square to it, no
+   tape. */
+@include theme.dark {
+  .project-doodle-row > .project-doodle-peek {
+    --doodle-tilt: 0deg;
+    --doodle-pad: 0.35rem 0.35rem 0;
+  }
+
+  .project-doodle-row > .project-doodle-peek::before {
+    display: none;
+  }
+}
+
 /* One column: the details follow the summary. Matches _layout's cut. */
 @media (max-width: 860px) {
   .project-spec {
@@ -331,6 +390,39 @@
   .project-actions-end {
     display: flex;
     margin-top: 2.5rem;
+  }
+
+  /* Under the text, smaller, on the left like a note in the margin: the
+     right end is No. 003's, in the footer just below. */
+  .project-doodle-row > .project-doodle {
+    grid-column: 1;
+    width: 9rem;
+    margin: 2.5rem 0 -3rem 0.5rem;
+  }
+
+  .project-doodle-row > .project-doodle-peek {
+    margin: 0;
+  }
+
+  .project-doodle-row > .project-doodle-wide {
+    width: 12rem;
+  }
+
+  .project-doodle-row > .project-doodle-tall {
+    width: 6rem;
+  }
+
+  .project-doodle-row > .project-doodle-small {
+    width: 5.5rem;
+  }
+}
+
+/* The phone's smaller .section-space padding (_responsive.scss) moves the
+   footer's rule up. */
+@media (max-width: 760px) {
+  .project-doodle-row > .project-doodle-peek {
+    bottom: -7.8rem;
+    width: 8rem;
   }
 }
 

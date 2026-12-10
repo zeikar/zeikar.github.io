@@ -418,3 +418,63 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+// Secrets in Home's hero (index.html): poke No. 001 three times in two
+// seconds and she panics for a moment; between 02:00 and 04:59 she's asleep
+// (the inline script there picked that drawing). Only a visible figure
+// counts, so a phone, which hides her, never reports the night one.
+document.addEventListener('DOMContentLoaded', () => {
+  const figure = document.querySelector('.hero-figure');
+  const img = figure && figure.querySelector('img[src]');
+  if (!img || getComputedStyle(figure).display === 'none') {
+    return;
+  }
+
+  if (figure.classList.contains('is-asleep')) {
+    track('easter_egg', { egg: 'night' });
+  }
+
+  const panicSrc = img.dataset.panic;
+  const restingSrc = img.getAttribute('src');
+  const restingSize = [img.getAttribute('width'), img.getAttribute('height')];
+  let pokes = [];
+  let panicking = false;
+
+  img.addEventListener('click', () => {
+    // Asleep, she sleeps through it.
+    if (panicking || figure.classList.contains('is-asleep')) {
+      return;
+    }
+    const now = Date.now();
+    pokes = pokes.filter((t) => now - t < 2000).concat(now);
+    if (pokes.length === 1) {
+      // Fetch the panicking face early so the swap doesn't flash blank.
+      new Image().src = panicSrc;
+    }
+    if (pokes.length < 3) {
+      return;
+    }
+    pokes = [];
+    panicking = true;
+    [img.width, img.height] = img.dataset.panicSize.split(' ').map(Number);
+    img.src = panicSrc;
+    figure.classList.add('is-poked');
+    track('easter_egg', { egg: 'poke' });
+    setTimeout(() => {
+      img.src = restingSrc;
+      [img.width, img.height] = restingSize;
+      figure.classList.remove('is-poked');
+      panicking = false;
+    }, 1500);
+  });
+});
+
+// For whoever opens the console; the resumes stay professional.
+if (!document.querySelector('.resume-page')) {
+  console.log(
+    '%c(>_<)%c Singular Gadget Lab — desk No. 004 is open.\n%cPull requests welcome: https://github.com/zeikar',
+    'font: 700 16px ui-monospace, Menlo, monospace; color: #8b5cf6;',
+    'font: 700 13px system-ui, sans-serif;',
+    'font: 12px system-ui, sans-serif; color: #8a8478;'
+  );
+}

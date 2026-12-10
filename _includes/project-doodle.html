@@ -1,0 +1,28 @@
+{%- comment -%}
+  One margin doodle per project page, picked from eleven by the unit number,
+  so a project always gets the same one. Under the side column on a wide
+  screen, after the text on a narrow one; the peeking one sits on the
+  footer's top rule instead (_sass/_projects.scss), level with it, so it only
+  slides sideways. `d_kind` names the class that sizes the drawing by its
+  shape. Decorative.
+{%- endcomment -%}
+{%- assign d_pick = page.gadget_no | default: 0 | modulo: 11 -%}
+{%- case d_pick -%}
+  {%- when 0 -%}{%- assign d_file = "no-001-tinkering" -%}{%- assign d_kind = "square" -%}{%- assign d_w = 416 -%}{%- assign d_h = 492 -%}
+  {%- when 1 -%}{%- assign d_file = "no-001-thermos" -%}{%- assign d_kind = "tall" -%}{%- assign d_w = 416 -%}{%- assign d_h = 569 -%}
+  {%- when 2 -%}{%- assign d_file = "no-002-checklist" -%}{%- assign d_kind = "tall" -%}{%- assign d_w = 246 -%}{%- assign d_h = 480 -%}
+  {%- when 3 -%}{%- assign d_file = "no-003-circling" -%}{%- assign d_kind = "square" -%}{%- assign d_w = 416 -%}{%- assign d_h = 390 -%}
+  {%- when 4 -%}{%- assign d_file = "no-001-peeking" -%}{%- assign d_kind = "peek" -%}{%- assign d_w = 448 -%}{%- assign d_h = 239 -%}
+  {%- when 5 -%}{%- assign d_file = "no-001-admiring" -%}{%- assign d_kind = "wide" -%}{%- assign d_w = 544 -%}{%- assign d_h = 274 -%}
+  {%- when 6 -%}{%- assign d_file = "no-002-tea" -%}{%- assign d_kind = "square" -%}{%- assign d_w = 400 -%}{%- assign d_h = 477 -%}
+  {%- when 7 -%}{%- assign d_file = "no-003-sketching" -%}{%- assign d_kind = "square" -%}{%- assign d_w = 480 -%}{%- assign d_h = 438 -%}
+  {%- when 8 -%}{%- assign d_file = "no-003-dozing" -%}{%- assign d_kind = "tall" -%}{%- assign d_w = 360 -%}{%- assign d_h = 565 -%}
+  {%- when 9 -%}{%- assign d_file = "gadget-label-maker" -%}{%- assign d_kind = "small" -%}{%- assign d_w = 320 -%}{%- assign d_h = 376 -%}
+  {%- else -%}{%- assign d_file = "gadget-flask" -%}{%- assign d_kind = "tall" -%}{%- assign d_w = 220 -%}{%- assign d_h = 444 -%}
+{%- endcase -%}
+{%- if d_kind == "peek" -%}
+<span class="doodle project-doodle project-doodle-peek" aria-hidden="true" style="--jx: {{ page.gadget_no | default: 0 | times: 7 | modulo: 5 | times: 3 }}px;">
+{%- else -%}
+<span class="doodle project-doodle project-doodle-{{ d_kind }}" aria-hidden="true" style="{% include doodle-jitter.html salt=4 %}">
+{%- endif -%}
+<img src="{{ '/assets/images/lab/' | append: d_file | append: '.webp' | relative_url }}" alt="" width="{{ d_w }}" height="{{ d_h }}" loading="lazy" decoding="async"></span>

@@ -58,6 +58,43 @@
   }
 }
 
+/* The inline script gives the drawing its src; with scripts off the
+   <noscript> copy stands in, so the empty one takes no room. */
+.hero-figure img:not([src]) {
+  display: none;
+}
+
+/* Asleep at night there's no tape to fade into the bench. */
+@media (min-width: 1000px) {
+  .hero-figure.is-asleep img {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* Poking her is a secret (main.js), so the drawing takes clicks but keeps
+   the normal cursor. The bench paints above it and captures its own drags. */
+.hero-figure img {
+  pointer-events: auto;
+}
+
+.hero-figure.is-poked img {
+  animation: poked 420ms ease-in-out;
+}
+
+@keyframes poked {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px) rotate(-1.5deg); }
+  45% { transform: translateX(4px) rotate(1deg); }
+  70% { transform: translateX(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-figure.is-poked img {
+    animation: none;
+  }
+}
+
 /* On the dark-theme slip the whole drawing shows, tape end included. */
 @media (min-width: 1000px) {
   @include theme.dark {
@@ -119,6 +156,9 @@
    since clip-path would cut a shadow off the strip itself. */
 .hero-tapes {
   max-width: none;
+  /* As wide as its longest tape, not the row, so No. 001 beside it can
+     still be poked (main.js). */
+  width: fit-content;
   display: flex;
   flex-direction: column;
   align-items: flex-start;

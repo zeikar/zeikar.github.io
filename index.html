@@ -16,10 +16,34 @@ seo:
     {% comment %}
       No. 001 at work, filling the right of the hero on wide screens. Her
       label tape trails down toward the bench. Decorative, so hidden from
-      assistive tech.
+      assistive tech. Two secrets (main.js): poke her three times and she
+      panics; from 02:00 to 04:59 local time she's asleep on her laptop. The
+      inline script picks the drawing before anything is fetched, so a day
+      visit never loads the night one or the other way round. The tilt is a
+      fixed clockwise one: that turns her top-left corner away from the
+      headline.
     {% endcomment %}
-    <figure class="hero-figure doodle" aria-hidden="true">
-      <img src="{{ '/assets/images/lab/no-001-printing.webp' | relative_url }}" alt="" width="680" height="922" loading="lazy" decoding="async">
+    <figure class="hero-figure doodle" aria-hidden="true" style="--jt: 1.5deg; --jx: 0px; --jy: 0px;">
+      <img alt="" width="680" height="1015" loading="lazy" decoding="async"
+           data-day="{{ '/assets/images/lab/no-001-printing.webp' | relative_url }}"
+           data-night="{{ '/assets/images/lab/no-001-asleep.webp' | relative_url }}" data-night-size="680 434"
+           data-panic="{{ '/assets/images/lab/no-001-panicking.webp' | relative_url }}" data-panic-size="600 845">
+      <script>
+        (function () {
+          var img = document.currentScript.previousElementSibling;
+          var hour = new Date().getHours();
+          if (hour >= 2 && hour < 5) {
+            var size = img.dataset.nightSize.split(' ');
+            img.width = size[0];
+            img.height = size[1];
+            img.parentNode.classList.add('is-asleep');
+            img.src = img.dataset.night;
+          } else {
+            img.src = img.dataset.day;
+          }
+        })();
+      </script>
+      <noscript><img src="{{ '/assets/images/lab/no-001-printing.webp' | relative_url }}" alt="" width="680" height="1015" loading="lazy" decoding="async"></noscript>
     </figure>
     {% comment %}
       One sentence, printed on two strips of paper label tape. The space

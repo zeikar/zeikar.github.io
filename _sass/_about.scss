@@ -268,6 +268,6 @@
     right: 0;
     width: clamp(13rem, 22vw, 17rem);
     margin: 0;
-    translate: 0 -50%;
+    translate: var(--jx, 0px) calc(-50% + var(--jy, 0px));
   }
 }
