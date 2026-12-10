@@ -12,6 +12,9 @@
   const countEl = document.querySelector('[data-count]');
   const liveEl = document.querySelector('[data-live]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // No. 001 beside the headline (index.html); main.js makes her panic when a
+  // thrown tape hits her. Hidden on narrow screens.
+  const figure = document.querySelector('.hero-figure');
   // A phone's hero fills the screen, so tapes falling from the top would
   // cover the headline and its links for seconds.
   const dropShort = window.matchMedia('(max-width: 760px)').matches;
@@ -22,6 +25,10 @@
   const CEILING = -2400;
   // Faster than this and a thrown tape can pass through a thin one.
   const MAX_SPEED = 42;
+  // A tape counts as thrown at her this long after it leaves the hand, and
+  // only this fast: the pile settling against her feet never does.
+  const FLING_MS = 2500;
+  const HIT_SPEED = 6;
 
   const engine = Engine.create({ enableSleeping: true, positionIterations: 10, velocityIterations: 8 });
   engine.gravity.y = 1.1;
@@ -34,6 +41,7 @@
     w: 0,
     h: 0,
     body: null,
+    flungAt: 0,
   }));
 
   let W = 0;
@@ -223,6 +231,7 @@
       Engine.update(engine, STEP);
       acc -= STEP;
     }
+    hits();
     render();
 
     // Stops once the pile is asleep or off screen; a grab or a click wakes it.
@@ -261,6 +270,8 @@
 
     event.preventDefault();
     const p = local(event);
+    // Caught again, it's in the hand, not flying at her.
+    it.flungAt = 0;
     Sleeping.set(it.body, false);
     const constraint = Constraint.create({
       pointA: p,
@@ -301,6 +312,9 @@
     Composite.remove(engine.world, drag.constraint);
     drag.it.a.classList.remove('is-held');
     justDragged = drag.moved ? drag.it : null;
+    if (drag.moved) {
+      drag.it.flungAt = performance.now();
+    }
     if (drag.moved && !thrownOnce && typeof window.gtag === 'function') {
       // Once per page: is the bench played with at all?
       thrownOnce = true;
@@ -308,6 +322,37 @@
     }
     drag = null;
     kick();
+  }
+
+  // A thrown tape whose centre reaches No. 001's face or body (not the
+  // faded bottom of the drawing, where the pile sits) hits her once: if she
+  // panics, the tape bounces back off her.
+  function hits() {
+    const now = performance.now();
+    const flung = items.filter((it) => it.flungAt && now - it.flungAt < FLING_MS);
+    if (!flung.length || !figure || !figure.offsetWidth) {
+      return;
+    }
+    const box = figure.getBoundingClientRect();
+    const rect = el.getBoundingClientRect();
+    const left = box.left - rect.left + box.width * 0.12;
+    const right = box.left - rect.left + box.width * 0.92;
+    const top = box.top - rect.top;
+    const bottom = top + box.height * 0.72;
+    flung.forEach((it) => {
+      const { position: p, velocity: v } = it.body;
+      if (Math.hypot(v.x, v.y) < HIT_SPEED || p.x < left || p.x > right || p.y < top || p.y > bottom) {
+        return;
+      }
+      it.flungAt = 0;
+      // main.js cancels the event when she reacts; asleep or mid-panic she
+      // doesn't, and the tape flies on past her.
+      const felt = !figure.dispatchEvent(new CustomEvent('hit', { cancelable: true, detail: { dir: v.x } }));
+      if (felt) {
+        Body.setVelocity(it.body, { x: -v.x * 0.45, y: v.y * 0.3 - 4 });
+        Body.setAngularVelocity(it.body, -Math.sign(v.x || 1) * 0.2);
+      }
+    });
   }
 
   // A throw ends in a click on the tape; only a press that stayed put opens it.

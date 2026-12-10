@@ -50,6 +50,9 @@
     top: -0.5rem;
     right: clamp(-8rem, calc((1120px - 100vw) / 2 + 1rem), 0rem);
     width: clamp(15rem, 23vw, 21rem);
+    /* The knock (is-hit) pivots on her feet. Set here, not only while it
+       runs, or her resting tilt would jump with the changed pivot. */
+    transform-origin: 50% 100%;
   }
 
   .hero-figure img {
@@ -89,8 +92,27 @@
   70% { transform: translateX(-2px); }
 }
 
+/* Hit by a thrown bench tape (bench.js): a harder knock than a poke, away
+   from the side the tape came from (--hit-dir, set by main.js). It moves the
+   whole figure, so in dark the paper slip goes with the drawing; transform
+   composes with the doodle's own rotate and translate. */
+.hero-figure.is-hit {
+  animation: hit 560ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* --hit-base keeps the dark slip's own tilt (_doodle.scss) under the knock,
+   since the animation's transform replaces it while it runs. */
+@keyframes hit {
+  0%, 100% { transform: var(--hit-base, rotate(0deg)); }
+  12% { transform: var(--hit-base, rotate(0deg)) translateX(calc(var(--hit-dir, 1) * 18px)) rotate(calc(var(--hit-dir, 1) * 5deg)); }
+  35% { transform: var(--hit-base, rotate(0deg)) translateX(calc(var(--hit-dir, 1) * -8px)) rotate(calc(var(--hit-dir, 1) * -2.5deg)); }
+  58% { transform: var(--hit-base, rotate(0deg)) translateX(calc(var(--hit-dir, 1) * 4px)) rotate(calc(var(--hit-dir, 1) * 1deg)); }
+  80% { transform: var(--hit-base, rotate(0deg)) translateX(calc(var(--hit-dir, 1) * -2px)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-figure.is-poked img {
+  .hero-figure.is-poked img,
+  .hero-figure.is-hit {
     animation: none;
   }
 }
@@ -98,6 +120,10 @@
 /* On the dark-theme slip the whole drawing shows, tape end included. */
 @media (min-width: 1000px) {
   @include theme.dark {
+    .hero-figure {
+      --hit-base: rotate(var(--doodle-tilt, 2deg));
+    }
+
     .hero-figure img {
       -webkit-mask-image: none;
       mask-image: none;

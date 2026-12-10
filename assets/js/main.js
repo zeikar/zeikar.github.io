@@ -420,10 +420,11 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Secrets in Home's hero (index.html): poke No. 001 three times in two
-// seconds and she panics for a moment; between 02:00 and 04:59 she's asleep,
-// and from December 1 to 25 she wears a Santa suit (the inline script there
-// picked the drawing). Only a visible figure counts, so a phone, which hides
-// her, never reports the night or Santa one.
+// seconds, or hit her with a thrown bench tape (bench.js sends a "hit" event
+// on the figure), and she panics for a moment; between 02:00 and 04:59 she's
+// asleep, and from December 1 to 25 she wears a Santa suit (the inline script
+// there picked the drawing). Only a visible figure counts, so a phone, which
+// hides her, never reports the night or Santa one.
 document.addEventListener('DOMContentLoaded', () => {
   const figure = document.querySelector('.hero-figure');
   const img = figure && figure.querySelector('img[src]');
@@ -443,9 +444,25 @@ document.addEventListener('DOMContentLoaded', () => {
   let pokes = [];
   let panicking = false;
 
+  // Asleep, she sleeps through both.
+  const calm = () => panicking || figure.classList.contains('is-asleep');
+
+  const panic = (egg, jolt) => {
+    panicking = true;
+    [img.width, img.height] = img.dataset.panicSize.split(' ').map(Number);
+    img.src = panicSrc;
+    figure.classList.add(jolt);
+    track('easter_egg', { egg });
+    setTimeout(() => {
+      img.src = restingSrc;
+      [img.width, img.height] = restingSize;
+      figure.classList.remove(jolt);
+      panicking = false;
+    }, 1500);
+  };
+
   img.addEventListener('click', () => {
-    // Asleep, she sleeps through it.
-    if (panicking || figure.classList.contains('is-asleep')) {
+    if (calm()) {
       return;
     }
     const now = Date.now();
@@ -458,17 +475,25 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     pokes = [];
-    panicking = true;
-    [img.width, img.height] = img.dataset.panicSize.split(' ').map(Number);
-    img.src = panicSrc;
-    figure.classList.add('is-poked');
-    track('easter_egg', { egg: 'poke' });
-    setTimeout(() => {
-      img.src = restingSrc;
-      [img.width, img.height] = restingSize;
-      figure.classList.remove('is-poked');
-      panicking = false;
-    }, 1500);
+    panic('poke', 'is-poked');
+  });
+
+  // A throw starts with a grab, so fetch the panicking face then (asleep,
+  // she won't need it).
+  const bench = document.querySelector('[data-bench]');
+  if (bench && !figure.classList.contains('is-asleep')) {
+    bench.addEventListener('pointerdown', () => { new Image().src = panicSrc; }, { once: true });
+  }
+
+  // A tape flung from the left knocks her to the right, and the other way.
+  // Cancelling it tells bench.js she felt it, so the tape bounces off.
+  figure.addEventListener('hit', (event) => {
+    if (calm()) {
+      return;
+    }
+    event.preventDefault();
+    figure.style.setProperty('--hit-dir', event.detail.dir < 0 ? -1 : 1);
+    panic('hit', 'is-hit');
   });
 });
 
