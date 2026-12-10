@@ -205,7 +205,10 @@
   <body class="site-shell" id="top">
     <header class="site-header" id="site-header">
       <div class="container nav-shell">
-        <a class="brand tape" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+        <a class="brand-home" href="{{ '/' | relative_url }}">
+          <span class="brand tape">{{ site.title }}</span>
+          <span class="brand-mark" aria-hidden="true">(&gt;_<span>&lt;</span>)</span>
+        </a>
 
         <button
           class="nav-toggle"

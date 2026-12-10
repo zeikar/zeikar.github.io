@@ -45,6 +45,19 @@
   -webkit-user-drag: none;
 }
 
+/* Each tape carries its unit number in front of the name, the way the
+   catalogue cards do: smaller, in mono, set off by a thin rule. */
+.bench-tape .tape-no {
+  margin-right: 0.5em;
+  padding-right: 0.5em;
+  border-right: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  font-weight: 500;
+  letter-spacing: 0;
+  opacity: 0.8;
+}
+
 .bench-tape.is-dropped {
   visibility: visible;
 }
@@ -80,10 +93,10 @@
 /* Here, not in _responsive: this partial loads after it. */
 @media (max-width: 760px) {
   .bench {
-    height: 340px;
+    height: 560px;
   }
 
   .bench-tape {
-    font-size: 0.92rem;
+    font-size: 0.85rem;
   }
 }

@@ -70,6 +70,51 @@
   text-wrap: balance;
 }
 
+/* Home's headline is printed on paper label tape: two strips, each a
+   little crooked, with torn ends. The tape is the page's one loud thing, so
+   it stays flat: no texture, no motion. The heading carries the shadow,
+   since clip-path would cut a shadow off the strip itself. */
+.hero-tapes {
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.14em;
+  font-family: var(--font-tape);
+  font-size: clamp(1.9rem, 4.4vw, 3.7rem);
+  line-height: 1;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  filter: drop-shadow(0 2px 0 color-mix(in srgb, var(--ink) 18%, transparent));
+}
+
+.headline-tape {
+  display: block;
+  max-width: 100%;
+  padding: 0.16em 0.5em 0.12em;
+  background: var(--paper-tape);
+  color: var(--paper-tape-ink);
+  /* Torn ends: a few notches down each short side. */
+  clip-path: polygon(
+    0.22em 0, calc(100% - 0.1em) 0,
+    100% 22%, calc(100% - 0.16em) 41%, 100% 63%, calc(100% - 0.12em) 84%, calc(100% - 0.2em) 100%,
+    0.08em 100%, 0.2em 78%, 0 57%, 0.16em 36%, 0 16%
+  );
+}
+
+.headline-tape:nth-child(1) {
+  transform: rotate(-1.4deg);
+}
+
+.headline-tape:nth-child(2) {
+  margin-left: 0.6em;
+  transform: rotate(0.8deg);
+}
+
+.hero-tapes + .hero-copy {
+  margin-top: 1.9rem;
+}
+
 .hero-copy {
   max-width: 58ch;
   margin: 1.75rem 0 0;

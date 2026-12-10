@@ -15,6 +15,9 @@
   --edge: #23201b;
   /* Under a tape lifted off the bench. */
   --shadow: rgb(35 32 27 / 0.28);
+  /* The paper label tape the home headline is printed on, and its letters. */
+  --paper-tape: #e6d9bd;
+  --paper-tape-ink: #23201b;
   /* The one accent, and it means live: tape and buttons for units with a
      demo, plus links and the active nav item. */
   --brand: #6d3fd6;
@@ -54,6 +57,8 @@
     --margin-rule: #6b3a44;
     --edge: #5a6070;
     --shadow: rgb(0 0 0 / 0.5);
+    --paper-tape: #c9bc9f;
+    --paper-tape-ink: #17140f;
     --brand: #a884ff;
     --on-solid: #11141b;
     --code-bg: #252a35;
@@ -107,7 +112,7 @@ a {
 }
 
 /* A tape's clip-path cuts away anything drawn outside it, a ring included,
-   so a focused tape (the brand, a card's title link) gets its ring inside,
+   so a focused tape (a card's title link) gets its ring inside,
    in the tape's own letter colour. */
 .tape:focus-visible {
   outline-color: currentColor;

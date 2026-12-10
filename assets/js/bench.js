@@ -29,7 +29,7 @@
   const items = Array.from(el.querySelectorAll('.bench-tape'), (a) => ({
     a,
     no: Number(a.dataset.no),
-    title: a.textContent.trim(),
+    title: (a.querySelector('[data-tape-name]') || a).textContent.trim(),
     live: Boolean(a.querySelector('.tape-live')),
     w: 0,
     h: 0,
@@ -104,8 +104,10 @@
     W = el.clientWidth;
     // Sized to a typical settled pile, so a phone doesn't get a tall empty
     // bench. A tape left standing on end may poke above it; nothing clips.
+    // The cap is a phone's whole pile, since a capped bench lets the pile
+    // heap up over the copy above.
     const area = items.reduce((sum, it) => sum + it.w * it.h, 0);
-    H = Math.round(Math.min(400, Math.max(180, (area / W) * 1.6 + 40)));
+    H = Math.round(Math.min(560, Math.max(180, (area / W) * 1.6 + 40)));
     el.style.height = `${H}px`;
     buildWalls();
   }

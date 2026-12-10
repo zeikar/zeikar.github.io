@@ -39,8 +39,27 @@
   background: var(--brand);
 }
 
+.brand-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
 .brand {
   font-size: 1.05rem;
+}
+
+/* The logo's face, typed: its "<" is the violet one. */
+.brand-mark {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.brand-mark span {
+  color: var(--brand);
 }
 
 .primary-nav {
@@ -83,4 +102,12 @@
 
 .site-main {
   flex: 1 0 auto;
+}
+
+/* Below 420px the mark would run under the Menu button; the tape alone
+   carries the brand there. */
+@media (max-width: 420px) {
+  .brand-mark {
+    display: none;
+  }
 }
