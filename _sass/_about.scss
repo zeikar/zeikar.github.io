@@ -139,12 +139,7 @@
   gap: 0.5rem 1.75rem;
 }
 
-/* Lab members reuse the spec sheet, with the member number on a tape in the
-   label column. The open desk is the same tape, blank and faded. */
-.about-members .spec dt {
-  padding-top: 0.15rem;
-}
-
+/* The open desk's number tape: the same tape, blank and faded. */
 .tape-open {
   background: color-mix(in srgb, var(--ink) 12%, transparent);
   color: var(--ink-soft);
@@ -166,33 +161,77 @@
   border-bottom: 0;
 }
 
-/* Each member's portrait sits before the number tape, like a staff badge.
-   The label column is wide enough for both, so the rows and their rules stay
-   as they are. The open desk shows an empty coat. */
-.about-members .spec dt {
+/* Lab members are staff-ID cards side by side under the same heavy rule as
+   the spec sheets, so every rule on the page still runs the full width. Each
+   card is a portrait, the member number on a tape, then name and role. The
+   portraits share one height and sit on a common baseline; the open desk
+   shows an empty coat. */
+.member-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+  margin: 0;
+  padding: 2.25rem 0 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+
+.member-card {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  gap: 0.6rem;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.member-card p {
+  margin: 0;
 }
 
 .member-doodle {
-  flex: none;
-  width: 5rem;
-  height: 6rem;
-  --doodle-pad: 0.3rem 0.3rem 0;
-  --doodle-tape-w: 2.75rem;
-  --doodle-tape-h: 0.8rem;
-  --doodle-tilt: -2deg;
+  width: fit-content;
+  max-width: 100%;
+  --doodle-pad: 0.45rem 0.45rem 0;
+  --doodle-tape-w: 4.5rem;
+  --doodle-tape-h: 1.1rem;
+  --doodle-tilt: -1.5deg;
 }
 
-.spec-row:nth-child(even) .member-doodle {
-  --doodle-tilt: 2deg;
+.member-card:nth-child(even) .member-doodle {
+  --doodle-tilt: 1.5deg;
 }
 
 .member-doodle img {
-  height: 100%;
+  width: auto;
+  max-width: 100%;
+  height: 13rem;
   object-fit: contain;
-  object-position: center bottom;
+  object-position: left bottom;
+}
+
+/* Four columns get narrow just above the phone layout; a shorter portrait
+   keeps the wider drawings from being squeezed to a smaller scale. */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .member-doodle img {
+    height: 10.5rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .member-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 1.25rem;
+  }
+
+  .member-doodle img {
+    height: 11rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .member-doodle img {
+    height: 9.5rem;
+  }
 }
 
 /* 404: No. 001, flustered that the shelf is empty. Right of the copy on a
