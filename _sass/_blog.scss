@@ -111,3 +111,20 @@
     padding-top: 0;
   }
 }
+
+/* No. 002 keeping the lab notebook, right of the blog's intro on a wide
+   screen. The posts are the point on a narrow one, so she steps out there
+   (and, being lazy-loaded, is never fetched). */
+.blog-doodle {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .blog-doodle {
+    display: block;
+    position: absolute;
+    right: 0;
+    bottom: -2.5rem;
+    width: clamp(13rem, 20vw, 16rem);
+  }
+}

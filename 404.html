@@ -6,7 +6,7 @@ permalink: /404.html
 noindex: true
 ---
 
-<section class="page-hero">
+<section class="page-hero page-hero-drawn">
   <div class="container">
     {% include logo.svg %}
     <p class="eyebrow">Error 404</p>
@@ -20,6 +20,10 @@ noindex: true
       <a href="{{ '/' | relative_url }}" class="btn btn-primary">Back to the Catalogue</a>
       <a href="{{ '/blog/' | relative_url }}" class="btn btn-ghost">Read the Blog</a>
     </div>
+
+    <figure class="doodle lost-doodle" aria-hidden="true">
+      <img src="{{ '/assets/images/lab/no-001-panicking.webp' | relative_url }}" alt="" width="600" height="836" loading="lazy" decoding="async">
+    </figure>
   </div>
 </section>
 

@@ -1,0 +1,71 @@
+/* The lab members' ink drawings (see "Lab members are drawn characters" in
+   CLAUDE.md). Each image is ink on pure white, so multiply drops the white and
+   the drawing sits straight on the page. Its nearest stacking context needs a
+   painted background for that to work (Home's hero paints var(--bg) for this).
+   Each placement sets its own size and position; a placement can tune the
+   dark-theme slip with --doodle-tilt, --doodle-pad, --doodle-tape-w and
+   --doodle-tape-h. Loaded early so those placement rules win. */
+.doodle {
+  display: block;
+  margin: 0;
+  pointer-events: none;
+  /* On the wrapper, not the img: a placement that moves it with a transform
+     or translate makes it a stacking context of its own, and an img blending
+     inside that empty context would keep its white. */
+  mix-blend-mode: multiply;
+}
+
+.doodle img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* After dark, ink on blue-black paper would vanish, so the drawing comes
+   printed on a paper slip taped into the notebook instead. The slip is its
+   own stacking context with a painted background, so multiply now drops the
+   drawing's white onto the slip. */
+@media screen and (prefers-color-scheme: dark) {
+  .doodle {
+    position: relative;
+    padding: var(--doodle-pad, 0.6rem 0.6rem 0);
+    background: var(--sticker-paper);
+    transform: rotate(var(--doodle-tilt, 2deg));
+    box-shadow: 0 6px 18px var(--shadow);
+    mix-blend-mode: normal;
+  }
+
+  .doodle img {
+    mix-blend-mode: multiply;
+  }
+
+  .doodle::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--doodle-tape-h, 1.5rem) * -0.45);
+    left: 50%;
+    z-index: 1;
+    width: var(--doodle-tape-w, 6.5rem);
+    height: var(--doodle-tape-h, 1.5rem);
+    background: color-mix(in srgb, var(--paper-tape) 85%, transparent);
+    transform: translateX(-50%) rotate(-3deg);
+    clip-path: polygon(
+      0.25rem 0, calc(100% - 0.1rem) 0,
+      100% 30%, calc(100% - 0.2rem) 60%, 100% 100%,
+      0.1rem 100%, 0.25rem 65%, 0 35%
+    );
+  }
+}
+
+/* Decoration only; later placement rules may set display, hence !important. */
+@media print {
+  .doodle {
+    display: none !important;
+  }
+}
+
+/* A page hero that carries a drawing (404, Blog) positions it against its
+   container. */
+.page-hero-drawn .container {
+  position: relative;
+}

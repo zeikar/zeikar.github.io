@@ -29,3 +29,23 @@
 .footer-links a:hover {
   color: var(--brand);
 }
+
+/* No. 003 signs off every page with a thumbs-up, standing on the footer's
+   floor at the right with her head over its top rule. She is taken out of
+   the flow, and the shell keeps her width free so the links never run under
+   her. Resumes opt out with `footer_doodle: false`. */
+.footer-shell:has(.footer-doodle) {
+  position: relative;
+  padding-right: 4.75rem;
+}
+
+.footer-doodle {
+  position: absolute;
+  right: 0;
+  bottom: 1.1rem;
+  width: 3.5rem;
+  --doodle-pad: 0.25rem 0.25rem 0;
+  --doodle-tape-w: 2.25rem;
+  --doodle-tape-h: 0.7rem;
+  --doodle-tilt: 3deg;
+}

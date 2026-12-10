@@ -12,13 +12,17 @@ permalink: /blog/
 {%- endcomment -%}
 {% assign listed = site.posts | where_exp: "p", "p.lang != 'ko' or p.translations.en == nil" %}
 
-<section class="page-hero">
+<section class="page-hero page-hero-drawn">
   <div class="container">
     <h1 class="hero-title">Notes from the lab</h1>
     <p class="hero-copy">
       Build logs, architecture decisions, and the occasional rabbit hole. Every
       post is in English and Korean, and the tape says which unit it's about.
     </p>
+
+    <figure class="doodle blog-doodle" aria-hidden="true">
+      <img src="{{ '/assets/images/lab/no-002-writing.webp' | relative_url }}" alt="" width="680" height="544" loading="lazy" decoding="async">
+    </figure>
   </div>
 </section>
 

@@ -165,3 +165,51 @@
 .join-list li:last-child {
   border-bottom: 0;
 }
+
+/* Each member's portrait sits before the number tape, like a staff badge.
+   The label column is wide enough for both, so the rows and their rules stay
+   as they are. The open desk shows an empty coat. */
+.about-members .spec dt {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.member-doodle {
+  flex: none;
+  width: 5rem;
+  height: 6rem;
+  --doodle-pad: 0.3rem 0.3rem 0;
+  --doodle-tape-w: 2.75rem;
+  --doodle-tape-h: 0.8rem;
+  --doodle-tilt: -2deg;
+}
+
+.spec-row:nth-child(even) .member-doodle {
+  --doodle-tilt: 2deg;
+}
+
+.member-doodle img {
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* 404: No. 001, flustered that the shelf is empty. Right of the copy on a
+   wide screen; below the buttons on a narrow one. */
+.lost-doodle {
+  width: 11rem;
+  margin: 2.5rem 0 0 auto;
+  --doodle-tilt: -2deg;
+}
+
+@media (min-width: 900px) {
+  .lost-doodle {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: clamp(13rem, 22vw, 17rem);
+    margin: 0;
+    translate: 0 -50%;
+  }
+}
