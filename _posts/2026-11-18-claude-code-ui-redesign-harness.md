@@ -13,15 +13,24 @@ description: "A Claude Code harness for UI redesign: Codex mockups, shared compo
 
 ![Riroa's board post page. A bold title, one author line and the body sit on the page with no boxes, followed by an underlined comment line with a sign-in prompt and a comment thread with initial avatars.](/assets/images/blog/riroa-ui-board-post.webp)
 
-*The board post page after the redesign. Whitespace and thin rules separate the sections instead of boxes.*
+*The board post page after the redesign. Whitespace and thin rules separate the sections instead of boxes. Riroa runs in English and Korean, and the screenshots here come from the Korean side, where the board is busiest.*
 
-Claude Code wrote the code. I picked mockups and set the direction. The steps varied a little from page to page, but the basic order was this: Codex draws several mockups, the shared components are extended to match them first, and then separate agents check rendering, taste and usability. The skills and agents that run this order, the harness, are public in my [dotfiles](https://github.com/zeikar/dotfiles/tree/main/claude/.claude).
+Claude Code wrote the code. I picked mockups and set the direction. The steps varied a little from page to page, but most pages went round in this order:
+
+1. Codex draws several mockups, I pick one, and Claude Code treats it as a loose reference.
+2. Whatever the mockup needs goes into the shared components first, as an option that leaves the old default alone.
+3. The page is built from those components. On the last day, four agents built four groups of pages at once.
+4. Three review agents check rendering, taste and usability separately.
+
+The skills and agents that run this order, the harness, are public in my [dotfiles](https://github.com/zeikar/dotfiles/tree/main/claude/.claude).
 
 ## Codex draws the mockups, many of them
 
 Mockups come from the [`codex-image`](https://github.com/zeikar/dotfiles/blob/main/claude/.claude/skills/codex-image/SKILL.md) skill, a wrapper that calls the Codex CLI's image generation tool through `codex exec`. Each call is its own session, so several run in the background at once. One takes a minute or two, and I drew 45 in all.
 
-Given no direction, the model falls back to a default design much like the current pages. When I redrew the detail page from a bare prompt, it came back with icon-prefixed headings, chips, boxes inside boxes and a sunset plum painted on as a brand colour: everything I was trying to remove. So the prompt spends as many words on what not to draw as on what to draw.
+Drawing comes first because an agent asked to redesign straight in code reaches for its usual look: a box around every section, an icon on every heading, the look that made these screens read as AI-made. A layout is also hard to judge from a description. A mockup settles the look before any code is written, and at a few minutes each, whole layouts can be compared side by side and thrown away.
+
+Mockups need direction too. Given none, the model falls back to a default design much like the current pages. When I redrew the detail page from a bare prompt, it came back with icon-prefixed headings, chips, boxes inside boxes and a sunset plum painted on as a brand colour: everything I was trying to remove. So the prompt spends as many words on what not to draw as on what to draw.
 
 > Must NOT appear: follower counts, @handles, verified badges, price tags, AI sparkle ✨ icons, "AI-generated" labels, chatbot bubbles, glowing gradients, glassmorphism, neon, purple-to-pink gradients, 3D blobs, emoji decorations, dashboard-style KPI tiles with big numbers, a card around every single section.
 

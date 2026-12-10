@@ -14,13 +14,22 @@ description: "Riroa UI 개편에 쓴 Claude Code 하네스. Codex로 시안을 �
 
 *개편 뒤의 게시판 글 보기. 박스 대신 여백과 가는 구분선으로 섹션을 나눈다.*
 
-코드는 Claude Code가 썼고, 나는 시안을 고르고 방향을 정했다. 페이지마다 조금씩 달랐지만 기본 순서는 이랬다. Codex로 시안을 여러 장 뽑고, 거기에 맞춰 공통 컴포넌트를 먼저 넓힌 다음, 렌더링과 미감과 사용성을 서로 다른 에이전트가 본다. 이 순서를 굴리는 스킬과 에이전트, 곧 하네스는 [dotfiles](https://github.com/zeikar/dotfiles/tree/main/claude/.claude)에 공개돼 있다.
+코드는 Claude Code가 썼고, 나는 시안을 고르고 방향을 정했다. 페이지마다 조금씩 달랐지만 대체로 이 순서로 돌았다.
+
+1. Codex가 시안을 여러 장 그리면 내가 하나를 고르고, Claude Code는 그걸 참고로만 쓴다.
+2. 시안에 필요한 모양은 공통 컴포넌트에 옵션으로 먼저 넣는다. 기존 기본값은 건드리지 않는다.
+3. 그 컴포넌트로 페이지를 만든다. 마지막 날에는 에이전트 넷이 나눠서 동시에 만들었다.
+4. 렌더링, 미감, 사용성을 리뷰 에이전트 셋이 따로 본다.
+
+이 순서를 굴리는 스킬과 에이전트, 곧 하네스는 [dotfiles](https://github.com/zeikar/dotfiles/tree/main/claude/.claude)에 공개돼 있다.
 
 ## 시안은 Codex가 여러 장 그린다
 
 시안은 [`codex-image`](https://github.com/zeikar/dotfiles/blob/main/claude/.claude/skills/codex-image/SKILL.md) 스킬로 뽑는다. Codex CLI의 이미지 생성 도구를 `codex exec`로 부르는 래퍼고, 부를 때마다 독립된 세션이라 백그라운드로 여러 장을 동시에 돌릴 수 있다. 한 장에 1~2분이 걸리고, 이번 개편에서 뽑은 시안은 모두 45장이다.
 
-방향을 아무것도 주지 않으면 모델은 지금 페이지와 비슷한 기본 디자인으로 돌아간다. 상세 페이지 시안을 프롬프트만으로 다시 뽑아 봤더니 아이콘을 붙인 제목, 칩, 박스 안의 박스, 브랜드 색처럼 칠한 노을빛 자주색이 그대로 나왔다. 다 걷어 내려던 것이다. 그래서 프롬프트에는 그리지 말 것도 그릴 것만큼 길게 적는다.
+그림부터 뽑는 건 코드로 바로 고치게 하면 에이전트가 늘 쓰던 모양을 꺼내기 때문이다. 섹션마다 박스를 두르고 제목마다 아이콘을 다는, 이 화면을 AI가 만든 것처럼 보이게 한 그 모양이다. 레이아웃은 말로만 들어서는 좋은지 알기도 어렵다. 시안이 있으면 코드를 쓰기 전에 모양이 정해지고, 장당 몇 분이라 레이아웃 여러 개를 나란히 놓고 비교한 뒤 버려도 아깝지 않다.
+
+시안도 방향을 아무것도 주지 않으면 모델은 지금 페이지와 비슷한 기본 디자인으로 돌아간다. 상세 페이지 시안을 프롬프트만으로 다시 뽑아 봤더니 아이콘을 붙인 제목, 칩, 박스 안의 박스, 브랜드 색처럼 칠한 노을빛 자주색이 그대로 나왔다. 다 걷어 내려던 것이다. 그래서 프롬프트에는 그리지 말 것도 그릴 것만큼 길게 적는다.
 
 > Must NOT appear: follower counts, @handles, verified badges, price tags, AI sparkle ✨ icons, "AI-generated" labels, chatbot bubbles, glowing gradients, glassmorphism, neon, purple-to-pink gradients, 3D blobs, emoji decorations, dashboard-style KPI tiles with big numbers, a card around every single section.
 
