@@ -18,6 +18,9 @@
   /* The paper label tape the home headline is printed on, and its letters. */
   --paper-tape: #e6d9bd;
   --paper-tape-ink: #23201b;
+  /* The paper slip a drawing is printed on when it can't be drawn straight
+     onto the page (the home hero's No. 001 after dark). */
+  --sticker-paper: #f3efe4;
   /* The one accent, and it means live: tape and buttons for units with a
      demo, plus links and the active nav item. */
   --brand: #6d3fd6;
@@ -59,6 +62,7 @@
     --shadow: rgb(0 0 0 / 0.5);
     --paper-tape: #c9bc9f;
     --paper-tape-ink: #17140f;
+    --sticker-paper: #e4dccb;
     --brand: #a884ff;
     --on-solid: #11141b;
     --code-bg: #252a35;

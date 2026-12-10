@@ -23,6 +23,81 @@
 .hero-lab {
   position: relative;
   isolation: isolate;
+  /* The page colour again, inside the isolated group: the hero drawing
+     multiplies onto it, and an empty backdrop would leave its white showing. */
+  background: var(--bg);
+}
+
+.hero-lab .container {
+  position: relative;
+}
+
+/* No. 001, drawn in ink straight onto the notebook page: the drawing is on
+   white, and multiply drops the white so the ruling shows through. It sits
+   right of the headline, reaching into the page margin on wide screens, and
+   fades out at the bottom where her tape heads for the bench (which paints
+   over it). Wide screens only: on a narrow one there's no free side. */
+.hero-figure {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .hero-figure {
+    display: block;
+    position: absolute;
+    top: -0.5rem;
+    right: clamp(-8rem, calc((1120px - 100vw) / 2 + 1rem), 0rem);
+    width: clamp(15rem, 23vw, 21rem);
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .hero-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(#000 78%, transparent);
+    mask-image: linear-gradient(#000 78%, transparent);
+  }
+}
+
+/* After dark, ink on blue-black paper would vanish, so she comes printed on
+   a paper slip taped into the notebook instead. */
+@media screen and (min-width: 1000px) and (prefers-color-scheme: dark) {
+  .hero-figure {
+    padding: 0.6rem 0.6rem 0;
+    background: var(--sticker-paper);
+    transform: rotate(2deg);
+    box-shadow: 0 6px 18px var(--shadow);
+  }
+
+  .hero-figure img {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero-figure::before {
+    content: "";
+    position: absolute;
+    top: -0.7rem;
+    left: 50%;
+    width: 6.5rem;
+    height: 1.5rem;
+    background: color-mix(in srgb, var(--paper-tape) 85%, transparent);
+    transform: translateX(-50%) rotate(-3deg);
+    clip-path: polygon(
+      0.25rem 0, calc(100% - 0.1rem) 0,
+      100% 30%, calc(100% - 0.2rem) 60%, 100% 100%,
+      0.1rem 100%, 0.25rem 65%, 0 35%
+    );
+  }
+}
+
+@media print {
+  .hero-figure {
+    display: none;
+  }
 }
 
 /* On a layer of its own so the fade masks only the paper, not the copy or
