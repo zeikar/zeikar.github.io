@@ -234,6 +234,25 @@
   }
 }
 
+/* About: No. 001 at work the way she always is, in seiza at a low table.
+   Right of the greeting on a wide screen; below it on a narrow one, since
+   it's the one habit the page is about. */
+.seiza-doodle {
+  width: min(18rem, 80%);
+  margin: 2rem 0 0 auto;
+  --doodle-tilt: 1.5deg;
+}
+
+@media (min-width: 900px) {
+  .seiza-doodle {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: clamp(18rem, 28vw, 24rem);
+    margin: 0;
+  }
+}
+
 /* 404: No. 001, flustered that the shelf is empty. Right of the copy on a
    wide screen; below the buttons on a narrow one. */
 .lost-doodle {
