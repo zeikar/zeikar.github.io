@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+{%- comment -%} One member's highlighter colours selected text (_tokens.scss), seeded by the page so it never changes on reload. A page without the footer drawing (both resumes) keeps the browser's. {%- endcomment -%}
+{%- assign hl = page.url | size | times: 7 | plus: page.title.size | modulo: 5 | plus: 1 -%}
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}"{% unless page.footer_doodle == false %} data-hl="{{ hl }}"{% endunless %}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

@@ -6,7 +6,8 @@
   screen, after the text on a narrow one; the peeking one sits on the
   footer's top rule instead (_sass/_projects.scss), level with it, so it only
   slides sideways. `kind` names the class that sizes the drawing by its
-  shape. Decorative.
+  shape. Decorative, but it talks when clicked (main.js), and the label maker
+  prints `data-unit`.
 {%- endcomment -%}
 {%- assign d_pick = page.gadget_no | default: 0 | modulo: 12 -%}
 {%- assign d_set = "" -%}
@@ -30,7 +31,7 @@
 {%- endfor -%}
 {%- capture d_jitter -%}{% include doodle-jitter.html salt=4 %}{%- endcapture -%}
 {%- capture d_peek -%}--jx: {{ page.gadget_no | default: 0 | times: 7 | modulo: 5 | times: 3 }}px;{%- endcapture -%}
-<span class="doodle project-doodle project-doodle-{{ d_kind }}" aria-hidden="true" style="{% if d_kind == 'peek' %}{{ d_peek }}{% else %}{{ d_jitter }}{% endif %}">
+<span class="doodle project-doodle project-doodle-{{ d_kind }}" aria-hidden="true" data-unit="{{ page.title | escape }}" style="{% if d_kind == 'peek' %}{{ d_peek }}{% else %}{{ d_jitter }}{% endif %}">
 <img src="{{ '/assets/images/lab/' | append: d_file | append: '.webp' | relative_url }}" alt="" width="{{ d_w }}" height="{{ d_h }}" loading="lazy" decoding="async"></span>
 <script>
   (() => {

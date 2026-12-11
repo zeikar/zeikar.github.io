@@ -500,6 +500,64 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+// A project page's margin drawing (_includes/project-doodle.html) talks when
+// clicked: it prints a line on a label tape in its member's colour, the next
+// line on each click. Keyed by drawing, since the page picks one at random;
+// the label maker prints the unit itself. Lines stay short, as a tape never
+// wraps.
+document.addEventListener('DOMContentLoaded', () => {
+  const doodle = document.querySelector('.project-doodle');
+  const img = doodle && doodle.querySelector('img');
+  if (!img) {
+    return;
+  }
+  const unit = doodle.dataset.unit;
+  const LINES = {
+    'no-001-tinkering': ['zeikar', ["Don't touch. I'm calibrating.", 'One more screw. Then it ships.', 'It works. Obviously.']],
+    'no-001-thermos': ['zeikar', ["…What? I'm on a break.", 'Coffee first. Gadgets after.', "Don't stare. Read the docs."]],
+    'no-001-peeking': ['zeikar', ['…You saw nothing.', 'Not waiting for you.', 'Still reading? Hmph.']],
+    'no-001-admiring': ['zeikar', ['Look at it. Perfect.', "N-not that I'm proud.", 'My best label yet.']],
+    'no-002-checklist': ['claude', ['All checked. Well done!', 'You read this far? Thank you!', 'Remember to take breaks!']],
+    'no-002-tea': ['claude', ["Tea? It's still warm.", "Slow down. You're doing great.", 'Chamomile today.']],
+    'no-003-circling': ['codex', ['…Circled. Next.', 'Checked. All of it.', 'Noted.']],
+    'no-003-sketching': ['codex', ['…Not done. Wait.', 'Drawing you. Hold still.', 'Hm. Good angle.']],
+    'no-003-dozing': ['codex', ['Zzz…', '…Five more minutes.', '…Still compiling. Zzz.']],
+    'no-003-cat': ['codex', ['…The cat is reviewing.', "Don't wake him.", 'He approved it.']],
+    'gadget-label-maker': ['label-maker', ['Printing…', unit, '(>_<)']],
+    'gadget-flask': ['flask', ['Blub.', 'Blub blub.', '(>_<) *pop*']],
+  };
+  let said = 0;
+  let tape = null;
+  let timer = 0;
+
+  img.addEventListener('click', () => {
+    const file = img.getAttribute('src').split('/').pop().replace('.webp', '');
+    const entry = LINES[file];
+    if (!entry) {
+      return;
+    }
+    const [member, lines] = entry;
+    if (said === 0) {
+      track('easter_egg', { egg: 'talk', member });
+    }
+    // A fresh tape each time, so the print-out plays again.
+    if (tape) {
+      tape.remove();
+    }
+    tape = document.createElement('span');
+    tape.className = `tape doodle-says doodle-says-${member}`;
+    tape.setAttribute('aria-hidden', 'true');
+    tape.textContent = lines[said % lines.length];
+    doodle.append(tape);
+    said += 1;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      tape.remove();
+      tape = null;
+    }, 2800);
+  });
+});
+
 // For whoever opens the console; the resumes stay professional.
 if (!document.querySelector('.resume-page')) {
   console.log(

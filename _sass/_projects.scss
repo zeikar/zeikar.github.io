@@ -333,6 +333,7 @@
 }
 
 .project-doodle-row > .project-doodle {
+  position: relative;
   grid-column: 2;
   justify-self: start;
   width: 13rem;
@@ -520,4 +521,47 @@
 
 .project-content a:hover {
   color: var(--ink);
+}
+
+/* Clicked, the margin drawing prints a line on a tape above itself in its
+   member's colour (main.js), the label maker and the flask in plain ink. The
+   tape rolls out left to right like a label-maker print. */
+.project-doodle-row > .project-doodle img {
+  pointer-events: auto;
+}
+
+.doodle-says {
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  left: 0;
+  z-index: 2;
+  max-width: none;
+  font-size: 0.72rem;
+  rotate: -2deg;
+  pointer-events: none;
+  animation: doodle-says 260ms steps(8, end);
+}
+
+.doodle-says-zeikar { background: var(--member-001); }
+.doodle-says-claude { background: var(--member-002); }
+.doodle-says-codex { background: var(--member-003); }
+
+/* The peeking one hangs below the footer rule, so her line goes beside her
+   eyes instead of above her head. */
+.project-doodle-peek .doodle-says {
+  bottom: auto;
+  top: -0.6rem;
+  left: 100%;
+}
+
+@keyframes doodle-says {
+  from {
+    clip-path: polygon(0.3em 0, 0.3em 0, 0 100%, 0 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doodle-says {
+    animation: none;
+  }
 }
