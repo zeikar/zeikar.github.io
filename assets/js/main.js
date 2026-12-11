@@ -501,10 +501,10 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // A project page's margin drawing (_includes/project-doodle.html) talks when
-// clicked: it prints a line on a label tape in its member's colour, the next
-// line on each click. Keyed by drawing, since the page picks one at random;
-// the label maker prints the unit itself. Lines stay short, as a tape never
-// wraps.
+// clicked: a speech bubble over its corner, the member's colour run under the
+// words, the next line on each click. Keyed by drawing, since the page picks
+// one at random; the label maker prints the unit's title on a tape instead.
+// Lines stay short: a bubble wraps to two lines at most, a tape never.
 document.addEventListener('DOMContentLoaded', () => {
   const doodle = document.querySelector('.project-doodle');
   const img = doodle && doodle.querySelector('img');
@@ -527,7 +527,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'gadget-flask': ['flask', ['Blub.', 'Blub blub.', '(>_<) *pop*']],
   };
   let said = 0;
-  let tape = null;
+  let says = null;
   let timer = 0;
 
   img.addEventListener('click', () => {
@@ -540,20 +540,28 @@ document.addEventListener('DOMContentLoaded', () => {
     if (said === 0) {
       track('easter_egg', { egg: 'talk', member });
     }
-    // A fresh tape each time, so the print-out plays again.
-    if (tape) {
-      tape.remove();
+    // A fresh one each time, so its entrance plays again.
+    if (says) {
+      says.remove();
     }
-    tape = document.createElement('span');
-    tape.className = `tape doodle-says doodle-says-${member}`;
-    tape.setAttribute('aria-hidden', 'true');
-    tape.textContent = lines[said % lines.length];
-    doodle.append(tape);
+    // The label maker prints its line; everyone else says it in a bubble.
+    says = document.createElement('span');
+    says.setAttribute('aria-hidden', 'true');
+    const line = lines[said % lines.length];
+    if (member === 'label-maker') {
+      says.className = 'tape doodle-says doodle-says-tape';
+      says.textContent = line;
+    } else {
+      says.className = `doodle-says doodle-says-bubble doodle-says-${member}`;
+      says.append(document.createElement('span'));
+      says.firstChild.textContent = line;
+    }
+    doodle.append(says);
     said += 1;
     clearTimeout(timer);
     timer = setTimeout(() => {
-      tape.remove();
-      tape = null;
+      says.remove();
+      says = null;
     }, 2800);
   });
 });
