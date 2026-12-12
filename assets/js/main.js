@@ -506,12 +506,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// A drawing marked data-talk talks when clicked: a speech bubble over its
-// corner, the member's colour run under the words, the next of its three
-// lines on each click. Keyed by drawing, since a project page or post picks
-// its margin one at random (_includes/project-doodle.html); the label maker
-// prints the unit's title on a tape instead. Home's hero isn't one: a click
-// there is a poke.
+// A drawing marked data-talk talks when clicked: a speech bubble with its
+// tail at the head, the member's colour run under the words, the next of its
+// three lines on each click. Keyed by drawing, since a project page or post
+// picks its margin one at random (_includes/project-doodle.html); the label
+// maker prints the unit's title on a tape instead. Home's hero isn't one: a
+// click there is a poke.
 // Each drawing's lines live in _data/doodle_lines.yml, which the layout
 // prints into #doodle-lines.
 let doodleLines = null;
@@ -521,6 +521,40 @@ function linesFor(file) {
     doodleLines = data ? JSON.parse(data.textContent) : {};
   }
   return doodleLines[file];
+}
+
+// Puts a bubble's tail on the spot beside the head: `tip`, as fractions of
+// the image. The bubble opens rightward from it, or leftward with `side:
+// left`, and slides along its tail rather than run off the screen. The tail
+// is 0.9rem by 0.75rem, its point 0.135rem in (_doodle.scss).
+function pointAt(says, doodle, img, [fx, fy], side) {
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const x = img.offsetLeft + fx * img.offsetWidth;
+  const y = img.offsetTop + fy * img.offsetHeight;
+  // A wrapped line leaves the box at its max width; shrink it to the words.
+  const spare = says.clientWidth - says.firstChild.offsetWidth - 1.6 * rem;
+  if (spare > 1) {
+    says.style.width = `${Math.ceil(says.offsetWidth - spare) + 1}px`;
+  }
+  const width = says.offsetWidth;
+  const inset = 1.135 * rem;
+  const toLeft = side === 'left';
+  let left = toLeft ? x + inset - width : x - inset;
+  const place = () => {
+    says.style.left = `${left}px`;
+    says.style.setProperty('--says-tail', `${x - left - (toLeft ? 0.765 : 0.135) * rem}px`);
+  };
+  says.classList.toggle('doodle-says-left', toLeft);
+  says.style.bottom = `${doodle.clientHeight - y + 0.75 * rem}px`;
+  place();
+  // Measured as drawn, since the drawing's tilt moves the bubble sideways,
+  // and with the pop off, since it starts small.
+  says.style.animation = 'none';
+  const box = says.getBoundingClientRect();
+  const edge = 0.5 * rem;
+  left += Math.max(edge - box.left, Math.min(0, document.documentElement.clientWidth - edge - box.right));
+  place();
+  says.style.animation = '';
 }
 
 function makeTalk(doodle) {
@@ -538,7 +572,7 @@ function makeTalk(doodle) {
     if (!entry) {
       return;
     }
-    const { member, lines } = entry;
+    const { member, lines, tip, side } = entry;
     if (said === 0) {
       track('easter_egg', { egg: 'talk', member });
     }
@@ -559,6 +593,9 @@ function makeTalk(doodle) {
       says.firstChild.textContent = line;
     }
     doodle.append(says);
+    if (tip) {
+      pointAt(says, doodle, img, tip, side);
+    }
     said += 1;
     clearTimeout(timer);
     timer = setTimeout(() => {

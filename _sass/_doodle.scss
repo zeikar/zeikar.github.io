@@ -78,10 +78,9 @@
 }
 
 /* A drawing marked data-talk (main.js) talks when clicked: a member's line
-   comes in an inked speech bubble over its top-left corner, her accent run
-   under the words like a highlighter; the label maker prints its line on a
-   tape instead. A drawing that sits against the page's right edge opens its
-   bubble leftward (.doodle-talks-left). */
+   comes in an inked speech bubble, its tail at her head (placed by main.js),
+   her accent run under the words like a highlighter; the label maker prints
+   its line on a tape instead. */
 /* Zero specificity, so a placement that sets its own position (most are
    absolute) still wins. */
 :where(.doodle[data-talk]) {
@@ -130,7 +129,7 @@
   border-radius: 1.3rem 1.1rem 1.2rem 1rem / 1.1rem 1.3rem 1rem 1.2rem;
   box-shadow: 2px 2px 0 var(--shadow);
   rotate: -2deg;
-  transform-origin: 1.4rem calc(100% + 0.7rem);
+  transform-origin: calc(var(--says-tail, 1rem) + 0.4rem) calc(100% + 0.7rem);
   animation: doodle-pop 220ms cubic-bezier(0.3, 1.5, 0.6, 1);
 }
 
@@ -138,7 +137,7 @@
 .doodle-says-bubble::after {
   content: "";
   position: absolute;
-  left: 1rem;
+  left: var(--says-tail, 1rem);
   width: 0.9rem;
   height: 0.75rem;
   clip-path: polygon(0 0, 100% 0, 15% 100%);
@@ -151,7 +150,7 @@
 
 .doodle-says-bubble::after {
   top: calc(100% - var(--says-line) * 1.5);
-  left: calc(1rem + var(--says-line));
+  left: calc(var(--says-tail, 1rem) + var(--says-line));
   width: calc(0.9rem - var(--says-line) * 2.5);
   height: calc(0.75rem - var(--says-line) * 0.5);
   background: var(--says-fill);
@@ -186,21 +185,12 @@
   }
 }
 
-.doodle-talks-left .doodle-says-bubble {
-  left: auto;
-  right: -0.4rem;
+/* Opening leftward (main.js): the tail leans the other way. */
+.doodle-says-left {
   rotate: 2deg;
-  transform-origin: calc(100% - 1.4rem) calc(100% + 0.7rem);
 }
 
-.doodle-talks-left .doodle-says-bubble::before {
-  left: auto;
-  right: 1rem;
-  clip-path: polygon(0 0, 100% 0, 85% 100%);
-}
-
-.doodle-talks-left .doodle-says-bubble::after {
-  left: auto;
-  right: calc(1rem + var(--says-line));
+.doodle-says-left::before,
+.doodle-says-left::after {
   clip-path: polygon(0 0, 100% 0, 85% 100%);
 }

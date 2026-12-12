@@ -3,15 +3,20 @@
 # highlighter colour (none for the flask; the label maker prints a tape).
 # Three short lines each, in character: a bubble wraps to two lines at most
 # on a phone, a tape never. The label maker's null prints the unit's title.
+# `tip` is where the bubble's tail points, the empty spot beside the head, as
+# fractions of the image's width and height; `side: left` opens the bubble
+# leftward from it. The peeking one has none: _projects.scss places hers.
 
 no-001-tinkering:
   member: zeikar
+  tip: [0.52, 0.10]
   lines:
     - "Don't touch. I'm calibrating."
     - "One more screw. Then it ships."
     - "It works. Obviously."
 no-001-thermos:
   member: zeikar
+  tip: [0.58, 0.17]
   lines:
     - "…What? I'm on a break."
     - "Coffee first. Gadgets after."
@@ -24,66 +29,84 @@ no-001-peeking:
     - "Still reading? Hmph."
 no-001-admiring:
   member: zeikar
+  tip: [0.72, 0.14]
+  side: left
   lines:
     - "Look at it. Perfect."
     - "N-not that I'm proud."
     - "My best label yet."
 no-001-seiza:
   member: zeikar
+  tip: [0.35, 0.13]
+  side: left
   lines:
     - "…Don't stare. I'm coding."
     - "Seiza is comfy. Really."
     - "Fine. Welcome to the lab."
 no-001-panicking:
   member: zeikar
+  tip: [0.62, 0.12]
   lines:
     - "It was here a second ago!"
     - "D-don't look at me!"
     - "The home page is safe. Go."
 no-002-checklist:
   member: claude
+  tip: [0.68, 0.06]
   lines:
     - "All checked. Well done!"
     - "You read this far? Thank you!"
     - "Remember to take breaks!"
 no-002-tea:
   member: claude
+  tip: [0.62, 0.07]
   lines:
     - "Tea? It's still warm."
     - "Slow down. You're doing great."
     - "Chamomile today."
 no-002-writing:
   member: claude
+  tip: [0.60, 0.05]
   lines:
     - "Writing it all down."
     - "Take your time reading!"
     - "Next note's almost done."
 no-003-circling:
   member: codex
+  tip: [0.36, 0.08]
+  side: left
   lines:
     - "…Circled. Next."
     - "Checked. All of it."
     - "Noted."
 no-003-sketching:
   member: codex
+  tip: [0.35, 0.10]
+  side: left
   lines:
     - "…Not done. Wait."
     - "Drawing you. Hold still."
     - "Hm. Good angle."
 no-003-dozing:
   member: codex
+  tip: [0.50, 0.04]
+  side: left
   lines:
     - "Zzz…"
     - "…Five more minutes."
     - "…Still compiling. Zzz."
 no-003-cat:
   member: codex
+  tip: [0.42, 0.05]
+  side: left
   lines:
     - "…The cat is reviewing."
     - "Don't wake him."
     - "He approved it."
 no-003-thumbs-up:
   member: codex
+  tip: [0.50, 0.06]
+  side: left
   lines:
     - "…Good."
     - "Reviewed. Approved."
@@ -96,6 +119,7 @@ gadget-label-maker:
     - "(>_<)"
 gadget-flask:
   member: flask
+  tip: [0.47, 0.36]
   lines:
     - "Blub."
     - "Blub blub."
