@@ -422,8 +422,8 @@ document.addEventListener('DOMContentLoaded', () => {
 // Secrets in Home's hero (index.html): poke No. 001 and she flinches;
 // poke her three times in two seconds, or hit her with a thrown bench tape
 // (bench.js sends a "hit" event on the figure), and she panics for a moment;
-// between 02:00 and 04:59 she's asleep, and from December 1 to 25 she wears a Santa suit (the inline script
-// there picked the drawing). Only a visible figure counts, so a phone, which
+// between 02:00 and 04:59 she's asleep, and from December 1 to 25 she
+// wears a Santa suit (the inline script there picked the drawing). Only a visible figure counts, so a phone, which
 // hides her, never reports the night or Santa one.
 document.addEventListener('DOMContentLoaded', () => {
   const figure = document.querySelector('.hero-figure');
