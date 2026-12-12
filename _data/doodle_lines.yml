@@ -1,0 +1,102 @@
+# What each talking drawing says when clicked (assets/js/main.js), keyed by
+# the drawing's file name in assets/images/lab/. `member` picks the
+# highlighter colour (none for the flask; the label maker prints a tape).
+# Three short lines each, in character: a bubble wraps to two lines at most
+# on a phone, a tape never. The label maker's null prints the unit's title.
+
+no-001-tinkering:
+  member: zeikar
+  lines:
+    - "Don't touch. I'm calibrating."
+    - "One more screw. Then it ships."
+    - "It works. Obviously."
+no-001-thermos:
+  member: zeikar
+  lines:
+    - "…What? I'm on a break."
+    - "Coffee first. Gadgets after."
+    - "Don't stare. Read the docs."
+no-001-peeking:
+  member: zeikar
+  lines:
+    - "…You saw nothing."
+    - "Not waiting for you."
+    - "Still reading? Hmph."
+no-001-admiring:
+  member: zeikar
+  lines:
+    - "Look at it. Perfect."
+    - "N-not that I'm proud."
+    - "My best label yet."
+no-001-seiza:
+  member: zeikar
+  lines:
+    - "…Don't stare. I'm coding."
+    - "Seiza is comfy. Really."
+    - "Fine. Welcome to the lab."
+no-001-panicking:
+  member: zeikar
+  lines:
+    - "It was here a second ago!"
+    - "D-don't look at me!"
+    - "The home page is safe. Go."
+no-002-checklist:
+  member: claude
+  lines:
+    - "All checked. Well done!"
+    - "You read this far? Thank you!"
+    - "Remember to take breaks!"
+no-002-tea:
+  member: claude
+  lines:
+    - "Tea? It's still warm."
+    - "Slow down. You're doing great."
+    - "Chamomile today."
+no-002-writing:
+  member: claude
+  lines:
+    - "Writing it all down."
+    - "Take your time reading!"
+    - "Next note's almost done."
+no-003-circling:
+  member: codex
+  lines:
+    - "…Circled. Next."
+    - "Checked. All of it."
+    - "Noted."
+no-003-sketching:
+  member: codex
+  lines:
+    - "…Not done. Wait."
+    - "Drawing you. Hold still."
+    - "Hm. Good angle."
+no-003-dozing:
+  member: codex
+  lines:
+    - "Zzz…"
+    - "…Five more minutes."
+    - "…Still compiling. Zzz."
+no-003-cat:
+  member: codex
+  lines:
+    - "…The cat is reviewing."
+    - "Don't wake him."
+    - "He approved it."
+no-003-thumbs-up:
+  member: codex
+  lines:
+    - "…Good."
+    - "Reviewed. Approved."
+    - "Shipped."
+gadget-label-maker:
+  member: label-maker
+  lines:
+    - "Printing…"
+    - ~
+    - "(>_<)"
+gadget-flask:
+  member: flask
+  lines:
+    - "Blub."
+    - "Blub blub."
+    - "(>_<) *pop*"

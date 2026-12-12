@@ -49,3 +49,9 @@
   --doodle-tape-h: 0.7rem;
   --doodle-tilt: 3deg;
 }
+
+/* The drawing is too small to talk over its own head, so its bubble (see
+   _doodle.scss) sits just above it, the tail pointing down at her. */
+.footer-doodle .doodle-says-bubble {
+  bottom: calc(100% + 0.6rem);
+}

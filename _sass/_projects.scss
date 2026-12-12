@@ -529,90 +529,10 @@
   color: var(--ink);
 }
 
-/* Clicked, the margin drawing talks (main.js): a member's line comes in an
-   inked speech bubble over the drawing's top-left corner, her accent run
-   under the words like a highlighter; the label maker prints its line on a
-   tape instead. The peeking one's bubble sits beside her eyes. */
-.project-doodle-row > .project-doodle img {
-  pointer-events: auto;
-}
-
-.doodle-says {
-  position: absolute;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.doodle-says-tape {
-  bottom: calc(100% + 0.4rem);
-  left: 0;
-  max-width: none;
-  font-size: 0.72rem;
-  rotate: -2deg;
-  animation: doodle-print 260ms steps(8, end);
-}
-
-/* Drawn rather than boxed: a slightly uneven outline, a tilt, and a tail
-   cut as two triangles (ink, then the fill one border-width inside) so its
-   outline joins the bubble's without a seam. */
-.doodle-says-bubble {
-  --says-line: 1.5px;
-  --says-fill: var(--surface);
-  bottom: calc(100% - 1.6rem);
-  left: -0.4rem;
-  width: max-content;
-  max-width: 11.5rem;
-  padding: 0.5rem 0.8rem 0.55rem;
-  color: var(--ink);
-  font-size: 0.82rem;
-  font-weight: 500;
-  line-height: 1.35;
-  text-wrap: balance;
-  background: var(--says-fill);
-  border: var(--says-line) solid var(--ink);
-  border-radius: 1.3rem 1.1rem 1.2rem 1rem / 1.1rem 1.3rem 1rem 1.2rem;
-  box-shadow: 2px 2px 0 var(--shadow);
-  rotate: -2deg;
-  transform-origin: 1.4rem calc(100% + 0.7rem);
-  animation: doodle-pop 220ms cubic-bezier(0.3, 1.5, 0.6, 1);
-}
-
-.doodle-says-bubble::before,
-.doodle-says-bubble::after {
-  content: "";
-  position: absolute;
-  left: 1rem;
-  width: 0.9rem;
-  height: 0.75rem;
-  clip-path: polygon(0 0, 100% 0, 15% 100%);
-}
-
-.doodle-says-bubble::before {
-  top: 100%;
-  background: var(--ink);
-}
-
-.doodle-says-bubble::after {
-  top: calc(100% - var(--says-line) * 1.5);
-  left: calc(1rem + var(--says-line));
-  width: calc(0.9rem - var(--says-line) * 2.5);
-  height: calc(0.75rem - var(--says-line) * 0.5);
-  background: var(--says-fill);
-}
-
-.doodle-says-bubble span {
-  background: linear-gradient(transparent 60%, color-mix(in srgb, var(--says-hl, transparent) 38%, transparent) 60%);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-
-.doodle-says-zeikar { --says-hl: var(--member-001); }
-.doodle-says-claude { --says-hl: var(--member-002); }
-.doodle-says-codex { --says-hl: var(--member-003); }
-
-/* She hangs below the footer rule, so her bubble opens to her right, level
-   with her eyes, the tail pointing back at her; on a narrow phone it wraps
-   sooner rather than run off the screen. */
+/* The peeking one's talk bubble (_doodle.scss): she hangs below the footer
+   rule, so it opens to her right, level with her eyes, the tail pointing
+   back at her; on a narrow phone it wraps sooner rather than run off the
+   screen. */
 .project-doodle-peek .doodle-says-bubble {
   bottom: auto;
   top: -1.4rem;
@@ -638,23 +558,4 @@
   bottom: calc(0.5rem + var(--says-line));
   width: calc(0.75rem - var(--says-line) * 0.5);
   height: calc(0.9rem - var(--says-line) * 2.5);
-}
-
-@keyframes doodle-print {
-  from {
-    clip-path: polygon(0.3em 0, 0.3em 0, 0 100%, 0 100%);
-  }
-}
-
-@keyframes doodle-pop {
-  from {
-    opacity: 0;
-    scale: 0.6;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .doodle-says {
-    animation: none;
-  }
 }

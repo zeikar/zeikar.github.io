@@ -282,7 +282,7 @@
     <footer class="site-footer">
       <div class="container footer-shell">
         {%- unless page.footer_doodle == false %}
-        <span class="doodle footer-doodle" aria-hidden="true" style="{% include doodle-jitter.html salt=9 small=true %}"><img src="{{ '/assets/images/lab/no-003-thumbs-up.webp' | relative_url }}" alt="" width="171" height="266" loading="lazy" decoding="async"></span>
+        <span class="doodle footer-doodle doodle-talks-left" aria-hidden="true" data-talk style="{% include doodle-jitter.html salt=9 small=true %}"><img src="{{ '/assets/images/lab/no-003-thumbs-up.webp' | relative_url }}" alt="" width="171" height="266" loading="lazy" decoding="async"></span>
         {%- endunless %}
         <p>
           &copy; {{ site.time | date: "%Y" }} {{ site.title }} (&gt;_&lt;)
@@ -303,6 +303,9 @@
       </div>
     </footer>
 
+    {%- unless page.footer_doodle == false %}
+    <script type="application/json" id="doodle-lines">{{ site.data.doodle_lines | jsonify }}</script>
+    {%- endunless %}
     <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
   </body>
 </html>

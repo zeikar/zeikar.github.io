@@ -33,7 +33,7 @@
 {%- endfor -%}
 {%- capture d_jitter -%}{% include doodle-jitter.html salt=4 %}{%- endcapture -%}
 {%- capture d_peek -%}--jx: {{ d_seed | times: 7 | modulo: 5 | times: 3 }}px;{%- endcapture -%}
-<span class="doodle project-doodle project-doodle-{{ d_kind }}" aria-hidden="true" data-unit="{{ include.label | default: page.title | escape }}" style="{% if d_kind == 'peek' %}{{ d_peek }}{% else %}{{ d_jitter }}{% endif %}">
+<span class="doodle project-doodle project-doodle-{{ d_kind }}" aria-hidden="true" data-talk data-unit="{{ include.label | default: page.title | escape }}" style="{% if d_kind == 'peek' %}{{ d_peek }}{% else %}{{ d_jitter }}{% endif %}">
 <img src="{{ '/assets/images/lab/' | append: d_file | append: '.webp' | relative_url }}" alt="" width="{{ d_w }}" height="{{ d_h }}" loading="lazy" decoding="async"></span>
 <script>
   (() => {

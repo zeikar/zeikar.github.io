@@ -86,6 +86,13 @@
     el.addEventListener('pointermove', move);
     el.addEventListener('pointerup', release);
     el.addEventListener('pointercancel', release);
+    // A press can end without a pointerup reaching the tape: a ctrl-click's
+    // context menu, a release outside the window, a switch to another app.
+    // Losing the capture, or a move with no button down, lets go too, or the
+    // tape would hang in the air, held, and no other could be grabbed.
+    el.addEventListener('lostpointercapture', release);
+    el.addEventListener('contextmenu', release);
+    window.addEventListener('blur', () => drag && release({ pointerId: drag.id }));
     el.addEventListener('click', click);
     el.addEventListener('pointerover', hover);
     el.addEventListener('pointerout', unhover);
@@ -260,6 +267,9 @@
   }
 
   function grab(event) {
+    // A drag that ended without a click (a menu, a lost capture) left this
+    // set; a new press starts clean.
+    justDragged = null;
     if (event.button !== 0 || drag) {
       return;
     }
@@ -293,6 +303,10 @@
     if (!drag || event.pointerId !== drag.id) {
       return;
     }
+    if (event.buttons === 0) {
+      release(event);
+      return;
+    }
     const p = local(event);
     // Keep the pull inside the walls, or a hard drag shoves the tape through.
     drag.constraint.pointA = {
@@ -306,7 +320,8 @@
   }
 
   function release(event) {
-    if (!drag || event.pointerId !== drag.id) {
+    // contextmenu carries no pointerId; any press that opens one ends the drag.
+    if (!drag || (event.pointerId !== undefined && event.pointerId !== drag.id)) {
       return;
     }
     Composite.remove(engine.world, drag.constraint);

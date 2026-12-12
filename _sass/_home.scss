@@ -81,6 +81,17 @@
   pointer-events: auto;
 }
 
+/* A single poke: she flinches, pulling back for a moment. The third in two
+   seconds is the panic (is-poked). */
+.hero-figure.is-flinching img {
+  animation: flinch 240ms ease-out;
+}
+
+@keyframes flinch {
+  0%, 100% { transform: none; }
+  30% { transform: translate(2px, 2px) scale(0.98) rotate(1deg); }
+}
+
 .hero-figure.is-poked img {
   animation: poked 420ms ease-in-out;
 }
@@ -111,6 +122,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-figure.is-flinching img,
   .hero-figure.is-poked img,
   .hero-figure.is-hit {
     animation: none;
