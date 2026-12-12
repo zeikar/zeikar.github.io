@@ -1,15 +1,17 @@
 {%- comment -%}
-  One margin doodle per project page. The markup carries the one the unit
-  number picks, so a page without scripts always shows the same one; the
+  One margin doodle per project page or post. The markup carries the one
+  `seed` picks (a project's unit number by default), so a page without
+  scripts always shows the same one; the
   inline script after it then swaps in one of the set at random on every
   visit, before the lazy image is fetched. Under the side column on a wide
   screen, after the text on a narrow one; the peeking one sits on the
   footer's top rule instead (_sass/_projects.scss), level with it, so it only
   slides sideways. `kind` names the class that sizes the drawing by its
   shape. Decorative, but it talks when clicked (main.js), and the label maker
-  prints `data-unit`.
+  prints `data-unit`: `label`, or the page's title.
 {%- endcomment -%}
-{%- assign d_pick = page.gadget_no | default: 0 | modulo: 12 -%}
+{%- assign d_seed = include.seed | default: page.gadget_no | default: 0 -%}
+{%- assign d_pick = d_seed | modulo: 12 -%}
 {%- assign d_set = "" -%}
 {%- for i in (0..11) -%}
   {%- case i -%}
@@ -30,8 +32,8 @@
   {%- if i == d_pick -%}{%- assign d_file = f -%}{%- assign d_kind = k -%}{%- assign d_w = w -%}{%- assign d_h = h -%}{%- endif -%}
 {%- endfor -%}
 {%- capture d_jitter -%}{% include doodle-jitter.html salt=4 %}{%- endcapture -%}
-{%- capture d_peek -%}--jx: {{ page.gadget_no | default: 0 | times: 7 | modulo: 5 | times: 3 }}px;{%- endcapture -%}
-<span class="doodle project-doodle project-doodle-{{ d_kind }}" aria-hidden="true" data-unit="{{ page.title | escape }}" style="{% if d_kind == 'peek' %}{{ d_peek }}{% else %}{{ d_jitter }}{% endif %}">
+{%- capture d_peek -%}--jx: {{ d_seed | times: 7 | modulo: 5 | times: 3 }}px;{%- endcapture -%}
+<span class="doodle project-doodle project-doodle-{{ d_kind }}" aria-hidden="true" data-unit="{{ include.label | default: page.title | escape }}" style="{% if d_kind == 'peek' %}{{ d_peek }}{% else %}{{ d_jitter }}{% endif %}">
 <img src="{{ '/assets/images/lab/' | append: d_file | append: '.webp' | relative_url }}" alt="" width="{{ d_w }}" height="{{ d_h }}" loading="lazy" decoding="async"></span>
 <script>
   (() => {

@@ -427,6 +427,12 @@
   }
 }
 
+/* A post's bottom padding is .post-article's 6rem at every width, not
+   .section-space's, so the footer's rule sits at its own depth. */
+.post-article > .project-doodle-row > .project-doodle-peek {
+  bottom: -9rem;
+}
+
 /* The title is the unit's own tape at title size, its number printed on the
    tail. Sized to the column from the title's length (about 0.62em a
    character, plus room for the tail), capped at 3.6rem. Named for the view

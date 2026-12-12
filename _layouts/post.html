@@ -89,6 +89,16 @@ layout: default
 
     {% include giscus.html %}
   </div>
+
+  {% comment %}
+    The margin drawing, as on a project page (project.html says why it sits
+    outside the layout). The label maker prints the first unit filed under
+    above, since a post title is too long for a tape that never wraps.
+  {% endcomment %}
+  {% assign d_label = unit_projects.first.title | default: 'Lab note' %}
+  <div class="container reading-layout project-doodle-row">
+    {% include project-doodle.html seed=page.title.size label=d_label %}
+  </div>
 </article>
 
 <script src="{{ '/assets/js/reading.js' | relative_url }}" defer></script>

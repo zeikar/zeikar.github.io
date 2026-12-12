@@ -500,7 +500,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// A project page's margin drawing (_includes/project-doodle.html) talks when
+// A project page's or post's margin drawing (_includes/project-doodle.html) talks when
 // clicked: a speech bubble over its corner, the member's colour run under the
 // words, the next line on each click. Keyed by drawing, since the page picks
 // one at random; the label maker prints the unit's title on a tape instead.
