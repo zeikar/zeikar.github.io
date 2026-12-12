@@ -25,7 +25,7 @@ What comes out is one of three states. Every word exact: the sentence is the tra
 
 ## A slice of the dictionary in every prompt
 
-The model writes from a grounded prompt. First comes a fixed rules block of 2,449 tokens: pronouns, particles, adpositions, case endings, the three infix positions, lenition and the output format. It is byte for byte the same on every request, so OpenAI serves it from the prompt cache. Then come up to 60 entries from a snapshot of Reykunyu's dictionary (3,251 entries), found by mapping the input to English keywords (locally for English, with one short model call for Korean) and matching them against the glosses, plus the five closest of Frommer's training sentences as examples.
+The model writes from a grounded prompt. First comes a fixed rules block of about 2,600 tokens: pronouns, particles, adpositions, case endings, the three infix positions, lenition, `kame` against `tse'a` for seeing, and the output format. It is byte for byte the same on every request, so OpenAI serves it from the prompt cache. Then come up to 60 entries from a snapshot of Reykunyu's dictionary (3,251 entries), found by mapping the input to English keywords (locally for English, with one short model call for Korean) and matching them against the glosses, plus the five closest of Frommer's training sentences as examples.
 
 The prompt tells the model the entries are a part of the dictionary, not all of it, and never to coin a word. A concept it finds nothing for goes into a list instead, which the page shows as "No verified equivalent found", deliberately not "Na'vi has no word": a gap means retrieval and the model came up empty, not that the language lacks one.
 
@@ -43,14 +43,14 @@ On the 40 scored sentences, English to Na'vi:
 
 | | without grounding | grounded |
 | --- | --- | --- |
-| validated | 10/40 | 23/40, 24/40 on a second run |
-| same meaning as Frommer's | 1/40 | 24/40 in both runs |
-| false "no word" flags | 22/40 | 3/40 and 1/40 |
+| validated | 10/40 | 23 to 25 of 40 over four runs |
+| same meaning as Frommer's | 1/40 | 24 to 30 of 40 |
+| false "no word" flags | 22/40 | 1 to 3 of 40 |
 
-Na'vi to English rose from a chrF of 57.4 to 67.9. The two grounded runs were the same command with fresh calls, and their totals sit within one row, but 13 of the 40 sentences changed between validated and not. So the numbers are a level, not a rate, and a single sentence's outcome is not stable from run to run. The full tables, including the validator's own false rejections on Frommer's Na'vi, are in [EVAL.md](https://github.com/zeikar/exoglot/blob/main/docs/EVAL.md).
+Na'vi to English rose from a chrF of 57.4 to 67.9. Two of the grounded runs were the same command with fresh calls, and their totals sit within one row, but 13 of the 40 sentences changed between validated and not. So the numbers are a level, not a rate, and a single sentence's outcome is not stable from run to run. The full tables, including the validator's own false rejections on Frommer's Na'vi, are in [EVAL.md](https://github.com/zeikar/exoglot/blob/main/docs/EVAL.md).
 
 ## Free to run, with hard limits
 
-Translations draw on OpenAI's complimentary daily tokens for organizations that share their data with it, so the page warns not to enter anything private. An English to Na'vi request costs about 3,400 tokens, which puts the 2.5M-token daily pool, shared with the rest of the account, at roughly 740 translations a day at most. A Vercel WAF rule limits each IP to 10 requests a minute, and the OpenAI project has an enforced monthly spend limit for anything past the pool. The key went into Vercel only after both were in place. The function logs status, lengths and timings, never the text.
+Translations draw on OpenAI's complimentary daily tokens for organizations that share their data with it, so the page warns not to enter anything private. An English to Na'vi request costs about 3,500 tokens, which puts the 2.5M-token daily pool, shared with the rest of the account, at roughly 710 translations a day if cached input counts. A Vercel WAF rule limits each IP to 10 requests a minute, and the OpenAI project has an enforced monthly spend limit for anything past the pool. The key went into Vercel only after both were in place. The function logs status, lengths and timings, never the text.
 
 The dictionary data is Reykunyu's, under CC BY-NC-SA, so Exoglot carries no ads and no paid tier.
