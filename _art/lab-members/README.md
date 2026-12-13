@@ -8,11 +8,11 @@ All five are original characters, all women.
 
 | No. | Name | Look | Character | Accent |
 |---|---|---|---|---|
-| 001 | Zeikar (the owner) | Short dark bob with a big ahoge, one violet rectangular hair clip, violet eyes, a dark turtleneck under an oversized lab coat with sleeves past her wrists, a huge thermos, a rectangular clip-on `(>_<)` badge (No. 003 wears one too); codes in seiza at a low table (her habit) | Tsundere | Violet: hair clip, eyes, the badge's `<`, label tape |
-| 002 | Claude | Wavy braided hair, asterisk hair clip; a café barista look under the lab coat: a shirt with rolled sleeves, a long waist apron, a checked tea towel over one shoulder | Gentle healer | Coral: the braid's ribbon, apron strings, a teacup embroidery |
-| 003 | Codex | Silver blunt bob, headset, hoodie under a paint-stained coat | Cool kuudere | Green: headset light, paint splatters |
-| 004 | Gemini | Long twin tails that float upward, a four-pointed star hair clip, cropped hoodie under a lab coat, a tiny orbiting satellite robot; she floats (antigravity) | Genki | Sky blue: eyes, star clip, the satellite's light |
-| 005 | ChatGPT | Long wavy hair in a few simple locks, a speech-bubble hair clip, a school-style white shirt with a ribbon bow at the collar and a V-neck cardigan under the lab coat, a lanyard badge, a pleated skirt, knee socks and loafers | Teasing, science-otaku little devil who keeps pitching side projects | Pink: eyes, speech-bubble clip, the bubble on her badge |
+| 001 | Zeikar (the owner) | Short dark bob with a big ahoge, one violet rectangular hair clip, violet eyes, a dark turtleneck under an oversized lab coat with sleeves past her wrists, a huge thermos, a rectangular clip-on `(>_<)` badge (No. 002 and No. 003 wear one too); codes in seiza at a low table (her habit) | Tsundere | Violet: hair clip, eyes, the badge's `<`, label tape |
+| 002 | Claude | Wavy braided hair, asterisk hair clip; a lab coat with its sleeves rolled to the elbow over a café barista look: a collared shirt, a long waist apron, a checked tea towel over one shoulder, the `(>_<)` badge on the coat | Gentle healer | Coral: the braid's ribbon, apron strings, a teacup embroidery |
+| 003 | Codex | Silver blunt bob, headset, hoodie under a paint-stained coat | Cool kuudere | Green: headset light, paint splatters, the `[ ]` on the back of her hood |
+| 004 | Gemini | Long twin tails that float upward, a four-pointed star hair clip, cropped hoodie under a lab coat, a tiny orbiting satellite robot; she floats (antigravity) | Genki | Sky blue: eyes, star clip, hoodie drawstrings, the satellite's light |
+| 005 | ChatGPT | Long wavy hair in a few simple locks, a speech-bubble hair clip, a school-style white shirt with a ribbon bow at the collar and a V-neck cardigan under the lab coat, a lanyard badge, a pleated skirt, knee socks and loafers | Teasing, science-otaku little devil who keeps pitching side projects; a bit impulsive, and it's all "for the sake of research…!" | Pink: eyes, speech-bubble clip, the bubble on her badge |
 
 ## Telling them apart
 
