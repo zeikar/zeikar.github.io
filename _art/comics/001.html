@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8">
+<!-- Lab comic No. 1, posted on Threads in Korean on 2026-12-13:
+     https://www.threads.com/@zeikar.dev/post/Dg4GfhFnxfV
+     The image model draws only 001-art.webp: no lettering, the top 35% of
+     each panel left empty, the members' sheets attached (../lab-members/).
+     The bubbles, lettering and label are this page, so a line can change
+     without redrawing. Serve this folder, open the page and screenshot #c at
+     device scale 2; 001-ko.webp is the result at 1440x1920. -->
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=IBM+Plex+Sans+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+#c{position:relative;width:1122px;height:1496px;background:#fff;overflow:hidden}
+#c img{position:absolute;inset:0;width:1122px;height:1402px}
+svg{position:absolute;inset:0}
+text{font:700 50px Gaegu;text-anchor:middle;fill:#111;stroke:#111;stroke-width:.8px}
+.f{position:absolute;left:12px;right:12px;bottom:22px;display:flex;justify-content:space-between;align-items:center;font:700 27px 'IBM Plex Sans Condensed','Pretendard','Apple SD Gothic Neo'}
+.tape{background:#15151a;color:#fff;padding:9px 18px;letter-spacing:.01em}
+.f i{font-style:normal;color:#6d3bd6}
+</style>
+<div id="c"><img src="001-art.webp"><svg viewBox="0 0 1122 1496" id="s"></svg>
+<div class="f"><span class="tape">사이드 프로젝트 자제력: 3/100</span><span>(&gt;_<i>&lt;</i>) zeikar.dev</span></div></div>
+<script>
+const B=[
+ [282,104,222,74,[268,205],['우리 다섯 명,','너무 잘 나왔는데?!']],
+ [840,116,232,76,[826,226],['이 멤버로 4컷 만화','연재하면 재밌겠다!']],
+ [290,838,205,66,[352,962],['…그거 또','새 프로젝트잖아.']],
+ [652,872,62,46,[664,950],['앗.']],
+ [915,862,176,76,[935,978],['10화까지','기획해 뒀어요!']],
+];
+let h='';
+for(const [x,y,rx,ry,[tx,ty],t] of B){
+ const bx=x+(tx-x)*.55, top=y+ry-12, mid=(y+ry+ty)/2;
+ // Outline both shapes, then fill both on top: the ink only survives around
+ // their union, so the tail has no seam.
+ const shapes=`<path d="M${bx-19} ${top} Q${(bx-15+tx)/2} ${mid} ${tx} ${ty} Q${(bx+19+tx)/2} ${mid} ${bx+19} ${top}Z"/>
+ <path d="M${x-rx} ${y} C${x-rx} ${y-ry*1.18} ${x-rx*.55} ${y-ry} ${x} ${y-ry} S${x+rx} ${y-ry*1.1} ${x+rx} ${y} S${x+rx*.55} ${y+ry} ${x} ${y+ry} S${x-rx} ${y+ry*1.1} ${x-rx} ${y}Z"/>`;
+ h+=`<g fill="#fff" stroke="#111" stroke-width="9" stroke-linejoin="round">${shapes}</g><g fill="#fff">${shapes}</g>`;
+ t.forEach((l,i)=>h+=`<text x="${x}" y="${y+16+(i-(t.length-1)/2)*52}">${l}</text>`);
+}
+h+=`<g transform="translate(379.5 1308) rotate(2) scale(.86)" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 -7 Q-18 0 -14 7M14 -7 Q18 0 14 7M-10 -4 L-4 0 L-10 4M-2.5 5 H2.5"/><path d="M10 -4 L4 0 L10 4" stroke="#7c3aed"/></g>`;
+s.innerHTML=h;
+</script>
