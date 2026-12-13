@@ -18,7 +18,7 @@ All five are original characters, all women.
 
 - Hatching density: No. 001's hair is dark, drawn as dense fine strand lines; No. 002's is sparse light hatching; No. 003's is a white outline only.
 - No. 004 by her floating twin tails, No. 005 by the ribbon bow at her collar.
-- Signatures stay with their owner: the ahoge and the rectangular hair clip are No. 001's, the narrow-eyed fang grin is No. 001's (No. 005's face is wide-eyed and eager), the headset is No. 003's, the hair ribbon is No. 002's.
+- Signatures stay with their owner: the ahoge and the rectangular hair clip are No. 001's, the narrow-eyed fang grin is No. 001's (No. 005's face is wide-eyed and eager, or sly-eyed over her notebook when she's plotting, never with a fang), the headset is No. 003's, the hair ribbon is No. 002's.
 
 ## Style
 

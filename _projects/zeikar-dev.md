@@ -42,4 +42,4 @@ AI search answers bring most of the visitors who land on a project page, so thos
 
 The site's drawings star the lab's members, five original characters with their own design sheets. Each drawing is a WebP on pure white, so `mix-blend-mode: multiply` drops it onto the page's warm paper in the light theme; in the dark theme it becomes a slightly tilted paper slip held down by a strip of tape. The tilt and nudge come from a Liquid include seeded by the page itself (its URL, title, date and unit number), so a page always looks the same, with no script and no layout shift.
 
-A project page gets one margin drawing from a set of twelve. An inline script picks one at random on every visit before the lazy image is requested, so only the chosen drawing is ever fetched. Without scripts the unit number picks it.
+A project page gets one margin drawing from a set of thirteen. An inline script picks one at random on every visit before the lazy image is requested, so only the chosen drawing is ever fetched. Without scripts the unit number picks it.

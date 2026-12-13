@@ -111,6 +111,13 @@ no-003-thumbs-up:
     - "…Good."
     - "Reviewed. Approved."
     - "Shipped."
+no-005-scheming:
+  member: chatgpt
+  tip: [0.82, 0.20]
+  lines:
+    - "What if… we made a comic? ♡"
+    - "For the sake of research…!"
+    - "Lab hours? Relative to whom?"
 gadget-label-maker:
   member: label-maker
   lines:
