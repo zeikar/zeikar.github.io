@@ -1,7 +1,7 @@
 ---
 layout: project
 title: "Exoglot"
-description: "English or Korean to and from Na'vi. An LLM writes from a dictionary-grounded prompt, Reykunyu's analyzer checks every Na'vi word, and a sentence with a word it can't parse exactly is only ever shown as a draft."
+description: "English, Korean and six more languages to and from Na'vi. An LLM writes from a dictionary-grounded prompt, Reykunyu's analyzer checks every Na'vi word, and a sentence with a word it can't parse exactly is only ever shown as a draft."
 tagline: "Na'vi Translator with Dictionary-Checked Words"
 tech_stack: ["OpenAI API", "Reykunyu", "TypeScript", "Vercel Functions", "Vite", "Zod", "Vitest", "GitHub Pages"]
 github_url: "https://github.com/zeikar/exoglot"
@@ -11,7 +11,7 @@ gadget_no: 35
 date: 2026-12-12
 ---
 
-Exoglot translates between English or Korean and Na'vi, the language Paul Frommer built. A language model left alone writes Na'vi that looks right and isn't: misspelt words, an infix in the wrong slot, words that don't exist. So the model (`gpt-5.6-terra`) doesn't get the last word. Every Na'vi sentence it writes goes through [Reykunyu](https://reykunyu.lu)'s morphological analyzer, and only a sentence whose every word has an exact parse is shown as the translation. "Verified" means verified words, not a verified meaning, and the page says so under every translation it shows.
+Exoglot translates between Na'vi, the language Paul Frommer built, and English, Korean, Spanish, French, German, Portuguese, Japanese or Chinese. A language model left alone writes Na'vi that looks right and isn't: misspelt words, an infix in the wrong slot, words that don't exist. So the model (`gpt-5.6-terra`) doesn't get the last word. Every Na'vi sentence it writes goes through [Reykunyu](https://reykunyu.lu)'s morphological analyzer, and only a sentence whose every word has an exact parse is shown as the translation. "Verified" means verified words, not a verified meaning, and the page says so under every translation it shows.
 
 The interface is a static page on GitHub Pages, dressed as a deep-space observatory; the translation runs in one Vercel function. Exoglot is an unofficial fan project, not affiliated with the makers of Avatar.
 
@@ -25,7 +25,7 @@ What comes out is one of three states. Every word exact: the sentence is the tra
 
 ## A slice of the dictionary in every prompt
 
-The model writes from a grounded prompt. First comes a fixed rules block of about 2,600 tokens: pronouns, particles, adpositions, case endings, the three infix positions, lenition, `kame` against `tse'a` for seeing, and the output format. It is byte for byte the same on every request, so OpenAI serves it from the prompt cache. Then come up to 60 entries from a snapshot of Reykunyu's dictionary (3,251 entries), found by mapping the input to English keywords (locally for English, with one short model call for Korean) and matching them against the glosses, plus the five closest of Frommer's training sentences as examples.
+The model writes from a grounded prompt. First comes a fixed rules block of about 2,600 tokens: pronouns, particles, adpositions, case endings, the three infix positions, lenition, `kame` against `tse'a` for seeing, and the output format. It is byte for byte the same on every request, so OpenAI serves it from the prompt cache. Then come up to 60 entries from a snapshot of Reykunyu's dictionary (3,251 entries), found by mapping the input to English keywords (locally for English, with one short model call for every other language) and matching them against the glosses, plus the five closest of Frommer's training sentences as examples.
 
 The prompt tells the model the entries are a part of the dictionary, not all of it, and never to coin a word. A concept it finds nothing for goes into a list instead, which the page shows as "No verified equivalent found", deliberately not "Na'vi has no word": a gap means retrieval and the model came up empty, not that the language lacks one.
 
@@ -39,7 +39,7 @@ Going the other way, Na'vi in, the analysis runs before the model sees anything.
 
 The eval harness uses 60 sentences Frommer posted on his blog Na'viteri, split by post: 20 for prompts and calibration, 28 held out, and 12 posted after the model's knowledge cutoff, so it can't have learned them. The judge for meaning never reads the Na'vi text: it gets Frommer's English and Reykunyu's parse of the candidate, word by word, so `oel ngati` and `oeti ngal` reach it as different sentences.
 
-On the 40 scored sentences, English to Na'vi:
+Only English and Korean have been measured; the other six languages were spot-checked when they were added. On the 40 scored sentences, English to Na'vi:
 
 | | without grounding | grounded |
 | --- | --- | --- |
