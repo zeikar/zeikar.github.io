@@ -17,7 +17,7 @@ github_username: zeikar
 markdown: kramdown
 highlighter: rouge
 sass:
-  style: expanded
+  style: compressed
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
