@@ -14,6 +14,8 @@ Personal portfolio + project archive at zeikar.dev. Jekyll static site deployed 
 
 A change asked for here ships: commit to `main`, push, and confirm the Pages deploy. Ask first only for a proposal or mockup the user is still weighing. This repo is also the hub for the project repos the site lists: a site-facing fix there that work here calls for (a README link, a project's own Pages title or meta tags) ships the same way, in that repo, following its own conventions.
 
+A project's own site (a `zeikar.dev/<repo>/` page or demo) ends with a footer credit back to the hub, `Made by <a href="https://zeikar.dev/">Singular Gadget Lab</a>`, without the owner's name; pokemon-numerals has it. Visitors who arrive from a share otherwise have no way into the rest of the lab: of pokemon-numerals' first 101 visitors from Reddit, none reached another zeikar.dev page. Products with their own brand (Riroa, Commentarium) and study references (backend-interview-guide, leetcode) skip it. Add it when a project is next touched, such as its weekly post, rather than in one sweep.
+
 ## Non-obvious architecture
 
 ### OG images come from a plugin, not from front matter
