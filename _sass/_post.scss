@@ -310,3 +310,31 @@
 .highlight .na { color: #79c0ff; }
 .highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi { color: #ffa657; }
 .highlight .err { color: #f85149; }
+
+/* Sound samples in a post: a label beside its player, stacked on a phone. */
+.audio-clips {
+  margin: 1.75rem 0;
+  border-block: 1px solid var(--line);
+}
+
+.audio-clips > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  padding: 0.6rem 0;
+}
+
+.audio-clips > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.audio-clips span {
+  flex: 1 1 14rem;
+}
+
+.audio-clips audio {
+  flex: 0 1 20rem;
+  min-width: 0;
+  height: 2.5rem;
+}
