@@ -9,7 +9,7 @@ demo_url: "https://zeikar.dev/exoglot/"
 image: "/assets/images/projects/exoglot.png"
 gadget_no: 35
 date: 2026-12-12
-last_modified_at: 2026-12-16
+last_modified_at: 2026-12-17
 ---
 
 Exoglot translates into and out of Na'vi, the language Paul Frommer built for Avatar. Write in any language and get Na'vi back; paste Na'vi and read it in English, Korean, Spanish, French, German, Portuguese, Japanese or Chinese. A language model left alone writes Na'vi that looks right and isn't: misspelled words, an infix in the wrong place, words that don't exist. So Exoglot doesn't take its word for it. Every Na'vi word is checked against [Reykunyu](https://reykunyu.lu), a Na'vi dictionary and analyzer, and only a sentence whose every word is recognized is shown as a translation, with its pronunciation and a synthetic voice that reads it aloud.
@@ -52,4 +52,4 @@ How the check works and what it still misses is in the Lab note [Checking an LLM
 
 ## Free, but not private
 
-Exoglot needs no sign-up, and it carries no ads or paid tier: the dictionary data is CC BY-NC-SA, which rules them out. It runs on OpenAI's free daily tokens for accounts that share their data, so what you type is shared with OpenAI: don't enter anything private. Each visitor can send 10 translations a minute, and Exoglot's own logs keep lengths and timings, never the text.
+Exoglot needs no sign-up, and it carries no ads or paid tier: the dictionary data is CC BY-NC-SA, which rules them out. It runs on OpenAI's free daily tokens for accounts that share their data, so OpenAI may train on what you type, and I may read it there to improve the translations: don't enter anything private. Each visitor can send 10 translations a minute.
