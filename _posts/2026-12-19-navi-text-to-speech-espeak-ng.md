@@ -1,12 +1,12 @@
 ---
-title: "Building Na'vi Text-to-Speech with a Custom eSpeak NG Voice"
-subtitle: "I couldn't find a speech synthesizer that reads Avatar's alien language, so I built one from the phonemes up. Claude compared the engines by their waveforms, but it can't hear, so the last call was made by my ears."
+title: "Na'vi Text-to-Speech: Adding a New Language to eSpeak NG"
+subtitle: "I couldn't find a text-to-speech voice for Avatar's alien language, so I made one. Claude did the building, but Claude can't hear, so choosing the voice was left to my ears."
 date: 2026-12-19
 unit: exoglot
 lang: en
 translations:
   ko: /blog/ko/navi-text-to-speech-espeak-ng/
-description: "How I built Na'vi text-to-speech on eSpeak NG: spelling to IPA by rule, ejectives (px tx kx) compared with a neural TTS in audio samples, a stress bug caused by infixes, and running it in the browser with WebAssembly."
+description: "How I built text-to-speech for Na'vi, the Avatar language: adding a new language and phonemes to eSpeak NG, audio samples next to a neural TTS, and WebAssembly."
 ---
 
 [Exoglot](/projects/exoglot/) translates into Na'vi, the language of Avatar. Reading the result wasn't enough; I wanted to hear it. I couldn't find a text-to-speech engine that reads Na'vi sentences, so I added a Na'vi voice to eSpeak NG. This is how it sounds now.
@@ -26,9 +26,9 @@ Some commercial services accept phonetic symbols (IPA), but only the phonemes th
 
 [Reykunyu](https://reykunyu.lu), the Na'vi dictionary, has human recordings for about 2,500 words. They are single words, so they can't read an inflected form or a sentence, and using them would need the speakers' permission.
 
-## From spelling to IPA
+## From Na'vi spelling to IPA
 
-Na'vi spelling matches its sounds almost one to one, so turning it into IPA takes rules, not a language model. `tx` becomes /tʼ/, `ng` becomes /ŋ/, and the word is divided into syllables. Of the dictionary's 3,048 single-word pronunciations, the rule alone divides 2,948 the same way. Most dictionary forms keep the dictionary's own syllables, so the rule matters mainly for inflected ones.
+Na'vi spelling matches its sounds almost one to one, so turning it into IPA takes rules, not a language model. `tx` becomes /tʼ/, `ng` becomes /ŋ/, and the word is divided into syllables. Of the dictionary's 3,048 single-word pronunciations, the rule alone divides 2,948 the same way. Dictionary forms keep the dictionary's own syllables, so the rule matters mainly for inflected ones.
 
 Stress can't be worked out from the spelling, so it comes from the root's entry in the dictionary. Some words aren't said as they're spelled: `oe` ("I") is said `we` once it has an ending, which makes the first word of *Oel ngati kameie* sound like "wel", not "o-el".
 
@@ -53,7 +53,34 @@ Writing `tx` as a `t` plus the apostrophe's sound got Toucan to fake it. I liste
 
 eSpeak NG ships with Klingon, Sindarin and Quenya, but no Na'vi. Someone tried in 2023 and [asked](https://github.com/orgs/espeak-ng/discussions/1804) how to stop eSpeak from treating the apostrophe in `'eylan` as punctuation and dropping it. I send it phonemes instead of spelling, so the problem never comes up.
 
-The voice is a 120-line file of phoneme definitions. The ejectives use ejective recordings that already ship with eSpeak. This is `kx`:
+A new language doesn't take many files. In the eSpeak NG source, a file of phoneme definitions (`ph_navi`) goes into `phsource`, and two lines at the end of `phsource/phonemes` register it. `base1` is eSpeak's basic phoneme table, and any sound I don't define comes from there.
+
+```
+phonemetable navi base1
+include ph_navi
+```
+
+Then a voice file, in `espeak-ng-data/lang/art/navi`:
+
+```
+name navi
+language art-x-navi
+phonemes navi
+dictionary navi
+```
+
+Normally you would also write spelling rules and a dictionary, but since I send phonemes, empty files are enough. Compiled like this from the source folder, it speaks Na'vi. The part in `[[ ]]` on the last line is *kaltxì* written in phonemes.
+
+```
+export ESPEAK_DATA_PATH=$PWD
+touch dictsource/navi_rules dictsource/navi_list
+espeak-ng --compile-intonations
+espeak-ng --compile-phonemes
+(cd dictsource && espeak-ng --compile=navi)
+espeak-ng -v navi "[[kalt\`'I]]"
+```
+
+Most of the work is in `ph_navi`, 120 lines of phoneme definitions. The ejectives use ejective recordings that already ship with eSpeak. This is `kx`:
 
 ```
 phoneme k`
@@ -76,7 +103,7 @@ Na'vi verbs take infixes, which go inside the word. Put the past ‹am› into `
 
 I would never have caught that by ear. Another AI agent, reviewing the code, did. The dictionary marks where each verb takes its infixes, so the code now puts them there first and then looks for the stress. I checked that the stress stays on the root's vowel in 4,150 combinations of verbs with ten infixes, and none were wrong.
 
-## Running it in the browser
+## Running eSpeak NG in the browser
 
 eSpeak NG is written in C, so it compiles to WebAssembly. With every other language's phonemes stripped out, it's about 300 kB compressed. A sentence takes a few milliseconds to synthesize, and since the sound is made in the browser, there is no server to pay for. On seven test clips the output matched the native program's sample for sample.
 
@@ -86,4 +113,4 @@ The license needed some care. eSpeak NG is GPL and Exoglot is MIT, so the files 
 
 There's no line to Pandora yet, so the Na'vi have not weighed in. Even with one, it's more than four light-years away, and a reply would take nearly nine years. No Na'vi speaker on Earth has checked the pronunciation either, which is why the page calls it an approximate synthetic voice. The intonation is still eSpeak's default.
 
-To hear it yourself, translate a sentence on [Exoglot](https://zeikar.dev/exoglot/) and press Listen. The phonemes are in [`ph_navi`](https://github.com/zeikar/exoglot/blob/c80c2a5/speech/ph_navi), the build in [`build.sh`](https://github.com/zeikar/exoglot/blob/c80c2a5/speech/build.sh), and the IPA rules in [`ipa.ts`](https://github.com/zeikar/exoglot/blob/c80c2a5/src/phonetics/ipa.ts).
+To hear it yourself, translate a sentence on [Exoglot](https://zeikar.dev/exoglot/) and press Listen. The phonemes are in [`ph_navi`](https://github.com/zeikar/exoglot/blob/52cdf3b/speech/ph_navi), the build in [`build.sh`](https://github.com/zeikar/exoglot/blob/52cdf3b/speech/build.sh), and the IPA rules in [`ipa.ts`](https://github.com/zeikar/exoglot/blob/52cdf3b/src/phonetics/ipa.ts).
