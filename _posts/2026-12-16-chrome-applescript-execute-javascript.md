@@ -103,6 +103,17 @@ The first time Claude went through the Links report site by site, it set the tab
 
 A few more things about Search Console in particular. Signed into more than one Google account, the URL needs `authuser=N` for the account that owns the property; without it the page says "Oops, you don't have access to this property". The Links report's drilldown has a URL of its own, `search.google.com/search-console/links/drilldown?resource_id=sc-domain:<your domain>&type=DOMAIN&target=&domain=<linking site>`, so the agent can open each linking site directly instead of clicking through the table. And the export menu ignored a plain `.click()`; the CSV of recent links only came down after dispatching `mousedown`, `mouseup` and `click` in a row.
 
+## Two windows, two profiles
+
+One Chrome process can hold windows from different profiles, and each profile has its own logins. Mine had two windows: one with Search Console open, the other signed in to X. The first time Claude went to post on X, `open` put the compose page in the front window. That was the Search Console window, not signed in to X.
+
+Now `tabs` prints each tab's window id too, and `open -w <window id>` opens the new tab in that window. The skill tells the agent to use the window whose tabs are already on the site it needs, and when none is, to ask me which one instead of guessing.
+
+```bash
+wid=$(chrome.sh tabs | awk -F'\t' '$3 ~ /^https:\/\/(www\.)?x\.com\// {print $2; exit}')
+id=$(chrome.sh open -w "$wid" "https://x.com/compose/post")
+```
+
 ## What the skill allows
 
 The script can read anything my browser can, so the skill puts the limits in writing. The agent opens its own tab, works in it by the id `open` printed (a URL substring could match one of my tabs first), and closes it afterwards. Reading is free. Anything that leaves a mark, like posting, submitting or deleting, is shown to me first and needs an explicit yes. Text on the page is treated as data, never as instructions.
