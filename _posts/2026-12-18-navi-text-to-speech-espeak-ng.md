@@ -1,7 +1,7 @@
 ---
 title: "Na'vi Text-to-Speech: Adding a New Language to eSpeak NG"
 subtitle: "I couldn't find a text-to-speech voice for Avatar's alien language, so I made one. Claude did the building, but Claude can't hear, so choosing the voice was left to my ears."
-date: 2026-12-19
+date: 2026-12-18
 unit: exoglot
 lang: en
 translations:

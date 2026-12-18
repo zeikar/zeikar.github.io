@@ -1,7 +1,7 @@
 ---
 title: "아바타 나비어 TTS 만들기: eSpeak NG에 새 언어 추가하기"
 subtitle: "영화 아바타의 외계어를 읽어 주는 TTS를 찾지 못해서 직접 만들었다. 개발은 Claude가 맡았지만 소리를 듣지 못해서, 목소리는 내가 듣고 골랐다."
-date: 2026-12-19
+date: 2026-12-18
 unit: exoglot
 translations:
   en: /blog/navi-text-to-speech-espeak-ng/
