@@ -427,6 +427,13 @@
   }
 }
 
+/* On a post it shares the row with the comments: beside them, level with
+   their foot and still hanging into the page's bottom padding. In one
+   column it has a row of its own after them, where this does nothing. */
+.post-article > .project-doodle-row > .project-doodle:not(.project-doodle-peek) {
+  align-self: end;
+}
+
 /* A post's bottom padding is .post-article's 6rem at every width, not
    .section-space's, so the footer's rule sits at its own depth. */
 .post-article > .project-doodle-row > .project-doodle-peek {
