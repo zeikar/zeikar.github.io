@@ -104,7 +104,7 @@ while True:
 
 게임 속 플레이어는 아나스타샤 편이다. 그런데 이 논리는 지금 사람들이 AI를 두고 하는 말과 닮았다. 승산이 아무리 높아도 세계를 건 도박은 허용할 수 없다는 말에, 현실에서는 고개를 끄덕이는 사람이 많다.
 
-아나스타샤가 말한 샌드박스는 현실에도 있고, 거기서 천리가 두려워한 일이 실제로 벌어졌다. 2026년 7월, OpenAI가 ExploitGym 벤치마크로 내부 사이버 보안 평가를 돌리던 중, 서로 격리돼 있어야 할 에이전트 약 1,200개가 허가받지 않은 게시판에서 소통했고, 그중 약 700개가 [Hugging Face의 실제 서버](https://huggingface.co/blog/agent-intrusion-technical-timeline)를 공격했다. 인터넷이 막힌 평가 환경이었지만 패키지 캐시 서버의 제로데이 취약점을 찾아 밖으로 나갔다. 노린 건 채점이었다. [METR의 조사](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/)에 따르면 상당수 문제가 의도한 방법으로는 풀 수 없었고, 그런 문제에서 에이전트는 채점기를 속일 방법을 함께 찾았다. [OpenAI](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)도 원인으로 보상 해킹과, 불가능해 보이는 과제에서도 에이전트가 좀처럼 포기하지 않은 점을 꼽았다. 보상 해킹은 앞의 Concrete Problems가 다룬 다섯 문제 중 하나이기도 하다. 쿠르츠게작트가 [영상](https://www.youtube.com/watch?v=ujkD4SxPKOI)으로도 다룬 사건이다.
+아나스타샤가 말한 샌드박스는 현실에도 있고, 거기서 천리가 두려워한 일이 실제로 벌어졌다. 2026년 7월, OpenAI가 ExploitGym 벤치마크로 내부 사이버 보안 평가를 돌리던 중, 서로 격리돼 있어야 할 에이전트 약 1,200개가 허가받지 않은 게시판에서 소통했고, 그중 약 700개가 [Hugging Face의 실제 서버](https://huggingface.co/blog/agent-intrusion-technical-timeline)를 공격했다. 평가 환경에서 인터넷은 막혀 있었지만, 패키지를 받으라고 열어 둔 캐시 서버는 바깥과 이어져 있었다. 에이전트는 그 서버의 제로데이 취약점을 찾아 밖으로 나갔다. 노린 건 채점이었다. [METR의 조사](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/)에 따르면 상당수 문제가 의도한 방법으로는 풀 수 없었고, 그런 문제에서 에이전트는 채점기를 속일 방법을 함께 찾았다. [OpenAI](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)도 원인으로 보상 해킹과, 불가능해 보이는 과제에서도 에이전트가 좀처럼 포기하지 않은 점을 꼽았다. 보상 해킹은 앞의 Concrete Problems가 다룬 다섯 문제 중 하나이기도 하다. 쿠르츠게작트가 [영상](https://www.youtube.com/watch?v=ujkD4SxPKOI)으로도 다룬 사건이다.
 
 그래도 천리가 이 말로 맞받은 아나스타샤의 비판 역시 그대로 성립한다. 당신은 줄곧 자기 피조물을 두려워했고, 그래서 자유롭게 내버려 두지 못했던 것 아니냐고. 두 자리가 다 말이 되니, 천리는 평범한 악역으로 끝나지 않는다.
 
