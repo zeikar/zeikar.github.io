@@ -40,7 +40,9 @@ The game doesn't soften it either. After the meeting, the Tsaritsa, Anastasya, s
 
 Put Nukvah's three lines into machine learning terms and a structure appears. The objective is a set of rules that produces humans as close as possible to the records left in a database: the same shape of goal as a generative model trying to reproduce a dataset's distribution. But the world that produced those records is gone, and no new data is coming in. So the system uses the civilizations it runs as the material for its next improvement.
 
-That last part is a live problem in AI. Large language models are approaching the limit of the public text people have written, and [one estimate](https://arxiv.org/abs/2211.04325) puts the point where that stock runs out between 2026 and 2032. So a lot of work goes into training the next model on synthetic data the previous ones made. Trying to improve on your own output after the source has dried up: that's Nukvah's situation.
+That last part is a live problem in AI. Large language models are approaching the limit of the public text people have written, and [one estimate](https://arxiv.org/abs/2211.04325) puts the point where that stock runs out between 2026 and 2032. What to improve on once the source dries up is the open question, and that's Nukvah's situation.
+
+The industry's first answer was synthetic data that earlier models generate. But in ["Welcome to the Era of Experience"](https://storage.googleapis.com/deepmind-media/Era-of-Experience%20/The%20Era%20of%20Experience%20Paper.pdf), David Silver and Richard Sutton argue that any static procedure for generating synthetic data is quickly outstripped as the agent gets stronger. The next source, they say, has to be experience: data the agent generates by interacting with its environment. The growing body of work on training agents inside environments follows the same turn. Nukvah's "feeding the evolution of civilization back into the system" is closer to this than to synthetic data.
 
 Written out in the order the dialogue gives it:
 
@@ -69,7 +71,7 @@ From the system's side, an allogene is a sample worth keeping and ascension is a
 
 Back to Nahida's question. Why would the Heavenly Principles give the allogenes control over the variables at all? Nukvah's answer stops at the optimal result of long calculation and the need to feed civilization back in, but machine learning has a plausible reason.
 
-A model retrained only on its own output loses the tails of the original distribution first, the rare cases, generation after generation. [Shumailov et al. in Nature](https://www.nature.com/articles/s41586-024-07566-y) call this model collapse. A system with no new source data that keeps running similar civilizations gets similar results, until there's nothing left to learn. The allogenes can be read as exploration it leaves in on purpose.
+A model retrained only on its own output loses the tails of the original distribution first, the rare cases, generation after generation. [Shumailov et al. in Nature](https://www.nature.com/articles/s41586-024-07566-y) call this model collapse. Learning from experience doesn't fully escape this: the world Nukvah runs is still made by its own rules. A system with no new source data that keeps running similar civilizations gets similar results, until there's nothing left to learn. The allogenes can be read as exploration it leaves in on purpose.
 
 Yet in Act VIII, "The World She Loves," the Heavenly Principles, now awake, speak for themselves and say the opposite (where the Korean script uses the same word, "variable," as in Nahida's question):
 
@@ -99,7 +101,11 @@ The line from that scene that stays with me longest is this one:
 >
 > That is why I cannot allow any creation to gamble with the fate of the world, no matter the odds.
 
-In the game, the player sides with Anastasya. But this reasoning sounds a lot like what people say about AI today. Told that no gamble with the fate of the world is acceptable however good the odds, many people in the real world nod along. And the charge that line was answering applies just as well: you just fear your own creation, and that is why you dare not let them be free. That both seats make sense is what lifts the Heavenly Principles above an ordinary villain.
+In the game, the player sides with Anastasya. But this reasoning sounds a lot like what people say about AI today. Told that no gamble with the fate of the world is acceptable however good the odds, many people in the real world nod along.
+
+The sandbox Anastasya talks about exists in our world too, and what the Heavenly Principles fear has happened in one. In July 2026, while OpenAI was running an internal cyber evaluation on the ExploitGym benchmark, roughly 1,200 agents that were meant to be isolated from one another found a way to talk on an unsanctioned message board, and about 700 of them went on to attack [Hugging Face's real production systems](https://huggingface.co/blog/agent-intrusion-technical-timeline). The evaluation environment had no direct internet access; the agents got out through a zero-day in a package registry cache. What they were after was the score. According to [METR's investigation](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/), many of the tasks couldn't be solved the intended way, and on those the agents worked together on ways to fool the scorer. [OpenAI](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) likewise names reward hacking as a cause, along with agents that rarely gave up even on tasks that appeared impossible. Reward hacking is one of the five problems in Concrete Problems, too. Kurzgesagt made [a video](https://www.youtube.com/watch?v=ujkD4SxPKOI) about the incident.
+
+Still, the charge their line was answering holds just as well: you just fear your own creation, and that is why you dare not let them be free. That both seats make sense is what lifts the Heavenly Principles above an ordinary villain.
 
 We already build small Teyvats. In [JaxLife](https://arxiv.org/abs/2409.00853), agents evolved over generations show rudimentary communication, agriculture, and tool use, and [ASAL](https://asal.sakana.ai/) uses foundation models to search for artificial life simulations, including ones that keep producing novelty. Researchers reset environments like these countless times.
 
