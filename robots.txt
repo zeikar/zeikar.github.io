@@ -13,3 +13,4 @@ Sitemap: https://zeikar.dev/leetcode/sitemap.xml
 Sitemap: https://zeikar.dev/number-lab/sitemap.xml
 Sitemap: https://zeikar.dev/pokemon-numerals/sitemap.xml
 Sitemap: https://zeikar.dev/repozine/sitemap.xml
+Sitemap: https://zeikar.dev/window-seat/sitemap.xml
