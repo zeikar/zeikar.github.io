@@ -15,14 +15,14 @@ A Korean-language knowledge base for backend interview questions — built becau
 
 ## What's covered
 
-Five categories, 69 topic documents in total:
+Five categories:
 
-- **Database** (15) — modeling, transactions, locking, caching, NoSQL, optimization
-- **Data Platform** (4) — OLTP vs OLAP, CDC and the outbox pattern, Hadoop, stream processing
-- **Cloud & Infrastructure** (18) — Kubernetes, serverless, deployment and operations, messaging and service-to-service communication
-- **System Design** (21) — scalability, load balancing, multi-tenancy, security design
-- **Programming** (11) — languages, data structures, algorithms, concurrency, testing
+- **Database** — modeling, transactions, locking, caching, NoSQL, optimization
+- **Data Platform** — OLTP vs OLAP, CDC and the outbox pattern, Hadoop, stream processing
+- **Cloud & Infrastructure** — Kubernetes, serverless, deployment and operations, messaging and service-to-service communication
+- **System Design** — scalability, load balancing, multi-tenancy, security design
+- **Programming** — languages, data structures, algorithms, networking, operating systems, concurrency, testing
 
 ## How it was written
 
-This was also an experiment in agent-assisted writing at scale: I used Codex, Claude Code, and an agent harness to draft and review documents in parallel, then made a final human pass to flatten the tone and cut weak explanations. The harness behind it — separate writer, reviewer, and consistency-checker agents instead of one all-in-one — is its own write-up: [Three Agents, One Document](/blog/three-agents-one-document/). Keeping 69 docs coherent meant leaning on structure — category indexes, consistent topic boundaries, and a Markdown link checker so navigation doesn't rot as the corpus grows. Licensed CC BY 4.0.
+This was also an experiment in agent-assisted writing at scale: I used Codex, Claude Code, and an agent harness to draft and review documents in parallel, then made a final human pass to flatten the tone and cut weak explanations. The harness behind it — separate writer, reviewer, and consistency-checker agents instead of one all-in-one — is its own write-up: [Three Agents, One Document](/blog/three-agents-one-document/). Keeping dozens of docs coherent meant leaning on structure — category indexes, consistent topic boundaries, and a Markdown link checker so navigation doesn't rot as the corpus grows. Licensed CC BY 4.0.
