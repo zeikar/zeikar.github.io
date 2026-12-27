@@ -11,7 +11,7 @@ gadget_no: 12
 date: 2025-09-16
 ---
 
-**Charivo** is an open-source TypeScript framework for AI characters that talk, react, and look at you: a Live2D or [Iki](/projects/iki/) model on a canvas, a language model behind it, and a voice going in and out. Each of those is its own `@charivo/*` package on npm behind an interface, so moving a character from OpenAI to Gemini, or from typed chat to live voice, means swapping a client, not rewriting the app. It's the character's embodiment, not an agent framework: planning, long-term memory, and deciding when to speak stay in your app or agent runtime. The autonomous [AI VTuber](https://github.com/zeikar/charivo/tree/main/examples/vtuber) (AITuber) example shows that last layer built in an app.
+**Charivo** is an open-source TypeScript framework for AI characters that talk, react, and look at you: a Live2D or [Iki](/projects/iki/) model on a canvas, a language model behind it, and a voice going in and out. Each of those is its own `@charivo/*` package on npm behind an interface, so moving a character from OpenAI to Gemini, or from typed chat to live voice, means swapping a client, not rewriting the app. It's the character's embodiment, not an agent framework: planning, long-term memory, and deciding when to speak stay in your app or agent runtime. Two of my apps build that last layer: [ikiru](/projects/ikiru/), an autonomous AI VTuber (AITuber), and [okaeri](/projects/okaeri/), a companion who remembers you.
 
 ## Two ways to hold a conversation
 
