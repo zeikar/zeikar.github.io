@@ -1,7 +1,7 @@
 ---
 layout: project
 title: "Commentarium"
-description: "Chrome extension that adds a social layer to any page with ratings, comments, and community voting."
+description: "Chrome extension for commenting on any web page: small creatures stand by the sentences people quoted, and a side panel holds the replies, votes, and ratings."
 tagline: "Chrome Extension for Comments on Any Website"
 tech_stack: ["Chrome Extension", "Next.js", "React", "TypeScript", "Firebase"]
 github_url: "https://github.com/zeikar/commentarium-extension"
@@ -11,9 +11,15 @@ gadget_no: 5
 date: 2023-05-09
 ---
 
-Commentarium is a Chrome extension that adds a social layer — ratings, comments, and votes — to any page on the web. It injects a side panel that talks to a Next.js + Firebase backend holding the comments, the auth, and the API. Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/hogjejflnephnomijedgfocipidnkemf).
+Commentarium is a Chrome extension for commenting on any web page, on the page itself. Where people have commented, small creatures stand by the sentences they quoted and say what was written. A side panel holds the full threads, votes, and ratings, backed by a Next.js + Firebase app. Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/hogjejflnephnomijedgfocipidnkemf).
 
-## What it does
+## Comments with legs
+
+Select a sentence to comment on it, and a creature of your own stands there for everyone who has the extension. A couple of them speak up when you arrive, and the rest sleep until you click them. The pink one in the bottom left corner sends everyone to sleep, or hides them on one site or everywhere.
+
+Showing comments without opening the panel raises a question: does the extension report every page you visit? It doesn't. It downloads a list of hashed IDs of pages that have comments and checks each page against it on your device. Only a page on that list has its address sent, trimmed and without cookies, to fetch its comments. Any other page's address is sent only while the panel is open.
+
+## What the panel does
 
 - **Comments and ratings on any URL** — Markdown editor, threaded replies, soft delete
 - **Votes that stay consistent** — up/down votes run transactionally, and casting the opposite vote auto-cancels the previous one
