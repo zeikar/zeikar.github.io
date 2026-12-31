@@ -13,6 +13,8 @@ date: 2026-12-22
 
 Bay One is a free machine-building game that runs in the browser, in English and Korean. Ten kinds of part snap together on one grid: block, beam, plate, axle, wheel, motor, piston, battery, lever and eye. Join them with cables, press Power on, and whatever you built does what physics says it does, which is not always what you meant. It is an early prototype, out to answer one question: can you build a machine nobody planned for?
 
+Its sibling is [Ajar](/projects/ajar/), a plaza of doors into other worlds. That one is about being somewhere, this one about making things, and the plan is that a machine built here can one day be driven out there.
+
 ## No part knows what it is for
 
 The simulation knows parts, faces and cables. It has no idea what a car is. A motor on a wheel makes a car, on a beam an arm, on a post a turntable. A piston under a car makes it hop, and at the end of a beam it punches.
