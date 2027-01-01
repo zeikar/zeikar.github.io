@@ -28,7 +28,7 @@ A project's explicit `image:` is therefore also its `og:image`, so keep it PNG (
 
 [_layouts/default.html](_layouts/default.html) injects:
 
-- WebSite JSON-LD with `alternateName` — homepage only (gated on `page.url == '/'`)
+- `alternateName` inside jekyll-seo-tag's own WebSite JSON-LD — homepage only. Google picks the search result's site name mainly from that block and asks for just one, so don't add a second. It names a whole host, so every `zeikar.dev/<repo>/` shows the same name
 - Person JSON-LD with `sameAs` — `/about/` only
 - `<link rel="alternate" hreflang>` (en / ko / x-default) — for any page with `translations:` in front matter
 - `<meta name="robots" content="noindex">` — for any page with `noindex: true` (both resumes, which also stay out of the sitemap). Never block such a page in `robots.txt`, or crawlers can't read the tag

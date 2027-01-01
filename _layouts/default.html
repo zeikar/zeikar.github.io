@@ -46,6 +46,15 @@
     {% comment %} A post title is long already; the site name would push it past the search result's width. {% endcomment %}
     <title>{{ page.title | escape_once }}</title>
     {% seo title=false %}
+    {% elsif page.url == '/' %}
+    {% comment %}
+      Google reads the search-result site name from the homepage's WebSite data
+      and asks for a single block, so the alternates go inside jekyll-seo-tag's
+      own instead of in a second one. If a gem update changes its output, the
+      replace silently does nothing, so check home's JSON-LD after one.
+    {% endcomment %}
+    {% capture seo %}{% seo %}{% endcapture %}
+    {{ seo | replace_first: '"@type":"WebSite",', '"@type":"WebSite","alternateName":["Zeikar\u0027s Lab","Zeikar"],' }}
     {% else %}
     {% seo %}
     {% endif %}
@@ -82,23 +91,6 @@
     {% if page.image and page.image contains 'dogimg.vercel.app' %}
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-    {% endif %}
-
-    {% comment %}
-      Homepage-only WebSite structured data. Signals our preferred site name
-      (and short alternates) to Google for the search-result site title.
-      jekyll-seo-tag already handles og:site_name and <title> from site.title.
-    {% endcomment %}
-    {% if page.url == '/' %}
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": {{ site.title | smartify | jsonify }},
-      "alternateName": ["Zeikar's Lab", "Zeikar"],
-      "url": {{ '/' | absolute_url | jsonify }}
-    }
-    </script>
     {% endif %}
 
     {% comment %}
