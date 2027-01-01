@@ -37,7 +37,7 @@ The key comes from the chords, not the audio, so a corrected chord gets exactly 
 
 [![The chordotomy viewer: a borrowed Fm (iv) in C major, with its role, bass and alternatives, the key, the editor, and a chord strip colored by role](/assets/images/projects/chordotomy-viewer.webp)](/assets/images/projects/chordotomy-viewer.webp)
 
-The viewer re-runs the analysis after every edit, through a JavaScript port. Python stays the reference: golden vectors written from the Python pin the port, so pytest fails until they're regenerated and Node's test runner fails until the port agrees. The page is plain HTML, CSS and JavaScript with no build step, and its Content-Security-Policy blocks every request but its own scripts and styles. Corrections download as `song.edited.chords.json`; the analyzer's file is never changed. Candidates are ranked, never shown as percentages, because neither engine's scores are calibrated probabilities.
+The viewer re-runs the analysis after every edit, through a JavaScript port. Python stays the reference: golden vectors written from the Python pin the port, so pytest fails until they're regenerated and Node's test runner fails until the port agrees. The page is plain HTML, CSS and JavaScript with no build step, and its Content-Security-Policy lets it load only its own files, so an opened recording can't be sent anywhere. Visits are counted in a separate frame, which is removed before a file is read. Corrections download as `song.edited.chords.json`; the analyzer's file is never changed. Candidates are ranked, never shown as percentages, because neither engine's scores are calibrated probabilities.
 
 ## No LLM in the analyzer
 
