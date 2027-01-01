@@ -45,4 +45,4 @@ The analyzer never calls an LLM, which keeps it deterministic and testable, and 
 
 ## Where it stands
 
-It is on PyPI. Nothing GPL or AGPL goes in, and the README states what each model was trained on, so anyone who would rather skip models trained on commercial recordings can stay on the DSP. Known gaps are written down: some slash chords still come out in root position, the DSP doesn't call sus2 or 7sus4, and a chart may name a different chord over the same bass. It was built with [hyperclaude](/projects/hyperclaude/), with Codex reviewing the code.
+It is on PyPI. Nothing GPL or AGPL goes in, and the README states what each model was trained on, so anyone who would rather skip models trained on commercial recordings can stay on the DSP. Known gaps are written down: some slash chords still come out in root position, the DSP doesn't call sus2 or 7sus4, and a chart may name a different chord over the same bass.
