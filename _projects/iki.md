@@ -34,7 +34,7 @@ date: 2026-06-04
 
 Stella started as one picture from an image model. Google's Nano Banana 3 drew most of her layers from it, the agent's scripts joined them, and the auto-rigger did the rest.
 
-[Ember](https://zeikar.dev/iki/playground/?model=ember), at the top of this page, is a full body from one tall picture: her feet stay planted while her hips and knees move, and her elbows bend. That route is newer and takes the agent longer, and she is one of two characters made with it so far.
+[Ember](https://zeikar.dev/iki/playground/?model=ember), at the top of this page, is a full body from one tall picture: her feet stay planted while her hips and knees move, and her elbows bend. [Volt](https://zeikar.dev/iki/playground/?model=volt) and [Ash](https://zeikar.dev/iki/playground/?model=ash) were made the same way. A full body takes the agent longer than a bust, and the picture has to suit it: arms hanging clear of the body with empty hands, a gap between the legs, loose hair.
 
 The plugin, for Claude Code and Codex, bundles the server with three skills: one draws a character from a description and rigs it, one cuts and rigs a finished picture, and one does the drawing for both. Drawing goes through Codex CLI's image tool; without it, the skill hands you the prompts. A full body also needs its layers drawn by Gemini, with your API key or by hand in the web app.
 
