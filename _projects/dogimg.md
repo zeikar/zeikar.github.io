@@ -5,7 +5,7 @@ description: "Free dynamic Open Graph image generator that turns any URL into a 
 tagline: "Free Dynamic Open Graph Image Generator API"
 tech_stack: ["Next.js", "next/og", "Node.js", "undici", "TypeScript", "Tailwind CSS"]
 github_url: "https://github.com/zeikar/dogimg"
-demo_url: "https://dogimg.vercel.app"
+demo_url: "https://zeikar.dev/dogimg/"
 image: "/assets/images/projects/dogimg.png"
 gadget_no: 4
 date: 2023-01-22
