@@ -69,7 +69,7 @@ The runtime goes wherever WebGL2 does: a web page, an Electron window, an OBS br
 
 Iki covers the ground Cubism covers for Live2D: the model format, the rigging, and the runtime that plays the result. What moves the character is up to the app on top. It sets parameters, and the engine doesn't care whether they come from an AI's reply, the pointer or a face tracker.
 
-So webcam tracking isn't part of Iki, just as Live2D streamers get theirs from an app like VTube Studio (which doesn't load `.iki` models). It can be built on top, and someone has: [Yuzuki's browser studio](https://x.com/Elyvsaya/status/2132086354037375119) runs on Iki's engine with webcam face tracking and a transparent background for OBS. Charivo is my own app layer, for characters an AI drives.
+So webcam tracking isn't part of Iki, just as Live2D streamers get theirs from an app like VTube Studio (which doesn't load `.iki` models). Charivo is my own app layer, for characters an AI drives.
 
 ## Not there yet
 
