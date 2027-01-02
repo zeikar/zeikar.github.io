@@ -43,6 +43,8 @@ The plugin, for Claude Code and Codex, bundles the server with its skills: one d
 /plugin install iki@iki
 ```
 
+Any other agent that runs MCP servers and can edit images can rig a finished picture too. You ask the Gemini app for the picture's layers one at a time, and the agent cleans them up and rigs them through the same server; [the guide](https://github.com/zeikar/iki/blob/main/packages/mcp/ANY-AGENT.md) has the prompts for both of you.
+
 ## What a rig is made of
 
 That only works because the model is small and readable. A `.iki` file is one JSON document, textures included, and it's made of:

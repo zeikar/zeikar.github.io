@@ -11,11 +11,13 @@ gadget_no: 16
 date: 2026-05-10
 ---
 
-hyperclaude runs a coding task through a gated pipeline with a fixed division of labor: Claude is the builder, Codex is the critic. Claude researches, plans, writes the code and updates the docs. Codex reviews the plan, the diff and the docs. Small changes skip the steps they don't need, but a behavior change always gets a code review. I run my own projects through it.
+hyperclaude runs a coding task through a gated pipeline with a fixed division of labor: Claude is the builder, Codex is the critic. Both research the task, in parallel. Claude then plans, writes the code and updates the docs, and Codex reviews the plan, the diff and the docs. Small changes skip the steps they don't need, but a behavior change always gets a code review. I run my own projects through it.
+
+Each step is a skill I can run by itself, and `hyper-auto` chains planning, building and both reviews in one command. When the idea is still vague, `hyper-interview` can come first: it asks one question at a time and writes the answers up as a spec to plan from.
 
 ## Codex reviews, never edits
 
-Every Codex call goes through one Node bridge script, the only part of the plugin that starts Codex, and every call is pinned to a read-only sandbox. A fresh `codex exec` gets `--sandbox read-only`. `codex exec resume` doesn't accept that flag, so it gets `-c sandbox_mode=read-only` instead. Codex can read the repo and search the web, but it can't write a patch: code review is a review prompt, not a write-capable mode. Each review lands as a Markdown file under `.hyperclaude/` for the next step to pick up. The plugin has no npm dependencies.
+Every Codex call goes through one Node bridge script, the only part of the plugin that starts Codex, and every call is pinned to a read-only sandbox. Codex can read the repo and search the web, but it can't write a patch: code review is a review prompt, not a write-capable mode. Each review lands as a Markdown file under `.hyperclaude/` for the next step to pick up. The plugin has no npm dependencies.
 
 ## Loops that stop on their own
 

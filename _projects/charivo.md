@@ -28,6 +28,8 @@ Every modality splits into a stateful manager and interchangeable clients. The `
 
 `@charivo/avatar` turns the loaded model's own expressions and motions into tools: `setExpression`, `playMotion`, and `lookAt`. The first two take enums built from that model's catalog, so the LLM can't call for an expression the model doesn't have; `lookAt` takes a point to look at. The same tools plug into typed chat and realtime voice alike, so a reply can change the character's expression and pose, not just move its mouth.
 
+Tool calls add round trips to a typed reply. For cascade there's a second way: the talking model writes only text, and a text-driven director makes one small classifier call per spoken line to pick the expression and motion, from the same catalog. It doesn't steer the gaze. The [avatar guide](https://zeikar.dev/charivo/avatar/) covers when to choose which.
+
 ## Live2D or Iki
 
 The renderer is a package too. `@charivo/render-live2d` plays Cubism models, and [`@charivo/render-iki`](https://www.npmjs.com/package/@charivo/render-iki) plays `.iki` models from [Iki](/projects/iki/), my open 2D rig engine whose characters an AI agent can draw and rig. Lip sync, gaze, and the avatar tools work the same on either.
