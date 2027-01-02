@@ -12,7 +12,7 @@ gadget_no: 27
 date: 2026-10-21
 ---
 
-vaquita is a lightweight agentic development environment (ADE) for macOS: Claude Code and Codex CLI run side by side in the repos they work on, with the repo's files and an editor beside the terminal. Think of it as a smaller, macOS-only take on [Orca](https://orca.dev/), the agent IDE. The sidebar lists each repo with its sessions, and every session shows what its agent is doing: a spinner while it works, ⚠ with the permission or question it's waiting on, ✓ or ✗ when the turn ends. A Go daemon holds the terminals, so agents keep running when the app quits or updates itself. It runs the `claude` and `codex` you already have and writes nothing into their settings. The [latest release](https://github.com/zeikar/vaquita/releases/latest) is a zip of about 10 MB for Apple Silicon Macs.
+vaquita is a lightweight agentic development environment (ADE) for macOS: Claude Code and Codex CLI run side by side in the repos they work on, with the repo's files and an editor beside the terminal. Think of it as a smaller, macOS-only take on [Orca](https://orca.dev/), the agent IDE. The sidebar lists each repo with its sessions, and every session shows what its agent is doing: a spinner while it works, ⚠ with the permission or question it's waiting on, ✓ or ✗ when the turn ends. A Go daemon holds the terminals, so agents keep running when the app quits or updates itself. It runs the `claude` and `codex` you already have and writes nothing into their settings. The [latest release](https://github.com/zeikar/vaquita/releases/latest) is a small zip for Apple Silicon Macs.
 
 ## Status from escape sequences, not hooks
 
@@ -30,7 +30,7 @@ Each session is a shell in its own PTY inside `vaquitad`, which launchd runs fro
 
 ## xterm.js inside WebKit
 
-The app is Tauri 2 with Svelte 5 and xterm.js, so every terminal lives in macOS's WKWebView, which needed fixes of its own. Korean typing came out as bare consonants, because WebKit sends Hangul without composition events. vaquita holds each syllable until it's finished; [Korean IME in macOS WebKit](/blog/hangul-in-macos-webkit/) covers that and the editor's version of it. Hidden sessions keep parsing output so their agents' queries still get answers, but only the one on screen has a WebGL context.
+The app is built with Tauri, Svelte and xterm.js, so every terminal lives in macOS's WKWebView, which needed fixes of its own. Korean typing came out as bare consonants, because WebKit sends Hangul without composition events. vaquita holds each syllable until it's finished; [Korean IME in macOS WebKit](/blog/hangul-in-macos-webkit/) covers that and the editor's version of it. Hidden sessions keep parsing output so their agents' queries still get answers, but only the one on screen has a WebGL context.
 
 ⌘-click on a path an agent printed opens it in a tab, or else in its default app. A path ends where the agent's colour for it ends, so a Korean particle written right onto it, as in `~/.zshrc을`, stays out of the link, and a path the agent wrapped onto the next line is joined back. Output is untrusted, so anything that could run when opened, like an executable, a script or an installer, is revealed in Finder instead.
 
@@ -48,4 +48,4 @@ The app updates itself: it checks the release feed, and once you click Update it
 
 Measured with a release build before the files panel was added, 13 shell sessions with one on screen came to about 205 MB for the app, WebKit and the daemon together, with idle CPU at 0%. Monaco is the heaviest part, so it loads behind a dynamic import on the first text tab, and a run that only uses terminals never fetches it; with it loaded the total is about 320 MB.
 
-vaquita is at 0.1.37, Apple Silicon only. The app is signed with a self-signed certificate and not notarized, so the first install goes through the README's one-line script, which checks the download's checksum, or a manual download plus one command that clears the quarantine flag; releases after that arrive in the app.
+vaquita runs on Apple Silicon only. The app is signed with a self-signed certificate and not notarized, so the first install goes through the README's one-line script, which checks the download's checksum, or a manual download plus one command that clears the quarantine flag; releases after that arrive in the app.

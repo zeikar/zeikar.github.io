@@ -9,10 +9,10 @@ demo_url: "https://zeikar.dev/exoglot/"
 image: "/assets/images/projects/exoglot.png"
 gadget_no: 35
 date: 2026-12-12
-last_modified_at: 2026-12-17
+last_modified_at: 2027-01-02
 ---
 
-Exoglot translates into and out of Na'vi, the language Paul Frommer built for Avatar. Write in any language and get Na'vi back; paste Na'vi and read it in English, Korean, Spanish, French, German, Portuguese, Japanese or Chinese. A language model left alone writes Na'vi that looks right and isn't: misspelled words, an infix in the wrong place, words that don't exist. So Exoglot doesn't take its word for it. Every Na'vi word is checked against [Reykunyu](https://reykunyu.lu), a Na'vi dictionary and analyzer, and only a sentence whose every word is recognized is shown as a translation, with its pronunciation and a synthetic voice that reads it aloud.
+Exoglot translates into and out of Na'vi, the language Paul Frommer built for Avatar. Write in any language and get Na'vi back; paste Na'vi and read it in English, Korean, Spanish, French, German, Portuguese, Japanese or Chinese. A language model left alone writes Na'vi that looks right and isn't: misspelled words, an infix in the wrong place, words that don't exist. So Exoglot doesn't take its word for it. Every Na'vi word is checked against [Reykunyu](https://reykunyu.lu), a Na'vi dictionary and analyzer, and only a sentence whose every word is recognized is shown as a translation (a name written by its sound is the one exception, and it is marked), with its pronunciation and a synthetic voice that reads it aloud.
 
 Exoglot is an unofficial fan project, not affiliated with the makers of Avatar.
 
@@ -20,11 +20,11 @@ Exoglot is an unofficial fan project, not affiliated with the makers of Avatar.
 
 Each translation into Na'vi ends in one of three states, and the page says which:
 
-- **Words verified.** Reykunyu recognizes every word in exactly the form it was written, so the sentence is shown as the translation. If a word turns out to be a different word than the model meant, it is marked "Not verified" instead. In simple sentences the case endings are checked too, who does what to whom, and a mistake there is marked.
+- **Words verified.** Reykunyu recognizes every word, names written by their sound aside, in exactly the form it was written, so the sentence is shown as the translation. If a word turns out to be a different word than the model meant, it is marked "Not verified" instead. In simple sentences the case endings are checked too, who does what to whom, and a mistake there is marked.
 - **Draft, not a translation.** A word didn't check out, even after the model was given one chance to fix it. The sentence stays visible, with what failed listed under it.
 - **Words not checked.** Reykunyu couldn't be reached, so the sentence is shown as an unverified draft and the page says nothing was checked.
 
-"Verified" means the words, not the meaning: a sentence of real words can still say the wrong thing, and the page says so under every translation. When the dictionary has nothing for an idea, the result says "No verified equivalent found" rather than inventing a word or claiming Na'vi has none.
+"Verified" means the words, not the meaning: a sentence of real words can still say the wrong thing, and the page says so under every translation. When the dictionary has nothing for an idea, the result says "No verified equivalent found" rather than inventing a word or claiming Na'vi has none. A thing without a word may get a description in words Na'vi does have, shown beside the translation.
 
 Going the other way, Na'vi in, the check runs first. A word Reykunyu doesn't recognize, a typo or a made-up word, is left exactly as you wrote it and marked, so the translation never quietly guesses at it.
 
@@ -46,9 +46,9 @@ A sentence whose words all pass gets its pronunciation in IPA and a Listen butto
 
 ## Tested on Frommer's own sentences
 
-Exoglot is scored on sentences Frommer posted on his blog, Na'viteri, including ones posted after the model's training data was collected, so it can't have memorized them. On 40 of them, English to Na'vi, 38 came back with every word verified, against 11 when the model writes without the dictionary, and a judge rated 33 the same meaning as Frommer's. Only English and Korean have been measured; the six other languages were spot-checked, and no other language has been tried.
+Exoglot is scored on sentences Frommer posted on his blog, Na'viteri, and kept apart from the ones its rules were tuned on. Nearly all of its translations into Na'vi come back with every word verified, where a model writing without the dictionary managed about a quarter, and a judge rates most of them the same meaning as Frommer's. Only English and Korean have been measured; the six other languages were spot-checked, and no other language has been tried.
 
-How the check works and what it still misses is in the Lab note [Checking an LLM's Na'vi Translations Word by Word](/blog/checking-llm-navi-word-by-word/), and every result is in [EVAL.md](https://github.com/zeikar/exoglot/blob/main/docs/EVAL.md).
+How the check works and what it still misses is in the Lab note [Checking an LLM's Na'vi Translations Word by Word](/blog/checking-llm-navi-word-by-word/), and the current numbers are in [EVAL.md](https://github.com/zeikar/exoglot/blob/main/docs/EVAL.md).
 
 ## Free, but not private
 

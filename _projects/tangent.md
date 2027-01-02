@@ -37,7 +37,7 @@ Git holds text only. Every media file can be regenerated from the committed text
 
 ## Checks for the pixels, critics for the story, a human for the feel
 
-In the first episode, the slow part was the loop after the first render: about 2.5 hours over three QA rounds, all of it layout defects found by measuring frames by hand each round. That became `check-render`, which reads exact geometry from the player's probe mode. It began as 11 checks in about 10 seconds that QA judged would have caught 7 of the 10 defects, and has since grown to 16 with the ones QA said were missing, such as label ownership and caption timing. A check whose number changed between two renders exposed text measured before its font had loaded, so renders are now deterministic and rendering twice is part of the brief.
+In the first episode, the slow part was the loop after the first render: about 2.5 hours over three QA rounds, all of it layout defects found by measuring frames by hand each round. That became `check-render`, which reads exact geometry from the player's probe mode. It began as 11 checks in about 10 seconds that QA judged would have caught 7 of the 10 defects, and has since grown with the ones QA said were missing, such as label ownership and caption timing. A check whose number changed between two renders exposed text measured before its font had loaded, so renders are now deterministic and rendering twice is part of the brief.
 
 For what checks can't measure there are two outside critics, Codex and a fresh Claude, read-only and in parallel with the same brief. They review each script variant and the first render, and a point both raise weighs more. Their findings are advice, not gates, and each stage gets at most two critique rounds, since a critic always finds something.
 
@@ -45,4 +45,4 @@ The first episode showed why they only advise. Codex called v1 "a tidy 51 s math
 
 ## Where it stands
 
-Milestone 2, in active development. The next stage to automate is whatever the next episode shows is slowest. Everything that moves is rendered in code, with no video-generation models, and image generation is kept for static illustrations. Korean comes first, with an English channel set up and waiting. English is meant to stay cheap to add: on-screen text lives apart from scene code and timing binds to beats, so a translation needs a new take and a re-render. Code and docs are MIT; the episodes are not.
+In active development. The next stage to automate is whatever the next episode shows is slowest. Everything that moves is rendered in code, with no video-generation models, and image generation is kept for static illustrations. Korean comes first, with an English channel set up and waiting. English is meant to stay cheap to add: on-screen text lives apart from scene code and timing binds to beats, so a translation needs a new take and a re-render. Code and docs are MIT; the episodes are not.

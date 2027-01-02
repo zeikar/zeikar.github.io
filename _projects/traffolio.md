@@ -33,7 +33,7 @@ Traffic numbers and the whole Git history become public the moment the repositor
 
 Exit codes separate three outcomes: 1 when nothing was written, 2 when some repositories hit transient errors and the rest were committed, and 0 for a clean run. A partial run still fails on purpose, so GitHub's failure email prompts a re-run before the missed days fall out of the 14-day window. A missing or expired token stops the run with exit 1.
 
-Publishing is a separate repository with `public_mode: true`, which is how the demo runs. It refuses `include_private`, and stops before collecting if its `data/index.json` already lists a private repository. If a tracked repository later turns private, its entry keeps its old public metadata, only marked missing, so the dashboard doesn't reveal the change or its new name. With `pages: true` the dashboard goes to GitHub Pages too, but only from public mode: on a personal account a Pages site is public even when the repository isn't.
+Publishing is a separate repository with `public_mode: true`, which is how the demo runs. Its charts can be embedded in any README or blog, and each run updates them. It refuses `include_private`, and stops before collecting if its `data/index.json` already lists a private repository. If a tracked repository later turns private, its entry keeps its old public metadata, only marked missing, so the dashboard doesn't reveal the change or its new name. With `pages: true` the dashboard goes to GitHub Pages too, but only from public mode: on a personal account a Pages site is public even when the repository isn't.
 
 ## Star history without the stargazer list
 

@@ -31,7 +31,7 @@ The first prototype, kept at the `v0-prototype` tag, showed what happens when kn
 
 ## The sky decides some scenes
 
-Weather is part of the game, not the backdrop. Three scent scenes, such as wolves in the pines, take their situation from the day's wind, or from the rain when it rains. The roll they would have used is still drawn, so following the wind doesn't reshuffle the rest of the seed. Some options close by sky, like the fire in rain or the ridge options in a gale, and stay on the menu disabled with their reason, so you learn what the weather takes away. Fog hides the signs on the map but keeps the road names, and a translation test checks that every road name in a region is shared by more than one kind of road, so a name never gives away what fog hides.
+Weather is part of the game, not the backdrop. Some scent scenes, such as wolves in the pines, take their situation from the day's wind, or from the rain when it rains. The roll they would have used is still drawn, so following the wind doesn't reshuffle the rest of the seed. Some options close by sky, like the fire in rain or the ridge options in a gale, and stay on the menu disabled with their reason, so you learn what the weather takes away. Fog hides the signs on the map but keeps the road names, and a translation test checks that every road name in a region is shared by more than one kind of road, so a name never gives away what fog hides.
 
 On the page, rain and wind are drawn on a Canvas 2D layer and fog is a paper-coloured haze, with tomorrow's sky shown over the map. That drawing is the UI's only randomness besides the new seed, and it holds still under reduced motion.
 
@@ -39,12 +39,12 @@ On the page, rain and wind are drawn on a Canvas 2D layer and fog is a paper-col
 
 Game state holds only ids. Every word lives in `src/i18n/`, one Korean file and one English, typed by one `Strings` interface. Anything that depends on a number or a name is a function, so each language handles its own grammar, Korean particles included. English arrived as one new file and one line in a registry, and a test walks the game data and fails on any scene, situation, option, fact or far place a locale is missing.
 
-## 4,583 tests and simulated players
+## Tests and simulated players
 
-Vitest runs 4,583 tests in about a second. Most of them check maps across 300 seeds in each region: at least two roads out of every stop, no repeats, the keys guaranteed, each sky's share within 0.08 of its odds. One rule test checks that with an empty pack, under every sky, every scene still has a certain way through that you can afford.
+Most of the tests check maps across hundreds of seeds in each region: at least two roads out of every stop, no repeats, the keys guaranteed, each sky's share within 0.08 of its odds. One rule test checks that with an empty pack, under every sky, every scene still has a certain way through that you can afford.
 
 Tests find broken numbers, not whether a journey is worth taking, so every milestone ends with someone playing it. The repo carries a Claude Code playtest setup for that: a throwaway sweep plays hundreds of seeded journeys under several strategies, player personas write down a prediction before each outcome, and a critic weighs both. It was built with [hyperclaude](/projects/hyperclaude/), with Codex reviewing plans and code, and every push to main is tested, built and deployed to GitHub Pages.
 
 ## Where it stands
 
-Three regions are playable, Ashdale Fields, Willow Marsh and the Windy Hills, each opened by a sight in the one before; none in the hills opens a region beyond them yet. The design notes leave room for AI to describe people and journeys, but never to decide what anything costs: the game has to be fully playable without it.
+Regions open one after another, each by a sight in the one before, starting from Ashdale Fields. The design notes leave room for AI to describe people and journeys, but never to decide what anything costs: the game has to be fully playable without it.

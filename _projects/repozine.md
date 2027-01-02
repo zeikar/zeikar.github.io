@@ -17,6 +17,8 @@ Repozine treats GitHub Issues (or Discussions) as a CMS: write content as issues
 
 Create a repo from the template (or add it to an existing repo on its own `repozine` branch). Before the first push, set GitHub Pages to deploy from GitHub Actions, and if you publish from Discussions, turn them on; every category is published unless you name some in `discussionCategory`. Then edit `config.json` and push. The workflow pulls your issues or discussions through the GitHub GraphQL API at build time, renders them into static pages, and redeploys when posts or their comments change. My [LeetCode study log](/projects/leetcode/) is built with it.
 
+Every site also gets an RSS feed and a sitemap. Install the giscus or utterances app for comments, and pin a post on GitHub to list it first.
+
 Search runs over the text of every post, written out at build time, and matches words anywhere rather than only from their start. Korean joins words together, so a search for 복잡도 needs to find 시간복잡도는; a prefix-only index missed most of those.
 
 It started as Issueage, the original engine behind this very portfolio before the rewrite to Jekyll — an early experiment in bending GitHub's own primitives (Issues, Actions, Pages) into a complete publishing pipeline — and was later rebuilt on Astro and renamed.

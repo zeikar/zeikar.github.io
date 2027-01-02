@@ -17,13 +17,13 @@ Commentarium is a Chrome extension for commenting on any web page, on the page i
 
 Select a sentence to comment on it, and a creature of your own stands there for everyone who has the extension. A couple of them speak up when you arrive, and the rest sleep until you click them. The pink one in the bottom left corner sends everyone to sleep, or hides them on one site or everywhere.
 
-Showing comments without opening the panel raises a question: does the extension report every page you visit? It doesn't. It downloads a list of hashed IDs of pages that have comments and checks each page against it on your device. Only a page on that list has its address sent, trimmed and without cookies, to fetch its comments. Any other page's address is sent only while the panel is open.
+Showing comments without opening the panel raises a question: does the extension report every page you visit? It doesn't. It downloads a list of hashed IDs of pages that have comments and checks each page against it on your device. Only a page on that list has its address sent, trimmed and without cookies, to fetch its comments. Any other page's address is sent only while the panel is open, or when you click "Comment" on text you selected.
 
 ## What the panel does
 
 - **Comments and ratings on any URL** — Markdown editor, threaded replies, soft delete
 - **Votes that stay consistent** — up/down votes run transactionally, and casting the opposite vote auto-cancels the previous one
-- **Nine ways to sort** — Best, Trending, Recent Activity, Newest, Oldest, Most Upvotes, Most Downvotes, Controversial, and Random. The Best, Trending, and Recent Activity scores are denormalized into a `sortMeta` field and refreshed after each write, not recomputed on every read
+- **Sorting beyond newest first** — from Best and Trending to Controversial and Random. The Best, Trending, and Recent Activity scores are denormalized into a `sortMeta` field and refreshed after each write, not recomputed on every read
 - **Anonymous or Google sign-in** — anonymous accounts upgrade to Google *without losing their UID*, so a user's history survives the upgrade
 - **A privacy guard** — before a URL is shown, an entropy check flags token-like path segments (session tokens, signed links) so private URLs don't leak into a public feed
 

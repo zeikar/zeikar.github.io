@@ -18,7 +18,7 @@ Whozzie ("Who's it gonna be?") is for the moment a group can't decide. Write the
 Every pick comes from `crypto.getRandomValues`, never `Math.random`: `randomInt` redraws values that would favor low remainders, and `shuffle` is a Fisher-Yates shuffle on top of it. Each tool keeps its animation from having a say:
 
 - **The wheel draws the winner before it moves.** The spin is aimed at that slice: five to seven full turns over 5.2 seconds, stopping anywhere from 12% to 88% of the way across it rather than dead center. The first version spun a random whole number of degrees and read off the winner, which gave three of seven slices 52 of the 360 stops and the rest 51.
-- **The ladder's rungs aren't the draw.** A line with few rungs mostly runs straight down, so whoever stands on it most likely gets the result below. Players are seated in a uniformly shuffled order instead, and a uniform shuffle composed with any fixed ladder is still uniform, so each player lands on each result with probability 1/n however the rungs fall. The results are shuffled and taped over too, so the covered slots give nothing away. Tests deal tens of thousands of rounds and check the odds to within about six standard deviations, including on a ladder whose rungs fall the same way every round.
+- **The ladder's rungs aren't the draw.** A line with few rungs mostly runs straight down, so whoever stands on it most likely gets the result below. Players are seated in a uniformly shuffled order instead, and a uniform shuffle composed with any fixed ladder is still uniform, so each player lands on each result with probability 1/n however the rungs fall. The results are shuffled and taped over too, so the covered slots give nothing away. They can hold one winner, a finishing order, or your own text, like chores or prizes. Tests deal tens of thousands of rounds and check the odds to within about six standard deviations, including on a ladder whose rungs fall the same way every round.
 - **The dice are thrown, not scripted.** Crypto randomness sets up each throw and the physics does the rest.
 - **Every finger on the screen has the same chance.** One is drawn uniformly from all of them, so where or when a finger landed makes no difference.
 
@@ -26,7 +26,7 @@ Randomness that's only for looks, like the wobble of a hand-drawn line, comes fr
 
 ## Dice that actually roll
 
-The dice are rigid bodies in a Rapier physics world, drawn with three.js through React Three Fiber. Each die's starting spot, orientation, velocity and spin are drawn from crypto randomness, and the face on top when they stop is the roll. When everyone rolls for a pick, only those tied for the top roll again, until one is left.
+The dice are rigid bodies in a Rapier physics world, drawn with three.js through React Three Fiber. Each die's starting spot, orientation, velocity and spin are drawn from crypto randomness, and the face on top when they stop is the roll. When everyone rolls for a pick, only those tied for the top roll again, until one is left. There are plain dice too, with no names, for when a board game's have gone missing.
 
 The hard part is knowing when a throw is over. Every die has to stay still for a quarter of a second, and a die leaning on a wall or another die, with its top face more than about 25° off level, isn't read: it gets a bump upward and three more seconds to fall flat, up to three times per throw. After the third nudge, the face pointing most nearly up counts.
 

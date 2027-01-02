@@ -11,7 +11,7 @@ gadget_no: 39
 date: 2026-12-22
 ---
 
-Bay One is a free machine-building game that runs in the browser, in English and Korean. Ten kinds of part snap together on one grid: block, beam, plate, axle, wheel, motor, piston, battery, lever and eye. Join them with cables, press Power on, and whatever you built does what physics says it does, which is not always what you meant. It is an early prototype, out to answer one question: can you build a machine nobody planned for?
+Bay One is a free machine-building game that runs in the browser, in English and Korean. Parts snap together on one grid: blocks, beams, plates, axles, wheels, motors, pistons, batteries, levers and eyes. Join them with cables, press Power on, and whatever you built does what physics says it does, which is not always what you meant. It is an early prototype, out to answer one question: can you build a machine nobody planned for?
 
 Its sibling is [Ajar](/projects/ajar/), a plaza of doors into other worlds. That one is about being somewhere, this one about making things, and the plan is that a machine built here can one day be driven out there.
 
@@ -21,7 +21,7 @@ The simulation knows parts, faces and cables. It has no idea what a car is. A mo
 
 Everything holds by one rule: faces that touch hold each other. A motor's steel end turns what sits on it, an axle's lets it turn freely, a piston's pushes it out and pulls it back, and a wheel holds only by its hub.
 
-Six example machines stand ready to take apart: a car, a grabber, a walker, a sweeper, a frog that hops on four pistons, and a rover that finds its own way around.
+Example machines stand ready to take apart, among them a car, a grabber, a walker, a sweeper, a frog that hops on four pistons, and a rover that finds its own way around.
 
 ## When it fails, it says why
 
@@ -52,6 +52,6 @@ With an eye on the machine, `look(1)` says how many metres off the nearest thing
 
 ## A machine is a link
 
-The whole machine, code included, is kept in the page's address. Copy the link, and whoever opens it can take your machine apart. Since that code can come from a stranger, it runs in a sandbox that reaches only the keys and the eyes, and it is stopped if it never waits.
+The whole machine, code included, is kept in the page's address. Copy the link, and whoever opens it can take your machine apart. Since that code can come from a stranger, it runs in a sandbox that reaches only the keys and the eyes, and it is stopped if it never waits. Machines you want to keep can also be saved in your browser, each with a picture and a name.
 
 The physics is [Rapier](https://rapier.rs), in a simulation that knows nothing about the screen, so it is tested without one. Three.js draws it, and Lua runs in WebAssembly, fetched only once a machine has code. The source is on [GitHub](https://github.com/zeikar/bay-one) under the MIT license.

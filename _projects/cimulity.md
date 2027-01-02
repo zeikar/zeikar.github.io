@@ -11,11 +11,11 @@ gadget_no: 13
 date: 2026-01-07
 ---
 
-**Cimulity** is an open-source, MIT-licensed city simulation game in the SimCity vein that runs in the browser, written in TypeScript on PixiJS and Next.js. You lay roads, zone land as residential, commercial or industrial, and place power plants, water towers, police and fire stations, hospitals, schools and parks on an isometric map. The simulation decides what gets built. It's an open-ended sandbox with no win or lose condition: six population tiers, from Settlement to Megacity, unlock new buildings along the way. It's playable, still growing, and built with my Claude Code plugin [hyperclaude](/projects/hyperclaude/).
+**Cimulity** is an open-source, MIT-licensed city simulation game in the SimCity vein that runs in the browser, written in TypeScript on PixiJS and Next.js. You lay roads, zone land as residential, commercial or industrial, and place power plants, water towers, police and fire stations, hospitals, schools and parks on an isometric map. The simulation decides what gets built. It's an open-ended sandbox with no win or lose condition: population tiers, from Settlement to Megacity, unlock new buildings along the way, and a big enough city earns landmarks and can open new land. It's playable, still growing, and built with my Claude Code plugin [hyperclaude](/projects/hyperclaude/).
 
-## Five kinds of land
+## Pick your land
 
-A new city starts on lakes, a river, a coast, plains or hills, on a 64×64 map or a large 96×96 one. The same seed, land and size always make the same map, so a friend can start from yours. The ground is a generated heightmap you can raise, lower and flatten, and anything at or below sea level is water. A road drawn over water becomes a bridge, and its length decides the kind: stone arches, a steel truss, a cable-stayed span or a suspension bridge.
+A new city starts on lakes, a river, a coast, plains or hills, on a normal or a large map. The same seed, land and size always make the same map, so a friend can start from yours. The ground is a generated heightmap you can raise, lower and flatten, and anything at or below sea level is water. A road drawn over water becomes a bridge, and its length decides the kind: stone arches, a steel truss, a cable-stayed span or a suspension bridge.
 
 Day and night take turns over the city, and so do the seasons. Windows and streets light up after dark, except in a district without power.
 
@@ -31,7 +31,7 @@ Once two neighboring lots of the same type are fully built out (top level 5, wit
 
 ## An unpaid month stops growth
 
-Money is monthly tax income, train fares and what visitors arriving by ferry spend, minus the upkeep of buildings, roads and tracks, and placing anything spends from it. If a month's upkeep can't be paid in full, no building levels up, extends, densifies or merges until a month is paid in full again. New buildings still appear, nothing is abandoned over the shortfall, and an empty treasury never blocks demolition, so a broke city stalls instead of collapsing. The top bar shows the projected net flow, the Stats panel how much of last month's upkeep was paid, and a warning comes before growth freezes.
+Money is monthly tax income, fares and what visitors arriving by ferry spend, minus the upkeep of buildings, roads and transit, and placing anything spends from it. If a month's upkeep can't be paid in full, no building levels up, extends, densifies or merges until a month is paid in full again. New buildings still appear, nothing is abandoned over the shortfall, and an empty treasury never blocks demolition, so a broke city stalls instead of collapsing. The top bar shows the projected net flow, the Stats panel how much of last month's upkeep was paid, and a warning comes before growth freezes.
 
 ## Commutes are what make traffic
 
@@ -39,7 +39,7 @@ Population and jobs both come from each building's built area, level and density
 
 Those commutes are loaded onto their shortest road paths. A spilled-over worker may be headed farther than the nearest job, so routing runs one search per destination rather than one shared search. Each road tile's load becomes its congestion, shown in a Traffic view.
 
-Central stations take some of that off the street. Join two by rail, and people who live near one and work near the other ride the train instead.
+Public transport takes some of that off the street. Join two central stations by rail, and people who live near one and work near the other ride the train instead. Bus stops and, later, a subway do the same.
 
 Congestion feeds back. It lowers land value near busy roads and pulls down the happiness score, and the worker-job balance sets zone demand: unemployment asks for commercial and industrial zones, unfilled jobs ask for housing. One rule is deliberate. Traffic can stop a building from growing but never make it derelict, or a jammed road would empty the very buildings whose commuters jammed it.
 
@@ -49,8 +49,8 @@ Player edits take one path. Input turns pointer and keyboard events into a tile 
 
 React mounts the canvas and draws the HUD and toolbar. `GameSession` wires Pixi, input and dispatch together outside React, and the canvas component passes it callbacks whose identity never changes, so a HUD re-render never restarts the Pixi session.
 
-Derived data (power, coverage, land value, labor, traffic) is recomputed lazily, and marking one layer dirty marks everything downstream at the same moment. Tests hold the pure logic to 80% coverage; Pixi glue, DOM input and the session wiring are left out and checked by playing.
+Derived data (power, coverage, land value, labor, traffic) is recomputed lazily, and marking one layer dirty marks everything downstream at the same moment. Tests cover the pure logic; Pixi glue, DOM input and the session wiring are left out and checked by playing.
 
 ## Playing it
 
-The [live build](https://zeikar.dev/cimulity/) is a static export on GitHub Pages and saves up to six cities in your browser as you play. Edge-scroll pans, the wheel zooms, Space pauses, and 1, 2 and 3 set the speed. It works by touch too. To run it locally, clone the [repo](https://github.com/zeikar/cimulity), then `npm install` and `npm run dev`.
+The [live build](https://zeikar.dev/cimulity/) is a static export on GitHub Pages and saves your cities in your browser as you play. Edge-scroll pans, the wheel zooms, Space pauses, and 1, 2 and 3 set the speed. It works by touch too. To run it locally, clone the [repo](https://github.com/zeikar/cimulity), then `npm install` and `npm run dev`.
