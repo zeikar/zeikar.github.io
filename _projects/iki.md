@@ -65,6 +65,12 @@ The runtime goes wherever WebGL2 does: a web page, an Electron window, an OBS br
 
 ![Charivo's playground with Iki's Stella smiling. Under her, the claims readout shows one explicit claim, smile, held for the next speech or 7.3 seconds. Beside her are buttons for reactions, pre-recorded voice lines, the AI pick and expressions.](/assets/images/projects/charivo.webp){: loading="lazy"}
 
-## What it isn't, yet
+## An engine, not an app
 
-Iki hasn't reached 1.0. It rigs and plays characters, but it isn't a VTuber app: there's no webcam face tracking, so your code or a host like Charivo drives the character. Characters are front views that turn about 30° either way, not full 3D turns. It can't load Live2D models, there's no native or Unity runtime, and until 1.0 the `.iki` format can still change. For production-grade rigging today, use Cubism; [Live2D alternatives, compared](/iki/live2d-alternative/) sets Iki beside Cubism, Inochi2D and Spine.
+Iki covers the ground Cubism covers for Live2D: the model format, the rigging, and the runtime that plays the result. What moves the character is up to the app on top. It sets parameters, and the engine doesn't care whether they come from an AI's reply, the pointer or a face tracker.
+
+So webcam tracking isn't part of Iki, just as Live2D streamers get theirs from an app like VTube Studio (which doesn't load `.iki` models). It can be built on top, and someone has: [Yuzuki's browser studio](https://x.com/Elyvsaya/status/2132086354037375119) runs on Iki's engine with webcam face tracking and a transparent background for OBS. Charivo is my own app layer, for characters an AI drives.
+
+## Not there yet
+
+Iki hasn't reached 1.0, and until then the `.iki` format can still change. Characters are front views that turn about 30° either way, not full 3D turns. It can't load Live2D models, and there's no native or Unity runtime. For production-grade rigging today, use Cubism; [Live2D alternatives, compared](/iki/live2d-alternative/) sets Iki beside Cubism, Inochi2D and Spine.
